@@ -12,7 +12,7 @@ Status: Draft. Principles and requirements, not provider or model choices ([OQ-0
 6. **Assessment safeguards.** AI scoring or feedback used for proficiency estimates requires measured agreement with expert judgment ([assessment-and-evidence](../research/assessment-and-evidence.md)).
 7. **Language quality is checked.** Quality for Brazilian Portuguese and American English, including register and dialect, cannot be assumed ([OQ-011](../decisions/open-questions.md#oq-011)).
 8. **Privacy.** Learner data sent to third parties must be minimized and governed by a policy not yet defined ([OQ-014](../decisions/open-questions.md#oq-014)).
-9. **Graceful degradation.** Core study must work when AI services are unavailable ([offline-first-requirements](offline-first-requirements.md)).
+9. **No LLM dependence for core learning.** Core learning functionality (curriculum delivery, review, assessment of closed-form items, progress reporting) must not depend on an LLM. Core study must also work when AI services are unavailable ([offline-first-requirements](offline-first-requirements.md)). LLM features augment the core and may be absent.
 10. **Reproducibility.** Record which model/provider and prompt version produced stored content, so it can be audited or regenerated.
 
 ## Open

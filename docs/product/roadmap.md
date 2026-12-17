@@ -1,29 +1,39 @@
 # Roadmap
 
-Status: **Proposal.** These phases are proposed increments, not finalized commitments. Scope, order and timing are for the architect and Lucas to decide. No dates are given.
+Status: **Proposal** (revised after Architectural Review 01; proposed by the architect, not yet approved by Lucas).
 
-## Phase 1 — Learning foundations
+**Approved implementation commitments: none.** The phases below are a proposed sequence, not commitments. Scope, order and timing are for the architect and Lucas to decide, and nothing here authorizes application implementation. No dates are given.
 
-Establish the pedagogical and evidence base: learning model, proficiency framework, assessment principles, language-specific requirements, and the architectural decisions needed before building ([open-questions](../decisions/open-questions.md)).
+## Phase 0 — Research and architectural foundations
 
-Exit signal (proposal): approved architecture decisions and a validated plan for the first curriculum.
+Establish the pedagogical and evidence base and the architectural decisions needed before building: learning model, proficiency framework, assessment principles, language-specific requirements, evidence classification, and the immediate foundational decisions in [open-questions](../decisions/open-questions.md).
 
-## Phase 2 — Structured A1–A2 curriculum
+Exit signal (proposal): foundational decisions recorded as approved in `docs/decisions/`, and a plan for the core engine approved by the architect and Lucas.
 
-Structured beginner content for both language directions, with spaced retrieval, explicit instruction, graded input and basic production tasks ([curriculum-design](../pedagogy/curriculum-design.md)).
+## Phase 1 — Core learning engine
+
+The language-agnostic engine: learner model, evidence handling, content delivery, spaced retrieval and assessment modes ([learning-model](../pedagogy/learning-model.md), [proficiency-framework](../pedagogy/proficiency-framework.md)). Must not depend on an LLM ([ai-integration-principles](../architecture/ai-integration-principles.md)). Technology is not selected ([OQ-002](../decisions/open-questions.md#oq-002)).
+
+## Phase 2 — Validated A1–A2 curriculum
+
+Structured beginner content for both language directions with provenance, versioning and validation status, including expert review ([curriculum-design](../pedagogy/curriculum-design.md)).
 
 ## Phase 3 — Adaptive learning
 
-Learner model driving review scheduling and progression, with separate recognition, recall and application evidence, and placement ([learning-model](../pedagogy/learning-model.md)).
+Learner model driving review scheduling and progression, placement, and separate evidence by assessment mode. Our scheduling implementation is an E4 hypothesis and needs evaluation ([learning-methods](../research/learning-methods.md#e4--product-hypotheses-requiring-validation)).
 
 ## Phase 4 — AI tutor
 
-Conversational practice and feedback under the controls in [ai-integration-principles](../architecture/ai-integration-principles.md). Evidence base is thin ([learning-methods](../research/learning-methods.md#t3--promising-less-conclusive)); needs evaluation before release.
+Conversational practice and feedback under the controls in [ai-integration-principles](../architecture/ai-integration-principles.md). Classified E3 ([learning-methods](../research/learning-methods.md#e3--promising-evidence-with-implementation-limitations)); needs evaluation before release.
 
-## Phase 5 — Expanded proficiency levels and language support
+## Phase 5 — Expansion and effectiveness validation
 
-Content beyond A2 and additional languages, validating the language-agnostic design ([language-agnostic-design](../architecture/language-agnostic-design.md)).
+Content beyond A2, additional languages (validating [language-agnostic-design](../architecture/language-agnostic-design.md)), and studies of whether the product improves proficiency ([OQ-017](../decisions/open-questions.md#oq-017)).
 
-## Cross-cutting
+## Cross-cutting requirements
 
-Offline support, privacy and accessibility are not deferred to a phase. They are constraints on all phases ([requirements](requirements.md)). Whether offline capability ships in Phase 2 is open ([OQ-013](../decisions/open-questions.md#oq-013)).
+Privacy, accessibility, offline support and synchronization are architectural requirements on every phase, not deferred standalone features ([requirements](requirements.md), [architecture-overview](../architecture/architecture-overview.md)). Their detailed designs are open ([OQ-013](../decisions/open-questions.md#oq-013), [OQ-014](../decisions/open-questions.md#oq-014), [OQ-018](../decisions/open-questions.md#oq-018)).
+
+## Change from the first draft
+
+The first draft's Phase 1 (learning foundations) is now Phase 0; a Phase 1 core learning engine was added; the later phases were renumbered; Phase 2 now says "validated" and Phase 5 includes effectiveness validation.

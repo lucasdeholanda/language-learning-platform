@@ -1,62 +1,91 @@
 # Open Questions
 
-Status: Canonical register of undecided items. Owner of decisions: architect (ChatGPT) with Lucas as final authority. When a question is decided, record the decision in a new file in this folder and mark the question resolved here; do not delete it.
+Status: Canonical register of undecided items, reclassified after Architectural Review 01. Owner of decisions: architect (ChatGPT) with Lucas as final authority. When a question is decided, record the decision in a new file in this folder and mark the question resolved here; do not delete it.
 
-Priority: **A** = needed at the first architectural review, **B** = needed before implementation of the affected area, **C** = can wait.
+**Nothing in this file is an approved decision.** Items under "Proposed decisions" are architect proposals awaiting Lucas's approval.
 
-### OQ-001
-**License.** Which license applies? Not assumed; no LICENSE file exists. Owner: Lucas. Priority A.
+Classes: **A** Immediate foundational decisions · **B** Detailed architecture decisions · **C** Deferred.
 
-### OQ-002
-**Technology stack.** Languages, frameworks, storage and hosting. Nothing selected. Priority A.
+## Proposed decisions from Architectural Review 01
+
+Status: proposed by the architect, not approved by Lucas. Recorded in the documents linked.
+
+| ID | Proposed decision | Where |
+|---|---|---|
+| PD-01 | Use evidence levels E1–E4; CEFR is an external framework, not an evidence level; classify learning principles separately from software implementations | [research-overview](../research/research-overview.md) |
+| PD-02 | Keep the nine dimensions in three groups (linguistic knowledge, language skills, performance and communicative competence) | [proficiency-framework](../pedagogy/proficiency-framework.md) |
+| PD-03 | Recognition, recall and application are assessment modes, not sequential states; perception and production are distinguishable; estimates keep knowledge, performance and confidence distinct | [proficiency-framework](../pedagogy/proficiency-framework.md#requirements-on-the-proficiency-model) |
+| PD-04 | Adopt the roadmap Phases 0–5; privacy, accessibility, offline and sync are cross-cutting | [roadmap](../product/roadmap.md) |
+| PD-05 | Adopt the architectural requirements: difficulty ≠ proficiency; content provenance, versioning and validation; assessment validity; no automatic trust of AI content; data portability; insufficient evidence ≠ poor performance; translation is a tool; pedagogy over gamification; no LLM dependence for core learning | [curriculum-design](../pedagogy/curriculum-design.md#content-requirements), [architecture-overview](../architecture/architecture-overview.md), [ai-integration-principles](../architecture/ai-integration-principles.md) |
+
+Review 01 supplied the classification below and the proposals above. It supplied no per-question recommendations, so none are recorded for individual questions.
+
+## A. Immediate foundational decisions
 
 ### OQ-003
-**Learner profile.** Age range, goals, daily time, connectivity, accessibility needs, minors. See [target-learners](../vision/target-learners.md). Priority A.
+**Learner profile.** Age range, goals, daily time, connectivity, accessibility needs, minors. See [target-learners](../vision/target-learners.md).
 
 ### OQ-004
-**Target platforms.** Web, mobile, desktop, or a subset; and their order. Priority A.
-
-### OQ-005
-**CEFR mapping method.** How internal estimates map to reported CEFR levels and how the mapping is validated. See [proficiency-framework](../pedagogy/proficiency-framework.md). Priority B.
+**Target platforms.** Web, mobile, desktop, or a subset; and their order.
 
 ### OQ-006
-**Learner model design.** Item granularity, dimension set, how evidence from different task types combines, how uncertainty is represented. See [learning-model](../pedagogy/learning-model.md). Priority A.
-
-### OQ-007
-**Review scheduling approach.** Which algorithm family, and whether it is validated against learner data. See [learning-methods](../research/learning-methods.md). Priority B.
+**Conceptual learner model.** Dimension set and groupings, item and subskill granularity, how evidence from different modes and task types combines, how confidence is represented. See [learning-model](../pedagogy/learning-model.md), [proficiency-framework](../pedagogy/proficiency-framework.md). Implementation details are in [OQ-006b](#oq-006b).
 
 ### OQ-008
-**Curriculum authoring workflow.** Who writes and reviews content, tools, and quality gates. Priority B.
+**Content authoring.** Who writes and reviews content, workflow, quality gates, and how provenance, versioning and validation status are maintained.
 
 ### OQ-009
-**Content and data sources.** Frequency lists, corpora, texts, audio, with licensing. Priority B.
-
-### OQ-010
-**AI usage and providers.** Which capabilities use AI, which providers, hosted vs on-device, cost limits. See [ai-integration-principles](../architecture/ai-integration-principles.md). Priority B.
+**Content and data sources, and licensing.** Frequency lists, corpora, texts, audio, with licensing.
 
 ### OQ-011
-**Research and linguistic validation.** Literature on Brazilian Portuguese acquisition and en-US/pt-BR contrastive issues has not been reviewed; the unverified references in [references](../research/references.md) need checking; who provides linguist and native-speaker review. Priority A.
+**Research and linguistic validation.** Literature on Brazilian Portuguese acquisition and en-US/pt-BR contrastive issues has not been reviewed; the unverified references in [references](../research/references.md) need checking; who provides linguist and native-speaker review.
 
 ### OQ-012
-**Language varieties.** Which pt-BR and en-US varieties are the standard targets for text, audio and pronunciation; regional coverage. Priority B.
+**Language varieties.** Which pt-BR and en-US varieties are the standard targets for text, audio and pronunciation; regional coverage.
 
 ### OQ-013
-**Offline and synchronization design.** Approach, conflict handling, which phase first delivers offline. See [offline-first-requirements](../architecture/offline-first-requirements.md). Priority A.
+**Offline and synchronization requirements.** Required behavior, conflict handling, which capabilities must work offline. See [offline-first-requirements](../architecture/offline-first-requirements.md).
 
 ### OQ-014
-**Privacy and legal.** Data collected, retention, third-party sharing, applicable laws (for example Brazilian and US privacy law, children's data rules). Needs legal input. Priority A.
-
-### OQ-015
-**Speech technology.** Speech recognition and synthesis capabilities, accuracy for the target accents, offline need. Priority B.
-
-### OQ-016
-**Accounts and business model.** Authentication, pricing, funding. Out of scope until decided. Priority C.
-
-### OQ-017
-**Evaluation of effectiveness.** How the product will be shown to improve proficiency (study design, external measures). See [assessment-and-evidence](../research/assessment-and-evidence.md). Priority B.
-
-### OQ-018
-**Accessibility and interface language.** Accessibility standards to meet; UI language(s). Priority B.
+**Privacy principles.** Data collected, retention, third-party sharing, applicable laws (for example Brazilian and US privacy law, children's data rules), and the scope and format of data portability. Needs legal input.
 
 ### OQ-019
-**Repository governance.** Branching and review process, whether and when CI is introduced, who approves merges. Priority B.
+**Repository governance.** Branching and review process, whether and when CI is introduced, who approves merges.
+
+## B. Detailed architecture decisions
+
+### OQ-005
+**CEFR mapping method.** How internal estimates map to reported CEFR levels and how the mapping is validated. See [proficiency-framework](../pedagogy/proficiency-framework.md#external-reference-cefr).
+
+### OQ-006b
+**Learner model implementation details.** Representation, update method and storage of evidence and confidence. Follows [OQ-006](#oq-006). Not to be designed until the conceptual model is decided.
+
+### OQ-007
+**Review scheduling approach.** Which algorithm family, and how it is validated against learner data (an E4 hypothesis; see [learning-methods](../research/learning-methods.md#e4--product-hypotheses-requiring-validation)).
+
+### OQ-010
+**AI usage and providers.** Which capabilities use AI, which providers, hosted vs on-device, cost limits. See [ai-integration-principles](../architecture/ai-integration-principles.md).
+
+### OQ-015
+**Speech technology.** Speech recognition and synthesis capabilities, accuracy for the target accents, offline need (ASR assessment is E3).
+
+### OQ-017
+**Evaluation of effectiveness.** How the product will be shown to improve proficiency (study design, external measures). See [assessment-and-evidence](../research/assessment-and-evidence.md).
+
+### OQ-018
+**Accessibility and interface language.** Accessibility standards to meet; UI language(s).
+
+## C. Deferred
+
+### OQ-001
+**License.** Which license applies? Not assumed; no LICENSE file exists. Owner: Lucas.
+
+### OQ-002
+**Final technology selection.** Languages, frameworks, storage and hosting. Nothing selected.
+
+### OQ-016
+**Accounts and business model.** Authentication, pricing, funding. Out of scope until decided.
+
+## Reclassification from the first draft
+
+Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-002, OQ-016. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003, OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.

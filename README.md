@@ -44,4 +44,4 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 
 ## License
 
-Not yet chosen. See [OQ-001](docs/decisions/open-questions.md#oq-001).
+Not yet chosen (deferred). See [OQ-001](docs/decisions/open-questions.md#oq-001).

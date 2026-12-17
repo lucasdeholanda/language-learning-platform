@@ -11,7 +11,11 @@ Status: Draft. Experience requirements only. No screens or flows have been desig
 5. **Offline clarity.** The learner can tell what is available offline and what is pending synchronization ([offline-first-requirements](../architecture/offline-first-requirements.md)).
 6. **AI labelling.** Live AI responses are identified as AI-generated ([ai-integration-principles](../architecture/ai-integration-principles.md)).
 7. **Learner control.** Learners can choose goals and content within the curriculum. Extent of control is open.
-8. **Interface language.** The learner's native language is the likely default UI language ([OQ-018](../decisions/open-questions.md#oq-018)).
+8. **Gamification never overrides pedagogy.** Rewards, streaks or game mechanics must not change what is taught, reviewed or assessed, and must not be presented as proficiency ([product-principles](../vision/product-principles.md)).
+9. **Insufficient evidence is shown as such.** When evidence is sparse, the learner sees "not enough evidence yet", not a weakness label ([proficiency-framework](../pedagogy/proficiency-framework.md#requirements-on-the-proficiency-model)).
+10. **Translation as an aid.** Translation can be offered as support, but exercises are not all translation ([learning-model](../pedagogy/learning-model.md#translation)).
+11. **Own your data.** The learner can export their data ([requirements](requirements.md)).
+12. **Interface language.** The learner's native language is the likely default UI language ([OQ-018](../decisions/open-questions.md#oq-018)).
 
 ## Open
 
