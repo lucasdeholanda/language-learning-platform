@@ -1,8 +1,10 @@
 # Learning Methods
 
-Status: Draft. Tiers are defined in [research-overview](research-overview.md). Keys (R#) are in [references](references.md). How methods combine in the product: [learning-model](../pedagogy/learning-model.md).
+Status: Draft, revised after Architectural Review 01 (proposed). Levels are defined in [research-overview](research-overview.md). Keys (R#) are in [references](references.md). How methods combine in the product: [learning-model](../pedagogy/learning-model.md).
 
-## T1 — Strong empirical evidence
+Each entry states evidence for the **principle**. Evidence for a specific software implementation is separate and is listed under E3/E4.
+
+## E1 — Strong empirical support
 
 **Spaced repetition (distributed practice).** A large meta-analysis of verbal recall tasks found spacing benefits and that the best gap between study sessions depends on how long the material must be retained (R1). *Qualifier:* the studies are mainly memory tasks, not full L2 proficiency outcomes.
 
@@ -10,30 +12,33 @@ Status: Draft. Tiers are defined in [research-overview](research-overview.md). K
 
 **Explicit instruction.** A research synthesis found that focused L2 instruction produces substantial and durable gains, and that explicit approaches outperformed implicit ones (R3, as summarized in secondary sources; read the original before relying on specifics). *Qualifier:* measures in many included studies favor explicit knowledge.
 
-**Oral corrective feedback.** A meta-analysis of classroom studies supports corrective feedback, and indicates feedback type matters (R4). *Qualifier:* the evidence is from classroom studies with teacher-learner interaction; transfer to a self-study app is unvalidated.
+**Oral corrective feedback.** A meta-analysis of classroom studies supports corrective feedback, and indicates feedback type matters (R4). *Qualifications:* effectiveness depends on feedback type, which this repository has not yet characterized in detail; the evidence is from classroom studies with teacher-learner interaction; transfer to a self-study app is unvalidated.
 
-**Pronunciation instruction.** Meta-analyses find instruction helps, and that measured effectiveness depends on how pronunciation is measured (R6, R7). *Qualifier:* controlled, monitored tasks show larger gains than spontaneous speech (direction per R7 abstract; confirm).
+## E1/E2 — Evidence differs by outcome, mechanism or training type
 
-**Extensive reading.** A meta-analysis supports positive effects on reading proficiency (R8). Corpus work shows large amounts of input are needed for repeated exposure to mid-frequency words (R5). *Qualifier:* primary studies have design limitations.
+**Extensive reading.** *E1* for the general effect on reading proficiency, from a meta-analysis (R8). *E2* for other outcomes and for specific implementations (for example vocabulary growth or fluency from a given graded-reading design); corpus work shows large amounts of input are needed for repeated exposure to mid-frequency words (R5). *Qualifier:* primary studies have design limitations.
 
-## T2 — Established theoretical and pedagogical foundations
+**Pronunciation instruction.** *E1* for the general finding that instruction helps, and that measured effectiveness depends on how pronunciation is measured (R6, R7). *E2* when differentiated by training type (for example perception versus production training, or feedback mode), which this repository has not reviewed. *Qualifier:* controlled, monitored tasks show larger gains than spontaneous speech (direction per R7 abstract; confirm).
+
+**Contextual vocabulary learning.** *E1* for the memory mechanisms involved: spaced, effortful retrieval of words (R1, R2). *E2* for incidental acquisition through meaningful input and task-induced involvement (R5, R18). Which mechanism a given exercise relies on must be stated.
+
+## E2 — Established evidence and pedagogical foundations
 
 - **Comprehensible input** (R13): learners need input they can mostly understand. Claims that input alone is sufficient are contested.
 - **Noticing** (R14): conscious attention to form supports acquisition.
 - **Output and interaction** (R15, R16): producing language and negotiating meaning contribute to development.
-- **Skill acquisition** (R17): practice moves declarative knowledge toward fluent use.
-- **Contextual vocabulary acquisition and depth of processing** (R18, R5): words are learned through meaningful use and repeated encounters.
-- **Task-based learning** (R19): meaningful tasks drive language use. Evidence is mixed (T2/T3); implementation varies widely.
-- **CEFR** (R20): common external descriptors of proficiency. Descriptors, not a learning model ([proficiency-framework](../pedagogy/proficiency-framework.md)).
+- **Skill acquisition** (R17, carried): practice moves declarative knowledge toward fluent use.
+- **High-variability phonetic training** (R12, partly verified): perception training with many voices may improve production. *Limitation:* transfer from perception to production is uncertain; verify details.
+- **Task-based learning** (R19, carried; E2/E3 pending architect confirmation): meaningful tasks drive language use. Evidence is mixed; implementation varies widely.
 
-## T3 — Promising, less conclusive
+## E3 — Promising evidence with implementation limitations
 
-- **Machine-learned review scheduling.** A published model predicts recall and improved engagement in an operational test (R9). Engagement is not proficiency, and results are vendor-reported.
-- **Automatic speech recognition (ASR) feedback.** A meta-analysis reports a medium overall effect on pronunciation, with moderators (R10). Reliability across accents and for Portuguese is unknown.
-- **High-variability phonetic training** (R12): perception training with many voices may improve production; verify details.
-- **AI conversational tutoring.** No evidence base has been reviewed here.
+- **Automatic speech recognition (ASR) pronunciation assessment.** A meta-analysis reports a medium overall effect on pronunciation, with moderators (R10). Reliability across accents and for Portuguese is unknown.
+- **AI conversational tutoring.** No evidence base has been reviewed here. Classified E3 by the architect's review; sources still to be selected.
 
-## T4 — Product hypotheses requiring validation
+## E4 — Product hypotheses requiring validation
+
+**Machine-learned review scheduling (our implementation).** A published model predicts recall and improved engagement in an operational test (R9). Engagement is not proficiency, results are vendor-reported, and the study is not evidence for our implementation. The underlying principle (spacing, retrieval) is E1.
 
 | ID | Hypothesis | Validation idea (not a plan) |
 |---|---|---|
@@ -42,5 +47,6 @@ Status: Draft. Tiers are defined in [research-overview](research-overview.md). K
 | H3 | Learners accept explicit grammar instruction paired with retrieval practice | Usability and retention testing |
 | H4 | AI feedback on writing and speech is accurate enough after review gating | Expert audit of samples |
 | H5 | Offline-first study increases consistent practice | Usage and outcome data |
+| H6 | Our review-scheduling implementation improves delayed-test proficiency over a simpler baseline | Controlled comparison |
 
 New hypotheses are added here only, not duplicated elsewhere.
