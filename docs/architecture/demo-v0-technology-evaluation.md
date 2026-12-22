@@ -1,6 +1,6 @@
 # Demo/V0 Technology Evaluation
 
-Status: **Final stack recommendation submitted; Lucas approval pending.** Prepared 22/12/2026 for OQ-002 under LLP-DEC-004. The initial web-first PWA platform is approved by LLP-DEC-010; the technology stack remains unselected. This document is not implementation authorization.
+Status: **Stack selected by Lucas; mandatory PowerSync acceptance gate remains before implementation.** Prepared 22/12/2026 for OQ-002 under LLP-DEC-004. The web-first PWA platform is approved by LLP-DEC-010. The selected foundation is recorded in [LLP-DEC-011](../decisions/technology-foundation.md). This document is not implementation authorization. This document is not implementation authorization.
 
 ## 1. Executive recommendation
 
@@ -18,7 +18,7 @@ For a web/PWA-first V0, the leading candidate is:
 - Testing: Vitest for unit/component tests and Playwright for browser workflows, supplemented by real-device/browser offline and storage tests.
 - Delivery: static PWA assets plus separately deployed API, sync service (if selected) and database. Hosting provider and deployment automation remain open.
 
-This is a **recommended foundation**, not an approved stack. It is not ready to implement until Lucas explicitly approves it and the PowerSync acceptance evaluation passes. The platform category is already approved; stack and sync-engine implementation remain gated.
+This foundation was explicitly approved by Lucas and is recorded in LLP-DEC-011. The PowerSync acceptance evaluation remains a mandatory pre-implementation gate; passing it does not itself authorize implementation. The platform and stack selection do not resolve OQ-013/OQ-014 or approve V0-002B boundaries.
 
 ## 2. Decision constraints
 
@@ -343,3 +343,8 @@ The complete recommendation is now submitted for Lucas's decision. OQ-002 remain
 - PowerSync PostgreSQL setup: https://docs.powersync.com/intro/setup-guide
 - PowerSync self-hosted configuration: https://docs.powersync.com/configuration/powersync-service/self-hosted-instances
 - PowerSync pricing: https://powersync.com/pricing
+
+
+## 11. Owner approval update
+
+Lucas approved the stack described in this evaluation on 22/12/2026. See [LLP-DEC-011](../decisions/technology-foundation.md) for the canonical selection, explicit boundaries and mandatory PowerSync acceptance gate. The gate is synthetic-data only, isolated/non-production, with no cloud resources or CI. V0-002B architecture boundaries remain separately subject to Lucas approval.
