@@ -634,8 +634,9 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 **Outcome:** A small reviewed listening set for both directions with explicit audio variety and assessment conditions.
 
 **Scope**
-- Create instructional and unseen listening material for both language directions.
-- Record speaker/voice provenance, target variety, recording conditions, transcript policy and audio version.
+- Create instructional and unseen listening material for both language directions, using TTS-generated audio initially as approved by LLP-DEC-006.
+- Record TTS engine/voice metadata where available, target variety, generation/version metadata, transcript policy and audio asset version.
+- Keep the content/media contract capable of accepting reviewed human-sourced recordings in a future scope without making them a V0 dependency.
 - Define comprehension construct, task demand, scoring and relevant confounds.
 - Ensure audio is accessible through approved alternatives where required.
 
