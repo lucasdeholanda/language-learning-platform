@@ -1,7 +1,8 @@
 # LLP-ARCH-007 — Brazilian Portuguese and American English Research Review
 
 **Status:** Research review draft; findings are evidence-informed design inputs, not approved curriculum or architecture decisions.
-**Review date:** 21/12/2026
+**Review date:** 22/12/2026
+**Reference audit:** R21–R38 bibliographic metadata checked against publisher/institutional records on 22/12/2026; this does not constitute a full-text methods audit.
 **Language directions:** en-US → pt-BR and pt-BR → en-US.
 **Initial learner scope:** Adults (18+), A1–A2, self-directed learning, per [LLP-DEC-002](../decisions/initial-learner-profile.md).
 **Conceptual model constraint:** Preserve [LLP-DEC-001](../decisions/learner-model.md); this review does not select its implementation.
@@ -65,7 +66,7 @@ Most reviewed findings come from abstracts, repository records or accessible art
 
 **Documented areas**
 
-- **Vowel category contrasts:** Studies of Brazilian learners of English report difficulty with contrasts such as /iː/–/ɪ/ and /uː/–/ʊ/, which may be assimilated to fewer Portuguese categories. /æ/ and /ʌ/ have also been identified as challenging contrasts. These are not identical problems: assimilating two L2 sounds to one familiar L1 category differs from learning a genuinely unfamiliar category. (R21, R22)
+- **Vowel category contrasts:** Studies of Brazilian learners of English report difficulty with contrasts such as /iː/–/ɪ/ and /uː/–/ʊ/, which may be assimilated to fewer Portuguese categories. /æ/ and /ʌ/ have also been identified as challenging contrasts. These are not identical problems: assimilating two L2 sounds to one familiar L1 category differs from learning a genuinely unfamiliar category. (R21; other sources should be added only where they directly support the specific contrast.)
 - **Consonant clusters and syllable structure:** English permits a wider range of consonant sequences than Brazilian Portuguese. Brazilian learners may insert a vowel, omit a consonant or alter a segment when producing unfamiliar clusters. English vowel reduction can create additional surface clusters. (R22)
 - **Word-final consonants:** Research on English word-final stops and nasals documents effects of L1 phonotactics, word size, place of articulation and proficiency. Some learners may nasalize the preceding vowel or delete a final nasal; final stops can develop through intermediate production patterns. (R23, R24)
 - **Segmental awareness and perception:** A study of 71 advanced Brazilian EFL learners and 18 American English controls found lower sensitivity to English segmental deviations in the learner group; short-lag VOT contrasts were particularly difficult in that task. This supports explicit listening/phonological-awareness work, but does not establish the same difficulty ranking for beginner adults. (R21)
@@ -353,14 +354,14 @@ The canonical bibliography keys below are added to [references.md](references.md
 - **R27 — Zara, Oliveira & Souza (2013):** English double-object constructions by Brazilian learners. Task-specific evidence of selective transfer.
 - **R28 — Derkach & Alexopoulou (2024):** English article use in a 660-script learner corpus including Brazilian Portuguese L1. Broad multilingual learner-corpus study, not a Brazil-only curriculum study.
 - **R29 — Fadanelli (2012):** Brazilian learner use of English phrasal verbs. Corpus study; specific corpus and usage patterns.
-- **R30 — Brazilian Portuguese–English false cognate study (UFC repository record):** Direct pair-specific processing tasks; bibliographic/publication details and full text need further verification before strong reliance.
-- **R31 — Toassi & Pereira (2020):** Cognate words in first contact with English. Small sample and translation task; suggestive, not definitive.
+- **R30 — Miranda Filho (2025):** Master's dissertation at the Federal University of Ceará on processing Brazilian Portuguese–English false cognates using lexical-decision and translation tasks. Repository metadata and abstract checked; the full dissertation's methods and limitations have not been independently audited. Treat as narrow, recent pair-specific evidence, not an instructional-effectiveness study.
+- **R31 — Toassi & Pereira (2019):** Cognate words in first contact with English. Small sample and translation task; suggestive, not definitive.
 - **R32 — Munaretti (2005):** Requests in American English, Brazilian Portuguese and Brazilian learners' English in hotel contexts. Contrastive master's dissertation; narrow scenario.
 - **R33 — Koike (1992; publisher edition listed 2014):** Brazilian Portuguese politeness and directives. Broad language-specific pragmatic reference; not a contemporary app-learning intervention.
 - **R34 — Laméris (2022):** English-native learners' perception of contrastive vowel nasality in Brazilian Portuguese. Direct learner study; perception and lexical identification differed.
 - **R35 — Garcia (2015):** English-native learners acquiring Portuguese stress. Direct learner study; stress judgment task and limited sample.
 - **R36 — Xavier (2012):** Null subjects in Brazilian Portuguese L2 among adult English- and Italian-speaking learners. Direct but theory- and immersion-specific study.
-- **R37 — Barbosa (repository record, available since 2011):** Null objects in Brazilian Portuguese L2 by English-speaking learners. Master's thesis; 20 participants and specific tasks.
+- **R37 — Barbosa (2011):** Null objects in Brazilian Portuguese L2 by English-speaking learners. Purdue M.A. thesis; 20 participants and specific tasks. The institutional record and year are verified; the full thesis has not been audited.
 - **R38 — Montrul, Dias & Santos (2011):** Object expression in Brazilian Portuguese L3. Includes English-speaking learners with Spanish knowledge; indirect for English-only transfer.
 
 ## 10. Change and decision record
