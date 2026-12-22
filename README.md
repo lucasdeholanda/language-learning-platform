@@ -2,7 +2,7 @@
 
 An evidence-based, adaptive and language-agnostic language-learning platform.
 
-**Status:** Documentation foundation only. No application code exists. Architecture, technology and roadmap are proposals pending architect review (see [open questions](docs/decisions/open-questions.md)).
+**Status:** Documentation foundation only. No application code exists. Scope decisions D-01–D-07 are approved and recorded in [LLP-DEC-003–009](docs/decisions/); detailed architecture, technology selection and implementation contracts remain pending (see [open questions](docs/decisions/open-questions.md)).
 
 ## Goal
 
@@ -37,13 +37,13 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 | Pedagogy | [learning-model](docs/pedagogy/learning-model.md), [proficiency-framework](docs/pedagogy/proficiency-framework.md), [curriculum-design](docs/pedagogy/curriculum-design.md), [language-specific-requirements](docs/pedagogy/language-specific-requirements.md) |
 | Architecture | [architecture-overview](docs/architecture/architecture-overview.md), [v0-plan-revision-2](docs/architecture/v0-plan-revision-2.md), [language-agnostic-design](docs/architecture/language-agnostic-design.md), [ai-integration-principles](docs/architecture/ai-integration-principles.md), [offline-first-requirements](docs/architecture/offline-first-requirements.md) |
 | Product | [requirements](docs/product/requirements.md), [user-experience](docs/product/user-experience.md), [roadmap](docs/product/roadmap.md) |
-| Decisions | [open-questions](docs/decisions/open-questions.md) |
+| Decisions | [LLP-DEC-001–009](docs/decisions/), [open-questions](docs/decisions/open-questions.md) |
 
 ## Conventions
 
 - Each fact has one canonical home; other documents link to it instead of repeating it.
 - Documents are labelled **Requirement** (needed, technology-neutral), **Proposal** (suggested, not approved) or **Open** (undecided).
-- No technology choice is final unless recorded as approved in `docs/decisions/`.
+- Approved scope decisions are recorded in `docs/decisions/`; the demo/V0 technology stack is not selected until Lucas approves the evaluation recommendation.
 
 ## License
 
