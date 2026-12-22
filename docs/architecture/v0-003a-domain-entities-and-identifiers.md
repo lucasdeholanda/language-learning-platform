@@ -1,6 +1,6 @@
 # V0-003A — Core Domain Entities and Identifiers
 
-Status: **Contract proposal — architecture review complete; Lucas approval required before implementation**
+Status: **Approved canonical contract — LLP-DEC-012; implementation remains gated by listed dependencies**
 Ticket: V0-003A · Date: 22/12/2026
 Related: LLP-DEC-001, LLP-DEC-003, LLP-DEC-008, LLP-DEC-011; OQ-006b, OQ-013, OQ-014, OQ-016
 
