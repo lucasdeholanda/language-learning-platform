@@ -29,7 +29,7 @@ Key remaining details are tracked under OQ-002, OQ-013, OQ-014 and OQ-015 below.
 ## A. Immediate foundational decisions
 
 ### OQ-002
-**Demo/V0 product-foundation technology selection.** [LLP-DEC-004](demo-v0-technology-selection.md) approves evaluating and selecting the stack intended for the demo/V0 as the product foundation, rather than a disposable POC stack. The actual stack remains unselected. Evaluate client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing and deployment against approved requirements; Lucas must approve the recommendation.
+**Demo/V0 product-foundation technology selection — evaluation in progress; stack not selected.** [LLP-DEC-004](demo-v0-technology-selection.md) approves evaluating and selecting the stack intended for the demo/V0 as the product foundation, rather than a disposable POC stack. The current desk evaluation and conditional recommendation are recorded in [demo-v0-technology-evaluation](../architecture/demo-v0-technology-evaluation.md). The recommendation assumes a web/PWA-first target, which remains subject to Lucas's decision under OQ-004. Client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing and deployment must be evaluated together against approved requirements. Lucas must explicitly approve the selected stack; no technology is selected by the evaluation document.
 
 
 ### OQ-003
