@@ -1,6 +1,6 @@
 # V0-003D — Content Versioning and Release Contract
 
-Status: **Contract proposal — architecture review complete; Lucas approval required before implementation**
+Status: **Approved canonical contract — LLP-DEC-012; implementation remains gated by listed dependencies**
 Ticket: V0-003D · Date: 22/12/2026
 Related: LLP-DEC-007, LLP-DEC-009, LLP-DEC-011; V0-003A/B; OQ-008, OQ-009, OQ-012, OQ-013, OQ-014
 
@@ -94,4 +94,4 @@ Authoring/schema/build tooling (V0-007); reviewer roles/workflow/release authori
 
 ## 11. Status
 
-Architecture review is recorded in [V0-003A–D independent consistency review](v0-003-contract-consistency-review.md). Lucas approval is required before implementation. No content pipeline, release tooling, bulk authoring or deployment is authorized.
+Architecture review is recorded in [V0-003A–D independent consistency review](v0-003-contract-consistency-review.md). Approved by Lucas under LLP-DEC-012. Implementation remains blocked by the hard dependencies and owner gates listed in this contract and LLP-ARCH-012. No content pipeline, release tooling, bulk authoring or deployment is authorized.
