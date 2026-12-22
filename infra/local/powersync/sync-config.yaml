@@ -1,0 +1,8 @@
+# Synthetic acceptance fixture only; not the product sync contract.
+# Replace only after OQ-013 / V0-008 sync and privacy contracts are approved.
+config:
+  edition: 3
+streams:
+  local_test_records:
+    auto_subscribe: true
+    query: SELECT id, owner_id, payload, created_at FROM llp_test_records WHERE owner_id = auth.user_id()

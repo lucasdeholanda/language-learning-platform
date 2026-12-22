@@ -1,0 +1,9 @@
+{
+  auto_https off
+}
+http://api.localhost {
+  reverse_proxy api:3000
+}
+http://sync.localhost {
+  reverse_proxy powersync:8080
+}

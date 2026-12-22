@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://unpkg.com/@powersync/service-schema@latest/json-schema/powersync-config.json
+# Local synthetic-data evaluation only. Auth/JWKS issuer is OPEN until V0-008.
+replication:
+  connections:
+    - type: postgresql
+      uri: !env PS_SOURCE_URI
+      sslmode: disable
+storage:
+  type: postgresql
+  uri: !env PS_STORAGE_URI
+  sslmode: disable
+port: 8080
+sync_config:
+  path: /config/sync-config.yaml
+client_auth:
+  jwks_uri: http://api:3000/api/auth/jwks
+  audience: [powersync]
+system:
+  logging:
+    level: info
+    format: text

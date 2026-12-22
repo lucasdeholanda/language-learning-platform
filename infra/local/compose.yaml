@@ -1,0 +1,82 @@
+name: language-learning-platform-local
+services:
+  postgres:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Create infra/local/.env first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create infra/local/.env first}
+      POSTGRES_DB: postgres
+      APP_DB_NAME: ${APP_DB_NAME:-llp_app}
+      APP_DB_USER: ${APP_DB_USER:-llp_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Create infra/local/.env first}
+      PS_STORAGE_DB: ${PS_STORAGE_DB:-llp_powersync}
+      PS_STORAGE_USER: ${PS_STORAGE_USER:-powersync_storage}
+      PS_STORAGE_PASSWORD: ${PS_STORAGE_PASSWORD:?Create infra/local/.env first}
+      PS_SOURCE_USER: ${PS_SOURCE_USER:-powersync_source}
+      PS_SOURCE_PASSWORD: ${PS_SOURCE_PASSWORD:?Create infra/local/.env first}
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=10", "-c", "max_wal_senders=10"]
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./postgres/init/10-local-init.sh:/docker-entrypoint-initdb.d/10-local-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \\"$${POSTGRES_USER}\\" -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: "no"
+    networks: [backend]
+  api:
+    image: node:26.14.0-bookworm-slim
+    command: ["node", "/app/placeholder.mjs"]
+    environment:
+      PORT: "3000"
+    volumes:
+      - ./api/placeholder.mjs:/app/placeholder.mjs:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: "no"
+    networks: [backend]
+  powersync:
+    image: journeyapps/powersync-service:1.32.2
+    environment:
+      POWERSYNC_CONFIG_PATH: /config/powersync.yaml
+      PS_SOURCE_URI: postgresql://${PS_SOURCE_USER:-powersync_source}:${PS_SOURCE_PASSWORD:?Create infra/local/.env first}@postgres:5432/${APP_DB_NAME:-llp_app}?sslmode=disable
+      PS_STORAGE_URI: postgresql://${PS_STORAGE_USER:-powersync_storage}:${PS_STORAGE_PASSWORD:?Create infra/local/.env first}@postgres:5432/${PS_STORAGE_DB:-llp_powersync}?sslmode=disable
+    volumes:
+      - ./powersync:/config:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/probes/liveness').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: "no"
+    networks: [backend]
+  proxy:
+    image: caddy:2.11.9-alpine
+    ports:
+      - "127.0.0.1:${LOCAL_HTTP_PORT:-8080}:80"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+      powersync:
+        condition: service_healthy
+    restart: "no"
+    networks: [backend]
+networks:
+  backend:
+    driver: bridge
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
