@@ -180,7 +180,7 @@ Avoid a single generic confidence formula for every dimension. Recognition, huma
 
 The nine dimensions remain conceptually available, but a dashboard displaying all nine must not imply that all nine are assessed.
 
-**Proposal only — not an approved applicability contract.** The matrix below is an initial design hypothesis. It must be reviewed dimension by dimension and assessment mode by assessment mode; the review outcome and revised matrix must be recorded as the V0-011A deliverable. ChatGPT performs the architecture review. Lucas is the explicit final approval authority for the applicability contract. Until that approval is recorded, V0-011 implementation is blocked.
+**Initial proposal superseded for review by [V0-011A — Dimension and Assessment Applicability Contract](v0-011a-dimension-assessment-applicability-contract.md).** V0-011A corrects the initial matrix's conflation of assessment mode, dimension/construct and response channel, and documents a revised proposal plus pedagogical/architecture review. The revised matrix remains unapproved until Lucas explicitly approves it; V0-011 implementation remains blocked.
 
 Proposed initial applicability matrix:
 
