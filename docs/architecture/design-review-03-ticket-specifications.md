@@ -1,6 +1,6 @@
 # DESIGN-REVIEW-03 — Implementation-Ready Ticket Specifications
 
-**Status:** Revised ticket proposal reconciled with approved scope decisions D-01–D-07. These specifications are not implementation authorization.
+**Status:** Revised ticket proposal reconciled with approved decisions LLP-DEC-001–013. These specifications are not implementation authorization.
 **Branch:** `design/v0-plan-revision-2`
 **Base plan:** [v0 Plan Revision 2](v0-plan-revision-2.md)
 **Canonical constraints:** [Product requirements](../product/requirements.md), [offline-first requirements](offline-first-requirements.md), [LLP-DEC-001](../decisions/learner-model.md), [LLP-DEC-002](../decisions/initial-learner-profile.md), [approved decisions LLP-DEC-003–013](../decisions/README.md), [assessment and evidence](../research/assessment-and-evidence.md), [open questions](../decisions/open-questions.md).
@@ -1184,9 +1184,9 @@ Suggested review sequence:
 
 - OQ-002 is resolved by Lucas's approval in [LLP-DEC-011](../decisions/technology-foundation.md). The selected stack is not implementation authorization.
 - V0-003A–D contract proposals are documented in [V0-003A](v0-003a-domain-entities-and-identifiers.md), [V0-003B](v0-003b-assessment-attempt-evidence-contract.md), [V0-003C](v0-003c-proficiency-estimate-and-aggregation-contract.md) and [V0-003D](v0-003d-content-versioning-and-release-contract.md).
-- Their independent consistency review is [LLP-ARCH-012](v0-003-contract-consistency-review.md): PASS WITH CONDITIONS; no internal blocker found, but Lucas approval and listed dependencies remain.
-- [V0-002B](v0-002b-architecture-and-package-boundaries.md) is now a concrete architecture/package-boundary proposal. Lucas approval remains required before V0-006 or technology-dependent implementation.
-- The PowerSync acceptance evaluation is a mandatory pre-implementation gate using synthetic data only, isolated non-production resources, no cloud resources and no CI.
+- Their independent consistency review is [LLP-ARCH-012](v0-003-contract-consistency-review.md): PASS WITH CONDITIONS; no internal blocker found. V0-003A–D and V0-002B were subsequently approved under LLP-DEC-012; S-01–S-04 remain hard dependencies.
+- [V0-002B](v0-002b-architecture-and-package-boundaries.md) is the approved architecture/package-boundary baseline. V0-006 design is unlocked; workspace and application implementation are not authorized.
+- The bounded PowerSync evaluation is authorized under LLP-DEC-013 and planned in [powersync-acceptance-evaluation-plan](powersync-acceptance-evaluation-plan.md). It remains a mandatory pre-implementation gate; local installation/service/browser execution requires a separate Lucas-approved task.
 - OQ-013, OQ-014, OQ-016, hosting, OQ-018 and other owner gates remain open as identified in the decision and architecture records.
 - No application code, workspace, cloud resource, CI, deployment, PR or merge is authorized.
 
