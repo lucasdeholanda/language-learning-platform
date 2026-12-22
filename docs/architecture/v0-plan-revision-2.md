@@ -401,7 +401,7 @@ Preserve existing V0-001 through V0-028 identifiers where possible. Split oversi
 | ID | Revised scope | Priority |
 |---|---|---|
 | V0-001 | Record approved local-first/backend synchronization direction and enumerate detailed contracts | P0 |
-| V0-002 | Approve POC architecture boundaries, stack proposal, and decision register | P0 |
+| V0-002 | Evaluate and approve the intended demo/V0 product-foundation stack and architecture | P0 |
 | V0-003A | Define core domain entities and identifiers | P0 |
 | V0-003B | Define assessment, attempt, and evidence contracts | P0 |
 | V0-003C | Define proficiency, confidence, and aggregation contracts | P0 |
@@ -584,7 +584,7 @@ Each implementation ticket must include applicable items:
 
 | Risk | Consequence | Required mitigation |
 |---|---|---|
-| Sync scope left ambiguous | Data model may need substantial rework | Approve D-01 before implementation |
+| Detailed sync contracts left ambiguous | Data model and persistence may need substantial rework | Define identity, evidence, API, conflict, privacy and recovery contracts before sync implementation |
 | Evidence contract underspecified | Unreliable learner estimates | Define event, independence, validity, and provenance |
 | Confidence overstated | Misleading learner feedback | Categorical evidence-strength labels; validate before statistical claims |
 | Dimensions displayed without assessment | False impression of proficiency coverage | Capability status per dimension |
@@ -609,7 +609,7 @@ Each implementation ticket must include applicable items:
 | 6 | Hosted PWA | Installation, offline use, update compatibility, and recovery verified |
 | 7 | Controlled pilot | Approved protocol, safeguards, and pilot observations completed |
 
-The first vertical slice should be narrow. It should prove the architecture rather than attempt to implement every dimension. Vocabulary and grammar activities supporting recognition and production are a reasonable starting point; reading and listening follow. Writing and speaking should follow only after the review workflow is functional.
+The first vertical slice should be narrow. It should prove the approved local-first/backend architecture, including an offline evidence write followed by safe synchronization, rather than attempt to implement every dimension. Vocabulary and grammar activities supporting recognition and production are a reasonable starting point; reading and listening follow. Writing and speaking should follow only after the review workflow is functional.
 
 ## 11. Canonical documentation ownership
 
