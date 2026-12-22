@@ -2,7 +2,7 @@
 
 Status: Canonical register of undecided items, reclassified after Architectural Review 01. Owner of decisions: architect (ChatGPT) with Lucas as final authority. When a question is decided, record the decision in a new file in this folder and mark the question resolved here; do not delete it.
 
-**Nothing in this file is an approved decision.** Items under "Proposed decisions" are architect proposals awaiting Lucas's approval.
+**Approved decisions are recorded in LLP-DEC-001 through LLP-DEC-009.** Remaining entries below are unresolved questions; proposals are not approved unless a linked decision record says so.
 
 Classes: **A** Immediate foundational decisions · **B** Detailed architecture decisions · **C** Deferred.
 
@@ -20,11 +20,11 @@ Status: proposed by the architect, not approved by Lucas. Recorded in the docume
 
 Review 01 supplied the classification below and the proposals above. It supplied no per-question recommendations, so none are recorded for individual questions.
 
-## Proposed v0 plan revision
+## Approved V0 scope decisions
 
-[Architectural and backlog review — v0 Plan Revision 2](../architecture/v0-plan-revision-2.md) consolidates the second review into proposals for synchronization scope, POC technology boundaries, evidence and proficiency contracts, assessment applicability, language services, productive review, content releases, PWA delivery, backlog dependencies, verification, and the remaining pending questions.
+The V0 plan revision records approved decisions D-01–D-07 in [LLP-DEC-003–009](.). These settle synchronization direction, the demo/V0 technology-evaluation approach, core runtime-AI independence, TTS-first audio, roadmap scope, evidence transparency and separate content approval gates. They do not authorize implementation or settle detailed technical contracts.
 
-**Status:** proposal only. It does not approve any architecture decision, close any OQ, or authorize implementation. The pending-question table in that document maps proposals to existing OQ IDs; this register remains canonical for the status of those questions. In particular, OQ-002 remains deferred as the long-term technology decision, and OQ-013 remains open until synchronization scope is explicitly selected.
+Key remaining details are tracked under OQ-002, OQ-013, OQ-014 and OQ-015 below.
 
 ## A. Immediate foundational decisions
 
@@ -54,10 +54,10 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **Language varieties.** Which pt-BR and en-US varieties are the standard targets for text, audio and pronunciation; regional coverage.
 
 ### OQ-013
-**Offline and synchronization requirements.** Required behavior, conflict handling, which capabilities must work offline. See [offline-first-requirements](../architecture/offline-first-requirements.md).
+**RESOLVED IN DIRECTION; DETAILS OPEN — Local-first with backend synchronization is approved by [LLP-DEC-003](local-first-synchronization.md).** Remaining: offline capability boundaries, stable identity semantics, device/server responsibilities, API and synchronization protocol, upload/download semantics, retries, idempotency, duplicate detection, conflict handling, convergence, recovery, migration and scheduling consistency. See [offline-first-requirements](../architecture/offline-first-requirements.md).
 
 ### OQ-014
-**Privacy principles.** Data collected, retention, third-party sharing, applicable laws (for example Brazilian and US privacy law, children's data rules), and the scope and format of data portability. Needs legal input.
+**Privacy principles.** Data collected, retention, third-party sharing, applicable laws, consent, access, deletion and portability. Needs legal input and must be resolved before synchronizing personal learner data.
 
 ### OQ-019
 **Repository governance.** Branching and review process, whether and when CI is introduced, who approves merges.
@@ -74,10 +74,10 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **Review scheduling approach.** Which algorithm family, and how it is validated against learner data (an E4 hypothesis; see [learning-methods](../research/learning-methods.md#e4--product-hypotheses-requiring-validation)).
 
 ### OQ-010
-**AI usage and providers.** Which capabilities use AI, which providers, hosted vs on-device, cost limits. See [ai-integration-principles](../architecture/ai-integration-principles.md).
+**Optional AI usage and providers.** [LLP-DEC-005](runtime-ai-independence.md) approves independence of core learning from runtime LLM/cloud-AI services. Optional AI capabilities, providers, execution location, data flows, privacy controls and cost limits remain open. See [ai-integration-principles](../architecture/ai-integration-principles.md).
 
 ### OQ-015
-**Speech technology.** Speech recognition and synthesis capabilities, accuracy for the target accents, offline need (ASR assessment is E3).
+**TTS implementation details and future speech scope.** [LLP-DEC-006](tts-first-audio-scope.md) approves TTS-first audio for V0; provider/engine, target voice/variety, pre-generated versus runtime synthesis, quality, offline behavior, caching and fallback remain open. ASR, automated pronunciation scoring and learner recording are not approved.
 
 ### OQ-017
 **Evaluation of effectiveness.** How the product will be shown to improve proficiency (study design, external measures). See [assessment-and-evidence](../research/assessment-and-evidence.md).
@@ -91,7 +91,7 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **License.** Which license applies? Not assumed; no LICENSE file exists. Owner: Lucas.
 
 ### OQ-002
-**Final technology selection.** Languages, frameworks, storage and hosting. Nothing selected. A POC-only technology proposal may be considered separately; it does not resolve this long-term question.
+**Demo/V0 product-foundation technology selection.** [LLP-DEC-004](demo-v0-technology-selection.md) approves evaluating and selecting the stack intended for the demo/V0 as the product foundation, rather than a disposable POC stack. The actual stack remains unselected. Evaluate client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing and deployment against approved requirements; Lucas must approve the recommendation.
 
 ### OQ-016
 **Accounts and business model.** Authentication, pricing, funding. Out of scope until decided.
