@@ -24,7 +24,8 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 3. [Learning model](docs/pedagogy/learning-model.md) and [proficiency framework](docs/pedagogy/proficiency-framework.md)
 4. [Architecture overview](docs/architecture/architecture-overview.md)
 5. [v0 plan revision 2](docs/architecture/v0-plan-revision-2.md) — consolidated architecture and backlog review; proposals only, not implementation authorization.
-6. [Open questions](docs/decisions/open-questions.md) — everything not yet decided.
+6. [DESIGN-REVIEW-03 ticket specifications](docs/architecture/design-review-03-ticket-specifications.md) — proposed V0-001–V0-029 scopes, dependencies, approval gates and acceptance criteria; not implementation authorization.
+7. [Open questions](docs/decisions/open-questions.md) — everything not yet decided.
 
 ## Documentation map
 
