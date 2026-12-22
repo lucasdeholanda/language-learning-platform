@@ -1,9 +1,9 @@
 # DESIGN-REVIEW-03 — Implementation-Ready Ticket Specifications
 
-**Status:** Proposal for Lucas's review. These specifications are not implementation authorization.
+**Status:** Revised ticket proposal reconciled with approved scope decisions D-01–D-07. These specifications are not implementation authorization.
 **Branch:** `design/v0-plan-revision-2`
 **Base plan:** [v0 Plan Revision 2](v0-plan-revision-2.md)
-**Canonical constraints:** [Product requirements](../product/requirements.md), [offline-first requirements](offline-first-requirements.md), [conceptual learner-model decision](../decisions/learner-model.md), [initial learner profile](../decisions/initial-learner-profile.md), [assessment and evidence](../research/assessment-and-evidence.md), [open questions](../decisions/open-questions.md).
+**Canonical constraints:** [Product requirements](../product/requirements.md), [offline-first requirements](offline-first-requirements.md), [LLP-DEC-001](../decisions/learner-model.md), [LLP-DEC-002](../decisions/initial-learner-profile.md), [approved decisions LLP-DEC-003–009](../decisions/open-questions.md), [assessment and evidence](../research/assessment-and-evidence.md), [open questions](../decisions/open-questions.md).
 **Authority:** ChatGPT authors the design; Lucas approves product, UX and architecture decisions; Claude executes only separately approved, exact handoffs.
 
 ---
@@ -61,63 +61,63 @@ No CI or automated test sweep may be triggered without separate explicit approva
 
 A ticket may have more than one type of dependency. A dependency arrow in the plan does not itself grant permission to start work.
 
-## 3. Decision and approval gates
+## 3. Approved decisions and remaining gates
 
-The following are **not approved** by this document. Ticket descriptions must link to these gates rather than treating a proposal as settled.
+Decisions D-01–D-07 have been approved and are recorded in `docs/decisions/`. The gates below distinguish those settled directions from detailed designs and approvals that remain outstanding.
 
-| Gate | Question / proposal area | Required owner action | Affected tickets |
-|---|---|---|---|
-| G-01 | OQ-013: local-only prototype versus backend synchronization; Revision 2 D-01 | Select scope, explicitly accept unmet synchronization requirements if applicable, and record the decision | V0-001, 003A, 003D, 008, 025, 026, 029 |
-| G-02 | OQ-002: POC technology and architecture boundary; Revision 2 D-02 | Approve a POC-specific stack and boundaries, or direct an alternative. This does not resolve long-term production technology | V0-002, 006, 007, 008–014, 018, 020, 022–025, 029 |
-| G-03 | OQ-006b and Revision 2 D-06/D-08/D-09: evidence, estimate and correction contracts | Approve the implementation-level contracts after review against LLP-DEC-001; do not reopen the approved conceptual model without a separate decision | V0-003A–D, 004, 008, 009, 012, 013, 019, 022–024 |
-| G-04 | Revision 2 D-10 and LLP-DEC-001: assessment applicability | Approve the dimension/construct/task applicability design. Pedagogical proposals may be developed under standing pre-approval; implementation contract still requires architecture approval | V0-003B, 011, 012, 016, 017, 019, 022, 023 |
-| G-05 | OQ-008/OQ-009/OQ-011/OQ-012: authors, reviewers, sources, licensing and target varieties | Confirm qualified reviewer availability, permitted source material and target variety requirements | V0-005, 007, 015–019, 022, 027 |
-| G-06 | Revision 2 D-07/D-15: content and release approval gates | Approve the operational gate owners, evidence and release authority; pedagogical/linguistic criteria remain subject to qualified review | V0-005, 007, 015–017, 024 |
-| G-07 | OQ-014: privacy, consent, retention, deletion, sharing and portability | Approve privacy requirements with appropriate legal input before collecting learner data | V0-008, 018, 022, 026, 027, 029 |
-| G-08 | OQ-018: accessibility and interface language | Approve applicable accessibility standard and interface-language requirements; UX decisions require Lucas | V0-020, 021, 023, 027 |
-| G-09 | OQ-007: review scheduling | Approve a bounded experimental V0 policy and validation plan; do not claim optimality | V0-003C, 013, 023 |
-| G-10 | OQ-005: CEFR mapping | Approve mapping methodology and validation before reporting CEFR estimates | V0-012, 023; otherwise CEFR reporting stays out of scope |
-| G-11 | OQ-015 and Revision 2 D-04/D-05: runtime AI and speech boundary | Explicitly approve or reject V0 exclusions and local audio scope; future AI/speech choices remain open | V0-002, 018, 026; no ticket may add ASR or runtime LLM by implication |
-| G-12 | OQ-004/OQ-002: target platform and hosting | Select the POC platform and hosting provider, including operational ownership and cost | V0-025, 029 |
-| G-13 | OQ-019: repository governance and CI | Approve branch/review policy and any CI introduction separately | Any automation or CI work; none is authorized here |
-| G-14 | OQ-017: effectiveness evaluation | Approve a research protocol and external measures before efficacy claims or a study | V0-027 and any public learning-effectiveness claim |
+| Gate | Status / required action | Affected tickets |
+|---|---|---|
+| G-01 — Synchronization direction (D-01, OQ-013) | **Direction approved:** local-first with backend synchronization. Define stable learner/device/record identity, offline boundaries, API/sync contracts, conflict behavior, idempotency, retries, recovery and migration before implementation. OQ-013 remains open for details. | V0-001, 003A, 003B, 003D, 004, 008, 009, 025, 029 |
+| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Evaluation approach approved:** no disposable POC-only stack. Evaluate and propose the intended demo/V0 product foundation; Lucas must approve the actual stack. | V0-002 and technology-dependent tickets |
+| G-03 — Evidence and estimate contracts (D-06, OQ-006b) | Apply LLP-DEC-001 and LLP-DEC-008. Detailed evidence, correction, independence, aggregation and uncertainty contracts still require review/approval. | V0-003A–D, 004, 008, 009, 012, 013, 019, 022–024 |
+| G-04 — Assessment applicability | Pedagogical proposals may be developed under standing pre-approval; the implementation contract still requires architecture review and must conform to LLP-DEC-001. | V0-003B, 011, 012, 016, 017, 019, 022, 023 |
+| G-05 — Authors, reviewers, sources and varieties (OQ-008/009/011/012) | Confirm qualified reviewer availability, permitted source material, licensing and target varieties. | V0-005, 007, 015–019, 022, 027 |
+| G-06 — Content approval gates (D-07) | **Gate structure approved:** schema, linguistic, pedagogical and assessment-validity checks are distinct. Operational owners, evidence and release authority remain to be defined. | V0-005, 007, 015–017, 024 |
+| G-07 — Privacy and legal requirements (OQ-014) | Approve data minimization, consent, retention, deletion, access, sharing and portability with appropriate legal input before personal-data synchronization or collection. | V0-008, 018, 022, 026, 027, 029 |
+| G-08 — Accessibility and interface language (OQ-018) | Approve applicable accessibility standard and interface-language requirements; UX decisions remain with Lucas. | V0-020, 021, 023, 027 |
+| G-09 — Review scheduling (OQ-007) | Approve a bounded experimental V0 policy and validation plan; do not claim optimality. | V0-003C, 013, 023 |
+| G-10 — CEFR mapping (OQ-005) | Approve mapping methodology and validation before reporting CEFR estimates. | V0-012, 023 |
+| G-11 — Runtime AI and speech boundaries (D-03/D-04, OQ-010/015) | **Core AI independence and TTS-first direction approved.** Core learning must not require runtime LLM/cloud AI. TTS provider, voice, asset-generation/delivery model and offline behavior remain open. ASR, automated pronunciation scoring and learner recording are not approved. | V0-002, 017, 018, 026 |
+| G-12 — Platform and hosting (OQ-002/004) | Select the target platform and client/backend hosting, operational owner and cost constraints through the approved technology evaluation. | V0-025, 029 |
+| G-13 — Repository governance and CI (OQ-019) | Approve branch/review policy and any CI introduction separately. No CI or automation is authorized here. | Any automation or CI work |
+| G-14 — Effectiveness evaluation (OQ-017) | Approve a research protocol and external measures before efficacy claims or an effectiveness study. | V0-027 and public efficacy claims |
 
 **Important distinctions:**
-- G-01 is not satisfied by the general go-ahead for DESIGN-REVIEW-03. A local-only POC must be explicitly accepted as a scoped deviation from the multi-device synchronization requirement; it must not be described as satisfying that requirement.
-- G-02 approval of a POC stack does not resolve OQ-002's long-term technology decision.
-- G-03 implementation contracts must conform to LLP-DEC-001. They do not authorize an unreviewed statistical model or a new conceptual learner model.
-- G-04 is a pedagogical design topic, but a data/API/package implementation that embodies it remains subject to the relevant architecture gate.
-- G-11 exclusions are proposals until approved. No ticket may quietly add runtime AI, speech recognition, recording or third-party processing.
+- G-01 approves the direction only; it does not approve a synchronization protocol or permit implementation before the detailed contracts and privacy gate are satisfied.
+- G-02 approves a product-foundation evaluation, not a technology stack. The selected stack still requires Lucas's explicit approval.
+- G-03 does not reopen or replace the conceptual learner model in LLP-DEC-001.
+- G-06 approves separate content gate categories, not a named reviewer, release authority or a claim that any current content has passed.
+- G-11 does not authorize a TTS provider, runtime cloud synthesis, ASR, recording or optional runtime AI features.
 - No UX ticket is approved by the existence of a specification. Learner-facing flows, wording, layout and interaction decisions remain owner-reviewed.
 
 ## 4. Ticket catalogue
 
 The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. Scope is deliberately bounded. “Permitted paths” are documentation-level boundaries, not a license to invent implementation paths before G-02 and package boundaries are approved.
 
-### V0-001 — Decide synchronization scope
+### V0-001 — Record approved synchronization scope
 
-**Outcome:** An approved, explicit scope decision for the first usable V0/POC, with its effect on the existing offline and synchronization requirements recorded.
+**Outcome:** Record the approved local-first/backend synchronization direction and enumerate the detailed contracts required before implementation.
 
 **Scope**
-- Compare local-only single-device prototype and local-first multi-device synchronization.
-- Identify capabilities available offline in either option.
-- Record which existing requirements are met, unmet or deferred under the selected option.
-- Specify the implications for identity, data portability, conflicts, evidence retention and later migration at a requirements level.
+- Record D-01 / LLP-DEC-003 as local-first with backend synchronization.
+- Map the offline-first requirements to supported offline capabilities and online-dependent services.
+- Identify stable learner, device and syncable-record identity requirements.
+- Enumerate detailed sync, conflict, privacy, recovery and migration contracts without inventing their implementation.
 
-**Out of scope:** Implementing synchronization, authentication, a backend, export/import or conflict resolution.
+**Out of scope:** Implementing synchronization, authentication, backend services, export/import or conflict resolution.
 
-**Dependencies / gates:** OQ-013; G-01. G-02 is a soft dependency for translating the decision into technical boundaries.
+**Dependencies / gates:** D-01 / LLP-DEC-003 approved; OQ-013 remains open for detailed contracts. G-01.
 
 **Permitted paths:** Decision record under `docs/decisions/`; update `docs/decisions/open-questions.md` and affected requirement/architecture links only after approval.
 
 **Acceptance**
-- Lucas's selected option and rationale are explicit.
-- If local-only is selected, the decision names the synchronization requirement that remains unmet and prohibits claims of multi-device synchronization.
-- If multi-device is selected, identity, conflict, offline evidence and operational design work are listed as prerequisites; no synchronization algorithm is invented here.
-- OQ-013 is resolved or explicitly split with remaining questions retained.
-- No technology or backend provider is implied unless separately approved.
+- The approved local-first/backend direction and rationale are linked to LLP-DEC-003.
+- Offline capability boundaries and cross-device requirements are distinguished.
+- Stable identity, evidence integrity, privacy, conflict, retry, recovery and migration contracts are listed as prerequisites.
+- OQ-013 remains open for detailed synchronization design.
+- No provider, schema, protocol or algorithm is implied.
 
-**Verification:** Compare the approved decision against `offline-first-requirements.md` and `requirements.md`; confirm every requirement is marked satisfied, unmet or deferred. Review the diff for accidental closure of unrelated OQs.
+**Verification:** Compare LLP-DEC-003 against `offline-first-requirements.md` and `requirements.md`; confirm that the direction is recorded and detailed sync requirements remain open. Review for accidental closure of unrelated OQs.
 
 **Failure / block:** No owner selection; ambiguity about what “V0” promises; or a proposal presented as approved.
 
@@ -157,6 +157,8 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Define the meaning and relationships of learner, language pair/configuration, learning item, subskill/construct, activity, assessment specification, attempt, evidence observation, content version/release and review state.
 - Distinguish source records from derived state and caches.
 - Define identifier stability and reference semantics at a conceptual level.
+- Define stable learner identity across devices, distinct device identities, and globally unique/stable IDs for attempts, evidence, reviews, content references and other syncable records.
+- Define ownership and lifecycle expectations without selecting an authentication provider or storage schema.
 - Map concepts to LLP-DEC-001 without prescribing database tables or serialization.
 
 **Out of scope:** Database schema, API payloads, ORM entities or a final programming-language type system.
@@ -168,6 +170,8 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 **Acceptance**
 - Every entity has one definition and clear ownership.
 - Attempt, evidence, estimate and schedule state are not conflated.
+- Learner identity is stable across devices without conflating learner identity with device identity.
+- Syncable record IDs are stable, unique within the defined system boundary and suitable for idempotent transfer.
 - IDs remain stable across content updates where required.
 - The model preserves the conceptual distinctions in LLP-DEC-001.
 - Open modeling questions are listed rather than guessed.
@@ -377,18 +381,19 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-008 — Implement source evidence persistence and portability
 
-**Outcome:** Durable storage of source learner records, with data portability consistent with the approved synchronization scope.
+**Outcome:** Durable local storage and backend synchronization of source learner records, with data portability consistent with LLP-DEC-003 and approved detailed contracts.
 
 **Scope**
 - Persist attempts, evidence observations, review records and necessary provenance.
 - Validate data on write and import.
 - Preserve history and support approved correction/invalidation semantics.
-- Implement export/import or synchronization behavior only as selected in V0-001.
+- Implement local-first synchronization only after the detailed identity, evidence, API, conflict, retry, idempotency, privacy and recovery contracts are approved.
+- Implement export/import as a portability and recovery capability, not as a substitute for multi-device synchronization.
 - Define backup, recovery and schema-version compatibility.
 
-**Out of scope:** Derived proficiency calculations, UI presentation, or multi-device sync if local-only scope is approved.
+**Out of scope:** Derived proficiency calculations, UI presentation, or synchronization protocol design within this implementation ticket; those contracts must be approved as prerequisites.
 
-**Dependencies / gates:** Hard: V0-001, V0-002, V0-003A/B/D, V0-004, V0-006; G-01, G-02, G-03, G-07.
+**Dependencies / gates:** Hard: V0-001, V0-002, V0-003A/B/D, V0-004, V0-006 and approved detailed sync/API/privacy contracts; G-01, G-02, G-03, G-07.
 
 **Permitted paths:** Persistence adapter and data-contract paths approved by V0-006; no provider or database assumptions outside V0-002.
 
@@ -397,12 +402,13 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Invalid imports are rejected before partial application.
 - Duplicate/conflicting records follow approved rules.
 - No learner evidence is silently discarded or overwritten.
-- Export/import behavior matches the selected scope and is documented.
-- Backup and recovery have a tested procedure.
+- Offline source records synchronize across devices according to approved idempotency and conflict rules.
+- Export/import behavior supports portability and recovery and is documented.
+- Backup, recovery and re-sync have tested procedures.
 
-**Verification:** Persistence round-trip, restart, malformed import, duplicate import, interrupted operation and recovery tests. If sync is selected, add multi-device conflict/convergence tests.
+**Verification:** Persistence round-trip, restart, malformed import, duplicate import, interrupted operation and recovery tests. Multi-device idempotency, conflict/convergence, interrupted transfer and recovery tests are required.
 
-**Failure / block:** Privacy decision absent before personal data collection; sync implementation started without G-01; unrecoverable evidence loss.
+**Failure / block:** Privacy decision absent before personal-data synchronization; sync implementation started without approved detailed contracts; unrecoverable evidence loss or silent conflict resolution.
 
 ### V0-009 — Implement derived learner state and versioned aggregation
 
@@ -631,7 +637,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Define comprehension construct, task demand, scoring and relevant confounds.
 - Ensure audio is accessible through approved alternatives where required.
 
-**Out of scope:** Speech recognition, automated pronunciation scoring or claims of broad accent coverage.
+**Out of scope:** ASR, automated pronunciation scoring, learner recording or claims of broad accent coverage.
 
 **Dependencies / gates:** Hard: V0-005, V0-007, V0-015; G-05, G-06 and G-08. OQ-012 target audio varieties must be resolved for included assets.
 
@@ -650,15 +656,17 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-018 — Implement audio asset and playback compatibility
 
-**Outcome:** Reliable playback of approved audio assets within the selected platform and offline constraints.
+**Outcome:** Reliable playback of approved TTS-first audio assets within the selected platform and explicitly approved offline constraints.
 
 **Scope**
-- Implement audio loading, playback state, failure handling and caching according to the approved architecture.
+- Implement audio loading, playback state, failure handling and caching for approved TTS-generated assets according to the approved architecture.
+- Support pre-generated/versioned audio assets; runtime synthesis is not assumed.
+- Preserve metadata for language variety, voice characteristics, asset provenance, licensing and content version.
 - Preserve asset and content-release version identity.
 - Support the accessibility requirements and offline availability agreed for V0.
 - Provide a stable abstraction to learning activities.
 
-**Out of scope:** ASR, TTS, voice recording, speech analytics or third-party speech services unless separately approved.
+**Out of scope:** ASR, automated pronunciation scoring, learner recording, speech analytics and unapproved third-party speech services. TTS-first V0 audio is approved by LLP-DEC-006; provider and delivery details remain open.
 
 **Dependencies / gates:** Hard: V0-002, V0-006, V0-007 and approved audio assets from V0-017; G-02, G-08, G-11 and G-12 as applicable.
 
@@ -669,7 +677,8 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Offline behavior matches the selected scope.
 - Missing/corrupt assets fail clearly without corrupting learner evidence.
 - Playback controls meet approved accessibility requirements.
-- No unapproved recording or speech processing is present.
+- TTS-generated assets follow content approval and provenance gates.
+- No unapproved recording, ASR or speech processing is present.
 
 **Verification:** Online/offline playback, interrupted download, corrupt asset, update compatibility and keyboard/screen-reader checks.
 
@@ -853,9 +862,9 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Handle app/content/data compatibility and interrupted updates.
 - Preserve learner evidence across restarts and updates.
 
-**Out of scope:** Selecting hosting provider, automatic deployment or multi-device sync unless approved.
+**Out of scope:** Selecting a provider without approval, automatic deployment or implementing synchronization outside the approved contracts. Multi-device synchronization direction is approved by LLP-DEC-003.
 
-**Dependencies / gates:** Hard: V0-001, V0-002, V0-003D, V0-006, V0-008 and V0-007; G-01, G-02, G-07, G-12.
+**Dependencies / gates:** Hard: V0-001, V0-002, V0-003A/D, V0-006, V0-008, V0-007 and approved sync/privacy contracts; G-01, G-02, G-07, G-12.
 
 **Permitted paths:** PWA/service-worker/build configuration and offline tests approved by V0-006. CI/workflow paths remain forbidden without G-13.
 
@@ -956,14 +965,14 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-029 — Establish hosted PWA deployment, production verification and rollback
 
-**Outcome:** A manually deployable, hosted PWA with verified production-origin behavior and a documented rollback path.
+**Outcome:** A manually deployable hosted PWA and backend/API synchronization service with verified production-origin behavior, recovery and rollback.
 
 **Scope**
 - Select and approve hosting provider, operational owner and cost constraints.
-- Configure HTTPS and production build/release identity.
-- Define manual deployment and rollback procedures.
-- Verify installability, offline reload, content delivery and data compatibility from the hosted origin.
-- Document backup/recovery responsibilities where applicable.
+- Configure HTTPS, production build/release identity and backend/API service deployment.
+- Define manual client and backend deployment, compatibility and rollback procedures.
+- Verify installability, offline reload, content delivery, synchronization, authentication integration and data compatibility from the hosted origin.
+- Document backend backup, recovery, monitoring and operational ownership.
 
 **Out of scope:** Automatic deployment, CI/CD, choosing a provider without approval, or production learner-data collection.
 
@@ -973,9 +982,9 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Acceptance**
 - Hosting provider and operational owner are approved.
-- Production build is versioned and served over HTTPS.
-- Installation and offline learning are verified from the actual hosted origin.
-- Rollback to a previous compatible release is documented and tested.
+- Client and backend releases are versioned, compatible and served through approved secure endpoints.
+- Installation, offline learning and later synchronization are verified from the actual hosted origin.
+- Backend backup/recovery and client/server rollback to compatible releases are documented and tested.
 - Deployment is manual unless automatic deployment receives separate approval.
 - No learner data is collected before privacy gates pass.
 
@@ -989,7 +998,7 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 
 | Stage | Tickets | Exit condition |
 |---|---|---|
-| A. Owner decisions | V0-001, V0-002 | G-01/G-02 recorded; long-term technology remains open unless separately decided |
+| A. Owner decisions | V0-001, V0-002 | D-01 recorded; D-02 evaluation approach recorded; actual demo/V0 stack selection still requires approval |
 | B. Domain contracts | V0-003A–D, V0-004 | Domain, evidence, estimate and content-version contracts reviewed and approved |
 | C. Governance and boundaries | V0-005, V0-006, V0-015 | Review roles, package boundaries and source-permission process established |
 | D. Content pipeline | V0-007 | Representative samples validate and release process is approved |
@@ -1003,7 +1012,7 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 
 ### 5.1 Key dependency edges
 
-- V0-001 → V0-008 and V0-025; V0-001 also constrains V0-003A/D and V0-029.
+- V0-001 → V0-003A/D, V0-008, V0-025 and V0-029; detailed identity/sync/privacy contracts are hard prerequisites for sync implementation.
 - V0-002 → V0-006 and all technology-dependent implementation tickets.
 - V0-003A/B → V0-003C and V0-004; V0-003D → V0-007 and V0-025.
 - V0-005 → V0-007, V0-016/017 and V0-019/022.
@@ -1015,7 +1024,7 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 - V0-019 + V0-005 + privacy approval → V0-022.
 - V0-009 + V0-011 + V0-012 + UX approval → V0-023.
 - V0-008 + V0-007 → V0-024/025.
-- V0-025 + approved host → V0-029.
+- V0-025 + approved client/backend hosting and operations → V0-029.
 - V0-026 + stable release + explicit pilot approval → V0-027.
 
 ### 5.2 Parallel work that may be possible
@@ -1071,26 +1080,26 @@ An implementation ticket is complete only when all applicable items pass:
 The following remain open or deferred and must not be smuggled into ticket implementation:
 
 - OQ-001 licensing choice for the repository.
-- OQ-002 long-term production technology.
+- OQ-002 demo/V0 product-foundation stack selection (evaluation approach approved; stack itself pending).
 - OQ-004 target platforms beyond the approved POC scope.
 - OQ-005 CEFR mapping and certification.
 - OQ-006b learner-model implementation details not covered by approved contracts.
 - OQ-007 scheduler algorithm and validation beyond the approved experimental V0 policy.
 - OQ-008 content authors/reviewers and capacity.
 - OQ-009 content/data sources and licenses.
-- OQ-010 future AI usage/providers.
+- OQ-010 optional AI feature/provider choices; core learning runtime independence is approved by LLP-DEC-005.
 - OQ-011 linguistic research and qualified validation.
 - OQ-012 exact language varieties, regional coverage and audio accents.
-- OQ-013 synchronization and conflict behavior.
+- OQ-013 detailed synchronization, identity, conflict, retry, idempotency, recovery and migration behavior.
 - OQ-014 privacy, legal, retention, deletion, consent and portability details.
-- OQ-015 speech technology.
+- OQ-015 TTS provider, voice, asset-generation/delivery and offline behavior; ASR and learner recording are not approved.
 - OQ-016 accounts and business model.
 - OQ-017 effectiveness evaluation.
 - OQ-018 accessibility standard and interface language.
 - OQ-019 repository governance and CI.
 - Hosting provider, operational owner, pilot protocol and reviewer capacity.
 
-LLP-DEC-001 and LLP-DEC-002 remain approved and are constraints, not open decisions. The approved conceptual learner model must not be silently replaced by an implementation proposal.
+LLP-DEC-001 through LLP-DEC-009 are approved decision records and constraints, not open decisions. The approved conceptual learner model must not be silently replaced by an implementation proposal.
 
 ## 8. Approval request and next steps
 
@@ -1110,8 +1119,8 @@ Suggested review sequence:
 
 - Added as a new design proposal on `design/v0-plan-revision-2`.
 - No existing file is intentionally removed or rewritten by this deliverable.
-- No architecture proposal is marked approved.
-- No open question is closed by this document.
+- D-01–D-07 are recorded as approved; detailed technical designs remain open.
+- OQ-013 and OQ-002 retain the detailed work explicitly identified in their canonical entries.
 - No application code, CI workflow, deployment or pilot is authorized.
 - No local checkout is modified.
 - Verification required after publication: fetch this file from the branch, inspect the branch comparison against `main`, and confirm that only the intended new specification document was added by this commit.
