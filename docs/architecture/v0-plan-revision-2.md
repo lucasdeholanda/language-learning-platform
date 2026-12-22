@@ -58,7 +58,7 @@ These approvals establish scope and constraints, not detailed technical designs 
 **Proposal:** organize the application around four principal layers:
 
 ```text
-React UI
+Client UI
   -> Application services
        -> Learning domain and engine
        -> Application/domain ports
@@ -340,8 +340,8 @@ For each supported learning direction, include at least:
 
 - Instructional reading material.
 - Unseen reading assessment material.
-- Instructional listening material.
-- Unseen listening assessment material.
+- Instructional listening material using TTS-generated audio initially, under LLP-DEC-006.
+- Unseen listening assessment material using the same approved TTS-first V0 audio scope, with separate unseen content.
 - Vocabulary and grammar activities.
 - Productive tasks with a rubric if writing or speaking is claimed as supported.
 
