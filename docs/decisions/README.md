@@ -1,0 +1,21 @@
+# Decision Records
+
+This directory is the canonical register of approved decisions. Unresolved questions remain in [open-questions.md](open-questions.md). A decision record does not by itself authorize implementation.
+
+| ID | Decision | Status |
+|---|---|---|
+| [LLP-DEC-001](learner-model.md) | Conceptual learner model | Approved |
+| [LLP-DEC-002](initial-learner-profile.md) | Initial learner profile | Approved |
+| [LLP-DEC-003](local-first-synchronization.md) | Local-first synchronization scope | Approved |
+| [LLP-DEC-004](demo-v0-technology-selection.md) | Demo/V0 technology-selection boundary | Approved; stack selection pending |
+| [LLP-DEC-005](runtime-ai-independence.md) | Runtime AI independence for core learning | Approved |
+| [LLP-DEC-006](tts-first-audio-scope.md) | TTS-first audio scope | Approved |
+| [LLP-DEC-007](v0-roadmap-scope.md) | V0 roadmap scope exception | Approved |
+| [LLP-DEC-008](evidence-estimate-transparency.md) | Evidence and estimate transparency | Approved |
+| [LLP-DEC-009](content-approval-gates.md) | Content approval gates | Approved |
+
+## Status discipline
+
+- Approved records state the decision, scope, consequences and remaining boundaries.
+- Detailed designs and implementation contracts remain open unless explicitly resolved in a record.
+- Changes to an approved decision require a new explicit owner decision and an auditable update.
