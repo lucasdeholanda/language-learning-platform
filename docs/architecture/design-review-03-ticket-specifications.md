@@ -121,33 +121,35 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Failure / block:** No owner selection; ambiguity about what “V0” promises; or a proposal presented as approved.
 
-### V0-002 — Approve POC architecture and technology boundary
+### V0-002 — Evaluate and approve demo/V0 product-foundation architecture
 
-**Outcome:** A Lucas-approved, POC-specific architecture decision, distinct from the long-term production technology decision.
+**Outcome:** A documented technology evaluation and Lucas-approved stack recommendation for the intended demo/V0 product foundation, not a disposable POC stack.
 
 **Scope**
-- Present at least one viable alternative to the current POC stack proposal.
-- State runtime, build, test, storage, packaging and deployment implications.
-- Define the minimum dependency boundaries required to keep learning-domain logic independent of UI, persistence and browser APIs.
-- Record explicit exclusions and migration risks.
-- Preserve OQ-002 as deferred for long-term production technology unless Lucas separately resolves it.
+- Evaluate viable alternatives for client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing, deployment and maintainability.
+- Assess each candidate against local-first/backend synchronization, offline study, evidence integrity, privacy, accessibility and the approved language-learning domain constraints.
+- State runtime, build, test, storage, packaging, deployment, observability and operational implications.
+- Define dependency boundaries that keep learning-domain logic independent of UI, persistence, browser APIs, backend providers and runtime AI.
+- Record tradeoffs, exclusions, migration risks and unresolved long-term operational questions.
+- Recommend one coherent stack intended to underpin the demo/V0 and evolve with the product.
 
-**Out of scope:** Implementing the stack, creating a repository workspace, selecting a production architecture by implication, or introducing CI.
+**Out of scope:** Implementing the stack, creating a repository workspace, selecting a provider without Lucas's approval, deciding every long-term operational detail prematurely, or introducing CI.
 
-**Dependencies / gates:** G-02; G-01 must be considered because sync scope materially changes architecture. G-03 is a hard prerequisite for final domain boundary approval.
+**Dependencies / gates:** G-02; G-01 and LLP-DEC-003 are hard architectural constraints. G-03 is a hard prerequisite for final domain boundary approval.
 
-**Permitted paths:** Approved decision under `docs/decisions/`; update architecture overview and open questions only after owner approval.
+**Permitted paths:** Technology evaluation and decision documents under `docs/decisions/` and approved architecture documentation; no application workspace or CI workflow.
 
 **Acceptance**
-- Alternatives and tradeoffs are documented.
-- Lucas explicitly approves the POC stack and boundaries.
-- Long-term technology remains open unless explicitly decided.
-- No dependency, package manager, database, host or service is described as selected before approval.
-- The decision lists consequences for offline behavior, tests, portability and future synchronization.
+- Alternatives and tradeoffs are documented against the same approved requirements.
+- The recommendation is suitable as the intended demo/V0 product foundation and is not framed as a throwaway prototype.
+- Client, local persistence, backend/API and synchronization boundaries are addressed together.
+- Lucas explicitly approves the selected stack before technology-dependent implementation.
+- No dependency, package manager, database, host or service is described as selected before that approval.
+- Long-term decisions not needed for the demo/V0 are explicitly deferred rather than guessed.
 
-**Verification:** Cross-check the decision with OQ-002, OQ-013 and the canonical architecture constraints. Ensure no application files or CI workflows were created.
+**Verification:** Cross-check the evaluation against LLP-DEC-003/004, OQ-002, OQ-013, OQ-014 and canonical product/architecture constraints. Ensure no application files or CI workflows were created.
 
-**Failure / block:** Missing owner approval, unsupported assumptions about hosting or synchronization, or conflation of POC and production decisions.
+**Failure / block:** Missing owner approval, a stack that assumes local-only operation, unsupported hosting/sync assumptions, or conflation of an evaluation recommendation with an approved selection.
 
 ### V0-003A — Define core domain entities and identifiers
 
@@ -1113,7 +1115,7 @@ Suggested review sequence:
 4. Approve only a bounded implementation batch whose prerequisites are satisfied.
 5. Keep blocked tickets visible rather than weakening their acceptance criteria to make them appear ready.
 
-**Next planned design task:** LLP-ARCH-007 — research review of Brazilian Portuguese and American English for both learning directions. It should inform language-specific requirements and content tickets, and should be reconciled with these specifications before language-dependent implementation. Its research conclusions do not select technology or resolve unrelated architecture decisions.
+**Research dependency:** LLP-ARCH-007 is already documented in [the Brazilian Portuguese and American English research review](../research/brazilian-portuguese-american-english-review.md). Its conclusions are design inputs, not an approved syllabus or substitute for qualified linguistic review; reconcile applicable findings with language-specific requirements before language-dependent implementation.
 
 ## 9. Change and verification record
 
