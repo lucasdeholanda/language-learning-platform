@@ -68,7 +68,7 @@ Decisions D-01–D-07 have been approved and are recorded in `docs/decisions/`. 
 | Gate | Status / required action | Affected tickets |
 |---|---|---|
 | G-01 — Synchronization direction (D-01, OQ-013) | **Direction approved:** local-first with backend synchronization. Define stable learner/device/record identity, offline boundaries, API/sync contracts, conflict behavior, idempotency, retries, recovery and migration before implementation. OQ-013 remains open for details. | V0-001, 003A, 003B, 003D, 004, 008, 009, 025, 029 |
-| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Evaluation approach approved:** no disposable POC-only stack. Evaluate and propose the intended demo/V0 product foundation; Lucas must approve the actual stack. | V0-002A and technology-dependent tickets |
+| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Stack selected:** Lucas approved LLP-DEC-011. PowerSync remains conditional on its mandatory synthetic-data acceptance gate; V0-002B boundaries require separate Lucas approval. | V0-002A, V0-002B and technology-dependent tickets |
 | G-03 — Evidence and estimate contracts (D-06, OQ-006b) | Apply LLP-DEC-001 and LLP-DEC-008. Detailed evidence, correction, independence, aggregation and uncertainty contracts still require review/approval. | V0-003A–D, 004, 008, 009, 012, 013, 019, 022–024 |
 | G-04 — Assessment applicability | The nine-dimension applicability matrix is a proposal, not an approved contract. V0-011A must document pedagogical review and architecture review; ChatGPT performs the architecture review and Lucas explicitly approves the final applicability contract before V0-011 implementation. Pedagogical content decisions remain covered by the standing pre-approval. | V0-011A, V0-011, 012, 016, 017, 019, 022, 023 |
 | G-05 — Authors, reviewers, sources and varieties (OQ-008/009/011/012) | Confirm qualified reviewer availability, permitted source material, licensing and target varieties. | V0-005, 007, 015–019, 022, 027 |
@@ -84,7 +84,7 @@ Decisions D-01–D-07 have been approved and are recorded in `docs/decisions/`. 
 
 **Important distinctions:**
 - G-01 approves the direction only; it does not approve a synchronization protocol or permit implementation before the detailed contracts and privacy gate are satisfied.
-- G-02 approves the product-foundation evaluation process, not a technology stack. V0-002A records the selection only after Lucas's explicit approval; V0-002B separately gates final architecture/package boundaries.
+- G-02 selection is recorded in LLP-DEC-011 after Lucas's explicit approval. The PowerSync synthetic-data acceptance evaluation remains a mandatory pre-implementation gate; V0-002B separately gates final architecture/package boundaries.
 - G-03 does not reopen or replace the conceptual learner model in LLP-DEC-001.
 - G-06 approves separate content gate categories, not a named reviewer, release authority or a claim that any current content has passed.
 - G-11 does not authorize a TTS provider, runtime cloud synthesis, ASR, recording or optional runtime AI features.
@@ -142,7 +142,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Alternatives and tradeoffs are documented against the same approved requirements.
 - The recommendation is suitable as the intended demo/V0 product foundation and is not framed as a throwaway prototype.
 - Client, local persistence, backend/API and synchronization are evaluated together.
-- Lucas explicitly approves the selected technology foundation before technology-dependent implementation.
+- Lucas explicitly approved the selected technology foundation in LLP-DEC-011; the PowerSync acceptance gate must pass before sync implementation.
 - No dependency, package manager, database, host or service is described as selected before that approval.
 - Long-term decisions not needed for the demo/V0 are explicitly deferred rather than guessed.
 
@@ -1053,7 +1053,7 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 
 | Stage | Tickets | Exit condition |
 |---|---|---|
-| A. Owner decisions | V0-001, V0-002A | D-01 recorded; D-02 evaluation approach recorded; actual demo/V0 technology selection explicitly approved by Lucas |
+| A. Owner decisions | V0-001, V0-002A | D-01 recorded; D-02 evaluation approach recorded; selected stack recorded in LLP-DEC-011; PowerSync acceptance gate still pending |
 | B. Domain contracts and architecture boundaries | V0-002B, V0-003A–D, V0-004 | Final architecture boundaries and domain, evidence, estimate and content-version contracts reviewed and approved |
 | C. Governance and boundaries | V0-005, V0-006, V0-015 | Review roles, package boundaries and source-permission process established |
 | D. Content pipeline | V0-007 | Representative samples validate and release process is approved |
@@ -1136,7 +1136,7 @@ An implementation ticket is complete only when all applicable items pass:
 The following remain open or deferred and must not be smuggled into ticket implementation:
 
 - OQ-001 licensing choice for the repository.
-- OQ-002 demo/V0 product-foundation stack selection (evaluation approach approved; stack itself pending).
+- OQ-002 stack selection (resolved by LLP-DEC-011); PowerSync acceptance gate remains mandatory before implementation.
 - OQ-004 target platforms beyond the V0 scope and technology/platform selection approved for the demo/V0; no platform beyond the approved scope is implied.
 - OQ-005 CEFR mapping and certification.
 - OQ-006b learner-model implementation details not covered by approved contracts.
@@ -1178,3 +1178,14 @@ Suggested review sequence:
 - No application code, CI workflow, deployment or pilot is authorized.
 - No local checkout is modified.
 - Verify the complete documentation diff against the pre-task branch head and confirm that only the files and issues authorized by LLP-DOC-ARCH-009 changed.
+
+
+## 10. Architecture contract and decision status update (22/12/2026)
+
+- OQ-002 is resolved by Lucas's approval in [LLP-DEC-011](../decisions/technology-foundation.md). The selected stack is not implementation authorization.
+- V0-003A–D contract proposals are documented in [V0-003A](v0-003a-domain-entities-and-identifiers.md), [V0-003B](v0-003b-assessment-attempt-evidence-contract.md), [V0-003C](v0-003c-proficiency-estimate-and-aggregation-contract.md) and [V0-003D](v0-003d-content-versioning-and-release-contract.md).
+- Their independent consistency review is [LLP-ARCH-012](v0-003-contract-consistency-review.md): PASS WITH CONDITIONS; no internal blocker found, but Lucas approval and listed dependencies remain.
+- [V0-002B](v0-002b-architecture-and-package-boundaries.md) is now a concrete architecture/package-boundary proposal. Lucas approval remains required before V0-006 or technology-dependent implementation.
+- The PowerSync acceptance evaluation is a mandatory pre-implementation gate using synthetic data only, isolated non-production resources, no cloud resources and no CI.
+- OQ-013, OQ-014, OQ-016, hosting, OQ-018 and other owner gates remain open as identified in the decision and architecture records.
+- No application code, workspace, cloud resource, CI, deployment, PR or merge is authorized.
