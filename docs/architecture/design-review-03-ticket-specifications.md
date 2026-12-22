@@ -13,8 +13,8 @@
 This document converts the proposed V0-001–V0-029 backlog into reviewable work packages. It defines each ticket's outcome, boundaries, dependencies, decision prerequisites, acceptance criteria and verification evidence. It is intended to make later implementation handoffs precise without disguising unresolved choices as decisions.
 
 It does **not**:
-- approve any D-01–D-07 proposal or any other architecture proposal in Revision 2;
-- select synchronization scope, a technology stack, hosting, package layout, persistence, schema, API, statistical model or scheduler;
+- reopen, alter or replace approved decisions D-01–D-07; those decisions remain binding within their recorded scope;
+- select detailed synchronization contracts, a technology stack beyond the separately gated V0-002A decision, hosting, package layout, persistence, schema, API, statistical model or scheduler;
 - close or reclassify any open question;
 - authorize application code, deployment, data collection, CI, GitHub Actions or a pilot;
 - approve UX, visual design, interface language or learner-facing claims;
@@ -68,23 +68,23 @@ Decisions D-01–D-07 have been approved and are recorded in `docs/decisions/`. 
 | Gate | Status / required action | Affected tickets |
 |---|---|---|
 | G-01 — Synchronization direction (D-01, OQ-013) | **Direction approved:** local-first with backend synchronization. Define stable learner/device/record identity, offline boundaries, API/sync contracts, conflict behavior, idempotency, retries, recovery and migration before implementation. OQ-013 remains open for details. | V0-001, 003A, 003B, 003D, 004, 008, 009, 025, 029 |
-| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Evaluation approach approved:** no disposable POC-only stack. Evaluate and propose the intended demo/V0 product foundation; Lucas must approve the actual stack. | V0-002 and technology-dependent tickets |
+| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Evaluation approach approved:** no disposable POC-only stack. Evaluate and propose the intended demo/V0 product foundation; Lucas must approve the actual stack. | V0-002A and technology-dependent tickets |
 | G-03 — Evidence and estimate contracts (D-06, OQ-006b) | Apply LLP-DEC-001 and LLP-DEC-008. Detailed evidence, correction, independence, aggregation and uncertainty contracts still require review/approval. | V0-003A–D, 004, 008, 009, 012, 013, 019, 022–024 |
-| G-04 — Assessment applicability | Pedagogical proposals may be developed under standing pre-approval; the implementation contract still requires architecture review and must conform to LLP-DEC-001. | V0-003B, 011, 012, 016, 017, 019, 022, 023 |
+| G-04 — Assessment applicability | The nine-dimension applicability matrix is a proposal, not an approved contract. V0-011A must document pedagogical review and architecture review; ChatGPT performs the architecture review and Lucas explicitly approves the final applicability contract before V0-011 implementation. Pedagogical content decisions remain covered by the standing pre-approval. | V0-011A, V0-011, 012, 016, 017, 019, 022, 023 |
 | G-05 — Authors, reviewers, sources and varieties (OQ-008/009/011/012) | Confirm qualified reviewer availability, permitted source material, licensing and target varieties. | V0-005, 007, 015–019, 022, 027 |
 | G-06 — Content approval gates (D-07) | **Gate structure approved:** schema, linguistic, pedagogical and assessment-validity checks are distinct. Operational owners, evidence and release authority remain to be defined. | V0-005, 007, 015–017, 024 |
 | G-07 — Privacy and legal requirements (OQ-014) | Approve data minimization, consent, retention, deletion, access, sharing and portability with appropriate legal input before personal-data synchronization or collection. | V0-008, 018, 022, 026, 027, 029 |
 | G-08 — Accessibility and interface language (OQ-018) | Approve applicable accessibility standard and interface-language requirements; UX decisions remain with Lucas. | V0-020, 021, 023, 027 |
 | G-09 — Review scheduling (OQ-007) | Approve a bounded experimental V0 policy and validation plan; do not claim optimality. | V0-003C, 013, 023 |
 | G-10 — CEFR mapping (OQ-005) | Approve mapping methodology and validation before reporting CEFR estimates. | V0-012, 023 |
-| G-11 — Runtime AI and speech boundaries (D-03/D-04, OQ-010/015) | **Core AI independence and TTS-first direction approved.** Core learning must not require runtime LLM/cloud AI. TTS provider, voice, asset-generation/delivery model and offline behavior remain open. ASR, automated pronunciation scoring and learner recording are not approved. | V0-002, 017, 018, 026 |
+| G-11 — Runtime AI and speech boundaries (D-03/D-04, OQ-010/015) | **Core AI independence and TTS-first direction approved.** Core learning must not require runtime LLM/cloud AI. TTS provider, voice, asset-generation/delivery model and offline behavior remain open. ASR, automated pronunciation scoring and learner recording are not approved. | V0-002A, 017, 018, 026 |
 | G-12 — Platform and hosting (OQ-002/004) | Select the target platform and client/backend hosting, operational owner and cost constraints through the approved technology evaluation. | V0-025, 029 |
 | G-13 — Repository governance and CI (OQ-019) | Approve branch/review policy and any CI introduction separately. No CI or automation is authorized here. | Any automation or CI work |
 | G-14 — Effectiveness evaluation (OQ-017) | Approve a research protocol and external measures before efficacy claims or an effectiveness study. | V0-027 and public efficacy claims |
 
 **Important distinctions:**
 - G-01 approves the direction only; it does not approve a synchronization protocol or permit implementation before the detailed contracts and privacy gate are satisfied.
-- G-02 approves a product-foundation evaluation, not a technology stack. The selected stack still requires Lucas's explicit approval.
+- G-02 approves the product-foundation evaluation process, not a technology stack. V0-002A records the selection only after Lucas's explicit approval; V0-002B separately gates final architecture/package boundaries.
 - G-03 does not reopen or replace the conceptual learner model in LLP-DEC-001.
 - G-06 approves separate content gate categories, not a named reviewer, release authority or a claim that any current content has passed.
 - G-11 does not authorize a TTS provider, runtime cloud synthesis, ASR, recording or optional runtime AI features.
@@ -121,35 +121,61 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Failure / block:** No owner selection; ambiguity about what “V0” promises; or a proposal presented as approved.
 
-### V0-002 — Evaluate and approve demo/V0 product-foundation architecture
+### V0-002A — Evaluate and select the demo/V0 product technology foundation
 
-**Outcome:** A documented technology evaluation and Lucas-approved stack recommendation for the intended demo/V0 product foundation, not a disposable POC stack.
+**Outcome:** A documented evaluation and Lucas-approved selection of the technology foundation intended for the demo/V0 product, not a disposable POC stack.
 
 **Scope**
 - Evaluate viable alternatives for client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing, deployment and maintainability.
-- Assess each candidate against local-first/backend synchronization, offline study, evidence integrity, privacy, accessibility and the approved language-learning domain constraints.
+- Assess candidates against local-first/backend synchronization, offline study, evidence integrity, privacy, accessibility and approved language-learning constraints.
 - State runtime, build, test, storage, packaging, deployment, observability and operational implications.
-- Define dependency boundaries that keep learning-domain logic independent of UI, persistence, browser APIs, backend providers and runtime AI.
-- Record tradeoffs, exclusions, migration risks and unresolved long-term operational questions.
-- Recommend one coherent stack intended to underpin the demo/V0 and evolve with the product.
+- Compare tradeoffs, exclusions, migration risks and unresolved long-term operational questions.
+- Recommend one coherent technology foundation intended to underpin the demo/V0 and evolve with the product.
 
-**Out of scope:** Implementing the stack, creating a repository workspace, selecting a provider without Lucas's approval, deciding every long-term operational detail prematurely, or introducing CI.
+**Out of scope:** Final package/dependency boundaries, implementing the stack, creating a repository workspace, selecting providers without Lucas's approval, deciding every long-term operational detail prematurely, or introducing CI.
 
-**Dependencies / gates:** G-02; G-01 and LLP-DEC-003 are hard architectural constraints. G-03 is a hard prerequisite for final domain boundary approval.
+**Dependencies / gates:** G-02; D-01 / LLP-DEC-003 is a hard architectural constraint. Lucas must explicitly approve the selected technology foundation.
 
 **Permitted paths:** Technology evaluation and decision documents under `docs/decisions/` and approved architecture documentation; no application workspace or CI workflow.
 
 **Acceptance**
 - Alternatives and tradeoffs are documented against the same approved requirements.
 - The recommendation is suitable as the intended demo/V0 product foundation and is not framed as a throwaway prototype.
-- Client, local persistence, backend/API and synchronization boundaries are addressed together.
-- Lucas explicitly approves the selected stack before technology-dependent implementation.
+- Client, local persistence, backend/API and synchronization are evaluated together.
+- Lucas explicitly approves the selected technology foundation before technology-dependent implementation.
 - No dependency, package manager, database, host or service is described as selected before that approval.
 - Long-term decisions not needed for the demo/V0 are explicitly deferred rather than guessed.
 
 **Verification:** Cross-check the evaluation against LLP-DEC-003/004, OQ-002, OQ-013, OQ-014 and canonical product/architecture constraints. Ensure no application files or CI workflows were created.
 
-**Failure / block:** Missing owner approval, a stack that assumes local-only operation, unsupported hosting/sync assumptions, or conflation of an evaluation recommendation with an approved selection.
+**Failure / block:** Missing owner approval, a stack that assumes local-only operation, unsupported hosting/sync assumptions, or conflation of a recommendation with an approved selection.
+
+### V0-002AB — Review and approve final architecture and package boundaries
+
+**Outcome:** A coherent architecture-boundary proposal based on the selected V0-002A technology foundation and the approved domain/evidence contracts.
+
+**Scope**
+- Define responsibilities and dependency direction across the learning domain, application services, UI, local persistence, backend/API and synchronization adapters.
+- Define package/module boundaries and permitted dependency directions.
+- Demonstrate that core learning-domain logic remains independent of UI, browser APIs, persistence providers, backend providers and runtime AI.
+- Reconcile boundaries with approved entity, assessment, evidence, estimate and content-version contracts.
+- Record tradeoffs, unresolved questions and migration implications.
+
+**Out of scope:** Re-selecting the V0-002A stack, implementing packages, creating application workspace files, or introducing CI.
+
+**Dependencies / gates:** Hard: Lucas-approved V0-002A selection and reviewed V0-003A–D domain/evidence/content contracts; G-03. Lucas must explicitly approve the final architecture boundaries.
+
+**Permitted paths:** Architecture and decision documentation only; no application workspace or CI workflow.
+
+**Acceptance**
+- Boundaries are coherent with the selected stack and approved domain/evidence contracts.
+- Dependency rules and prohibited dependencies are explicit.
+- No implementation detail is presented as approved before Lucas's approval.
+- Lucas explicitly approves the final architecture and package boundaries before V0-006 or technology-dependent implementation.
+
+**Verification:** Trace each boundary to its approved requirement/contract and check for contradictions with D-01–D-07.
+
+**Failure / block:** Missing domain/evidence contracts, a boundary that undermines local-first/backend synchronization, or missing Lucas approval.
 
 ### V0-003A — Define core domain entities and identifiers
 
@@ -165,7 +191,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Database schema, API payloads, ORM entities or a final programming-language type system.
 
-**Dependencies / gates:** Hard: V0-001 and V0-002 decisions; G-03. Soft: V0-005.
+**Dependencies / gates:** Hard: V0-001 and V0-002A decisions; G-03. Soft: V0-005.
 
 **Permitted paths:** Canonical architecture/domain-contract document under `docs/architecture/`; update learner-model decision only if an approved conceptual clarification is required.
 
@@ -253,7 +279,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Choosing JSON/YAML/Markdown, implementing a build tool, or selecting a hosting provider.
 
-**Dependencies / gates:** Hard: V0-002 and G-02; G-03 for evidence references; G-06 for approval semantics.
+**Dependencies / gates:** Hard: V0-002A and G-02; G-03 for evidence references; G-06 for approval semantics.
 
 **Permitted paths:** Canonical content/release contract under `docs/architecture/`; links from curriculum documentation.
 
@@ -337,9 +363,9 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Choosing the stack before G-02, adding CI, or creating packages before the design is approved.
 
-**Dependencies / gates:** Hard: V0-002, V0-003A and G-02. Soft: V0-010.
+**Dependencies / gates:** Hard: V0-002B, V0-003A and G-02. Soft: V0-010.
 
-**Permitted paths:** Only implementation directories explicitly approved by V0-002; repository-level configuration files listed in the approved ticket. CI/workflow paths are forbidden unless separately authorized under G-13.
+**Permitted paths:** Only implementation directories explicitly approved by V0-002A; repository-level configuration files listed in the approved ticket. CI/workflow paths are forbidden unless separately authorized under G-13.
 
 **Acceptance**
 - Package responsibilities and dependency rules are documented.
@@ -365,7 +391,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Bulk curriculum production, selecting unlicensed corpora, or publishing unreviewed material.
 
-**Dependencies / gates:** Hard: V0-002, V0-003D, V0-005; G-02, G-05 and G-06. Soft: V0-015.
+**Dependencies / gates:** Hard: V0-002A, V0-003D, V0-005; G-02, G-05 and G-06. Soft: V0-015.
 
 **Permitted paths:** Approved content samples, schema/build tooling and documentation paths only; exact paths follow V0-006.
 
@@ -395,9 +421,9 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Derived proficiency calculations, UI presentation, or synchronization protocol design within this implementation ticket; those contracts must be approved as prerequisites.
 
-**Dependencies / gates:** Hard: V0-001, V0-002, V0-003A/B/D, V0-004, V0-006 and approved detailed sync/API/privacy contracts; G-01, G-02, G-03, G-07.
+**Dependencies / gates:** Hard: V0-001, V0-002A, V0-003A/B/D, V0-004, V0-006 and approved detailed sync/API/privacy contracts; G-01, G-02, G-03, G-07.
 
-**Permitted paths:** Persistence adapter and data-contract paths approved by V0-006; no provider or database assumptions outside V0-002.
+**Permitted paths:** Persistence adapter and data-contract paths approved by V0-006; no provider or database assumptions outside V0-002A.
 
 **Acceptance**
 - Source records survive restarts and supported offline use.
@@ -452,7 +478,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Claiming universal language agnosticism, automatic linguistic analysis without validated components, or selecting third-party language APIs.
 
-**Dependencies / gates:** Hard: V0-002, V0-003A, V0-006; G-02 and G-05 for target varieties. Soft: V0-014 and LLP-ARCH-007 research review.
+**Dependencies / gates:** Hard: V0-002A, V0-003A, V0-006; G-02 and G-05 for target varieties. Soft: V0-014 and LLP-ARCH-007 research review.
 
 **Permitted paths:** Language-service contracts and approved language configuration/content paths.
 
@@ -467,19 +493,45 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Failure / block:** Treating normalization as universal, erasing meaningful accents, or hard-coding language-specific branches into the engine.
 
-### V0-011 — Implement dimension and assessment-mode applicability
+### V0-011A — Review and approve dimension and assessment-mode applicability
 
-**Outcome:** A model that records which assessments can validly support which constructs and dimensions.
+**Outcome:** A reviewed and explicitly approved applicability matrix defining which assessment modes and task conditions can support each construct and dimension.
 
 **Scope**
-- Encode the approved applicability matrix and capability status: assessed, partially assessed or not assessed.
+- Review the proposed matrix in Section 4.5 of the V0 plan against LLP-DEC-001 and the assessment/evidence requirements.
+- Record pedagogical rationale, exceptions, unsupported combinations and evidence limitations.
+- Conduct architecture review of the proposed contract, including capability states and prevention of unrelated-score propagation.
+- Record the review outcome and the final matrix version in the canonical architecture documentation.
+
+**Out of scope:** Implementing the applicability model, claiming all nine dimensions are assessed, or designing learner-facing dashboard UX.
+
+**Dependencies / gates:** Hard: LLP-DEC-001, V0-003A/B and G-03. ChatGPT performs the architecture review; Lucas is the explicit final approval authority for the applicability contract. Pedagogical content decisions remain within the standing pre-approval.
+
+**Permitted paths:** Canonical architecture/assessment documentation only; no UI or application implementation.
+
+**Acceptance**
+- The proposed matrix is reviewed dimension by dimension and assessment mode by assessment mode.
+- Each supported, partial, unsupported or conditional combination has a rationale and evidence limitation.
+- The architecture review is recorded separately from pedagogical review.
+- Lucas explicitly approves the final applicability contract; until then it remains a proposal and V0-011 is blocked.
+
+**Verification:** Trace matrix entries to assessment constructs, response channels and task conditions; verify that no unsupported evidence attribution is authorized.
+
+**Failure / block:** Matrix presented as approved without the required reviews and Lucas approval, or unsupported universal applicability.
+
+### V0-011 — Implement dimension and assessment-mode applicability
+
+**Outcome:** A model that records which assessments can validly support which constructs and dimensions, using the applicability contract approved through V0-011A.
+
+**Scope**
+- Encode the Lucas-approved applicability matrix from V0-011A and capability status: assessed, partially assessed or not assessed.
 - Distinguish assessment mode, response channel, task conditions and target construct.
 - Prevent unsupported evidence attribution and unrelated-score propagation.
 - Allow language/curriculum-specific content to declare applicability.
 
 **Out of scope:** Claiming all nine dimensions are assessed; inventing a universal matrix; learner-facing dashboard design.
 
-**Dependencies / gates:** Hard: V0-003A/B, V0-005, V0-006; G-03, G-04 and G-06.
+**Dependencies / gates:** Hard: V0-003A/B, V0-005, V0-006 and V0-011A; G-03, G-04 and G-06.
 
 **Permitted paths:** Domain applicability model and tests; UI paths excluded.
 
@@ -671,7 +723,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** ASR, automated pronunciation scoring, learner recording, speech analytics and unapproved third-party speech services. TTS-first V0 audio is approved by LLP-DEC-006; provider and delivery details remain open.
 
-**Dependencies / gates:** Hard: V0-002, V0-006, V0-007 and approved audio assets from V0-017; G-02, G-08, G-11 and G-12 as applicable.
+**Dependencies / gates:** Hard: V0-002A, V0-006, V0-007 and approved audio assets from V0-017; G-02, G-08, G-11 and G-12 as applicable.
 
 **Permitted paths:** Media adapter, approved asset pipeline and relevant tests.
 
@@ -726,7 +778,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Choosing the product's interface language or visual UX.
 
-**Dependencies / gates:** Hard: V0-002, V0-006 and V0-007; G-02 and G-08. Soft: V0-010.
+**Dependencies / gates:** Hard: V0-002A, V0-006 and V0-007; G-02 and G-08. Soft: V0-010.
 
 **Permitted paths:** Language-context contract, content metadata and rendering logic approved by V0-006.
 
@@ -753,7 +805,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Selecting the applicable standard or making broad UX redesign decisions without Lucas.
 
-**Dependencies / gates:** G-08; hard: V0-002 and V0-006. Soft: V0-016–020.
+**Dependencies / gates:** G-08; hard: V0-002A and V0-006. Soft: V0-016–020.
 
 **Permitted paths:** Shared accessibility primitives, activity UI and tests explicitly approved by the UX/architecture decision.
 
@@ -867,7 +919,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Selecting a provider without approval, automatic deployment or implementing synchronization outside the approved contracts. Multi-device synchronization direction is approved by LLP-DEC-003.
 
-**Dependencies / gates:** Hard: V0-001, V0-002, V0-003A/D, V0-006, V0-008, V0-007 and approved sync/privacy contracts; G-01, G-02, G-07, G-12.
+**Dependencies / gates:** Hard: V0-001, V0-002A, V0-003A/D, V0-006, V0-008, V0-007 and approved sync/privacy contracts; G-01, G-02, G-07, G-12.
 
 **Permitted paths:** PWA/service-worker/build configuration and offline tests approved by V0-006. CI/workflow paths remain forbidden without G-13.
 
@@ -896,7 +948,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Legal advice, launching a pilot, collecting real data or changing the adult-only scope.
 
-**Dependencies / gates:** G-07 and G-08; hard: V0-001 and V0-002. Soft: V0-018, V0-022, V0-025 and V0-029.
+**Dependencies / gates:** G-07 and G-08; hard: V0-001 and V0-002A. Soft: V0-018, V0-022, V0-025 and V0-029.
 
 **Permitted paths:** Privacy/operations documentation and approved configuration paths only.
 
@@ -979,7 +1031,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Automatic deployment, CI/CD, choosing a provider without approval, or production learner-data collection.
 
-**Dependencies / gates:** Hard: V0-002, V0-025 and hosting/platform decision; G-02, G-12 and G-13 if automation is proposed. G-07 before handling learner data.
+**Dependencies / gates:** Hard: V0-002A, V0-025 and hosting/platform decision; G-02, G-12 and G-13 if automation is proposed. G-07 before handling learner data.
 
 **Permitted paths:** Hosting/deployment configuration and operations documentation explicitly approved by Lucas. Workflow/CI files are forbidden unless separately authorized.
 
@@ -1001,11 +1053,11 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 
 | Stage | Tickets | Exit condition |
 |---|---|---|
-| A. Owner decisions | V0-001, V0-002 | D-01 recorded; D-02 evaluation approach recorded; actual demo/V0 stack selection still requires approval |
+| A. Owner decisions | V0-001, V0-002A | D-01 recorded; D-02 evaluation approach recorded; actual demo/V0 stack selection still requires approval |
 | B. Domain contracts | V0-003A–D, V0-004 | Domain, evidence, estimate and content-version contracts reviewed and approved |
 | C. Governance and boundaries | V0-005, V0-006, V0-015 | Review roles, package boundaries and source-permission process established |
 | D. Content pipeline | V0-007 | Representative samples validate and release process is approved |
-| E. Core persistence and services | V0-008, V0-009, V0-010, V0-011 | Source data, derived state, language services and applicability are implemented and tested |
+| E. Core persistence and services | V0-008, V0-009, V0-010, V0-011A, V0-011 | Source data, derived state, language services and applicability are implemented and tested |
 | F. Learning engine | V0-012, V0-013, V0-014 | Estimates, scheduler and cross-language contracts pass acceptance |
 | G. Curriculum and media | V0-016, V0-017, V0-018 | Both directions have reviewed reading/listening samples and reliable playback |
 | H. Productive assessment (conditional) | V0-019, V0-022 | Rubrics and human-review operation approved and available; otherwise excluded |
@@ -1016,7 +1068,7 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 ### 5.1 Key dependency edges
 
 - V0-001 → V0-003A/D, V0-008, V0-025 and V0-029; detailed identity/sync/privacy contracts are hard prerequisites for sync implementation.
-- V0-002 → V0-006 and all technology-dependent implementation tickets.
+- V0-002A → V0-006 and all technology-dependent implementation tickets.
 - V0-003A/B → V0-003C and V0-004; V0-003D → V0-007 and V0-025.
 - V0-005 → V0-007, V0-016/017 and V0-019/022.
 - V0-006 → all implementation tickets that need package or runtime boundaries.
@@ -1084,7 +1136,7 @@ The following remain open or deferred and must not be smuggled into ticket imple
 
 - OQ-001 licensing choice for the repository.
 - OQ-002 demo/V0 product-foundation stack selection (evaluation approach approved; stack itself pending).
-- OQ-004 target platforms beyond the approved POC scope.
+- OQ-004 target platforms beyond the V0 scope and technology/platform selection approved for the demo/V0; no platform beyond the approved scope is implied.
 - OQ-005 CEFR mapping and certification.
 - OQ-006b learner-model implementation details not covered by approved contracts.
 - OQ-007 scheduler algorithm and validation beyond the approved experimental V0 policy.
@@ -1112,7 +1164,7 @@ Suggested review sequence:
 
 1. Confirm that ticket outcomes and boundaries cover the intended V0 scope.
 2. Correct any ticket that misstates an existing requirement or approved decision.
-3. Decide the owner gates separately, beginning with synchronization and POC architecture.
+3. Decide the owner gates separately, beginning with synchronization and demo/V0 technology selection.
 4. Approve only a bounded implementation batch whose prerequisites are satisfied.
 5. Keep blocked tickets visible rather than weakening their acceptance criteria to make them appear ready.
 
