@@ -123,7 +123,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-002A — Evaluate and select the demo/V0 product technology foundation
 
-**Outcome:** A documented evaluation and Lucas-approved selection of the technology foundation intended for the demo/V0 product, not a disposable POC stack.
+**Outcome:** A documented evaluation and Lucas-approved selection of the technology foundation intended for the demo/V0 product, not a disposable POC stack. **Status: selected in LLP-DEC-011; PowerSync acceptance gate remains pending.**
 
 **Scope**
 - Evaluate viable alternatives for client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing, deployment and maintainability.
@@ -134,7 +134,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Final package/dependency boundaries, implementing the stack, creating a repository workspace, selecting providers without Lucas's approval, deciding every long-term operational detail prematurely, or introducing CI.
 
-**Dependencies / gates:** G-02; D-01 / LLP-DEC-003 is a hard architectural constraint. Lucas must explicitly approve the selected technology foundation.
+**Dependencies / gates:** G-02; D-01 / LLP-DEC-003 is a hard architectural constraint. Lucas approved the selection in LLP-DEC-011. The PowerSync acceptance evaluation is a mandatory pre-implementation gate.
 
 **Permitted paths:** Technology evaluation and decision documents under `docs/decisions/` and approved architecture documentation; no application workspace or CI workflow.
 
@@ -143,7 +143,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - The recommendation is suitable as the intended demo/V0 product foundation and is not framed as a throwaway prototype.
 - Client, local persistence, backend/API and synchronization are evaluated together.
 - Lucas explicitly approved the selected technology foundation in LLP-DEC-011; the PowerSync acceptance gate must pass before sync implementation.
-- No dependency, package manager, database, host or service is described as selected before that approval.
+- The selected foundation matches LLP-DEC-011; unselected details (package manager, ORM, identity provider, host, region, UI library and CI) remain explicitly open.
 - Long-term decisions not needed for the demo/V0 are explicitly deferred rather than guessed.
 
 **Verification:** Cross-check the evaluation against LLP-DEC-003/004, OQ-002, OQ-013, OQ-014 and canonical product/architecture constraints. Ensure no application files or CI workflows were created.
@@ -1053,8 +1053,8 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 
 | Stage | Tickets | Exit condition |
 |---|---|---|
-| A. Owner decisions | V0-001, V0-002A | D-01 recorded; D-02 evaluation approach recorded; selected stack recorded in LLP-DEC-011; PowerSync acceptance gate still pending |
-| B. Domain contracts and architecture boundaries | V0-002B, V0-003A–D, V0-004 | Final architecture boundaries and domain, evidence, estimate and content-version contracts reviewed and approved |
+| A. Owner decisions | V0-001, V0-002A | D-01 recorded; D-02 evaluation approach recorded; stack selected in LLP-DEC-011; PowerSync acceptance gate remains pending |
+| B. Domain contracts and architecture boundaries | V0-003A–D, independent consistency review, V0-002B | Four domain/evidence/content contracts reviewed and approved; consistency review complete; Lucas approves V0-002B boundaries. V0-004 remains a separate hard prerequisite for evidence-estimate implementation |
 | C. Governance and boundaries | V0-005, V0-006, V0-015 | Review roles, package boundaries and source-permission process established |
 | D. Content pipeline | V0-007 | Representative samples validate and release process is approved |
 | E. Core persistence and services | V0-008, V0-009, V0-010, V0-011A, V0-011 | Source data, derived state, language services and applicability are implemented and tested |
@@ -1165,7 +1165,7 @@ Suggested review sequence:
 
 1. Confirm that ticket outcomes and boundaries cover the intended V0 scope.
 2. Correct any ticket that misstates an existing requirement or approved decision.
-3. Decide the owner gates separately, beginning with synchronization and demo/V0 technology selection.
+3. Review the selected foundation and mandatory PowerSync acceptance gate; approve the V0-003A–D contracts and V0-002B boundaries separately. OQ-013/OQ-014/OQ-016 and hosting remain owner gates.
 4. Approve only a bounded implementation batch whose prerequisites are satisfied.
 5. Keep blocked tickets visible rather than weakening their acceptance criteria to make them appear ready.
 
