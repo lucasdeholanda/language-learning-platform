@@ -1,0 +1,3 @@
+infra/local/**/*.sh text eol=lf
+infra/local/**/*.yaml text eol=lf
+infra/local/**/*.yml text eol=lf
