@@ -21,7 +21,7 @@ OQ-002 is resolved by the explicit selection in [LLP-DEC-011](technology-foundat
 
 - V0-002 must evaluate and propose the intended demo/V0 product foundation, not a disposable stack.
 - The selected stack is recorded in LLP-DEC-011; the PowerSync evaluation gate remains open until its acceptance criteria pass.
-- Technology-dependent implementation remains blocked by the PowerSync gate and the separate V0-002B architecture approval.
+- V0-002B architecture boundaries were approved under LLP-DEC-012, unlocking V0-006 design only. Sync implementation remains blocked by the mandatory PowerSync acceptance gate and OQ-013/OQ-014; other implementation remains subject to its ticket prerequisites and separate Lucas authorization.
 - The architecture should avoid unnecessary premature commitment to long-term hosting/operations where those details do not affect the demo/V0 decision.
 
 ## Alternatives considered
