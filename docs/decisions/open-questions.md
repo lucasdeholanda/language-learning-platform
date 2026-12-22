@@ -85,7 +85,7 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 ### OQ-018
 **Accessibility and interface language.** Accessibility standards to meet; UI language(s).
 
-## C. Deferred
+## C. Deferred / staged decisions
 
 ### OQ-001
 **License.** Which license applies? Not assumed; no LICENSE file exists. Owner: Lucas.
@@ -98,4 +98,4 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 
 ## Reclassification from the first draft
 
-Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-002, OQ-016. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003 is resolved; OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
+Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-016. OQ-002 is now an active foundational evaluation/selection item under LLP-DEC-004. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003 is resolved; OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
