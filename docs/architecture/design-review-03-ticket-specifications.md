@@ -150,7 +150,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Failure / block:** Missing owner approval, a stack that assumes local-only operation, unsupported hosting/sync assumptions, or conflation of a recommendation with an approved selection.
 
-### V0-002AB — Review and approve final architecture and package boundaries
+### V0-002B — Review and approve final architecture and package boundaries
 
 **Outcome:** A coherent architecture-boundary proposal based on the selected V0-002A technology foundation and the approved domain/evidence contracts.
 
@@ -365,7 +365,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Dependencies / gates:** Hard: V0-002B, V0-003A and G-02. Soft: V0-010.
 
-**Permitted paths:** Only implementation directories explicitly approved by V0-002A; repository-level configuration files listed in the approved ticket. CI/workflow paths are forbidden unless separately authorized under G-13.
+**Permitted paths:** Only implementation directories explicitly approved by V0-002B; repository-level configuration files listed in the approved ticket. CI/workflow paths are forbidden unless separately authorized under G-13.
 
 **Acceptance**
 - Package responsibilities and dependency rules are documented.
@@ -1053,8 +1053,8 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 
 | Stage | Tickets | Exit condition |
 |---|---|---|
-| A. Owner decisions | V0-001, V0-002A | D-01 recorded; D-02 evaluation approach recorded; actual demo/V0 stack selection still requires approval |
-| B. Domain contracts | V0-003A–D, V0-004 | Domain, evidence, estimate and content-version contracts reviewed and approved |
+| A. Owner decisions | V0-001, V0-002A | D-01 recorded; D-02 evaluation approach recorded; actual demo/V0 technology selection explicitly approved by Lucas |
+| B. Domain contracts and architecture boundaries | V0-002B, V0-003A–D, V0-004 | Final architecture boundaries and domain, evidence, estimate and content-version contracts reviewed and approved |
 | C. Governance and boundaries | V0-005, V0-006, V0-015 | Review roles, package boundaries and source-permission process established |
 | D. Content pipeline | V0-007 | Representative samples validate and release process is approved |
 | E. Core persistence and services | V0-008, V0-009, V0-010, V0-011A, V0-011 | Source data, derived state, language services and applicability are implemented and tested |
@@ -1068,7 +1068,8 @@ This is a proposed dependency order, not a schedule or authorization. Work can b
 ### 5.1 Key dependency edges
 
 - V0-001 → V0-003A/D, V0-008, V0-025 and V0-029; detailed identity/sync/privacy contracts are hard prerequisites for sync implementation.
-- V0-002A → V0-006 and all technology-dependent implementation tickets.
+- V0-002A → V0-002B and all technology-dependent evaluation/contract work.
+- V0-002B → V0-006 and implementation tickets that require approved package boundaries.
 - V0-003A/B → V0-003C and V0-004; V0-003D → V0-007 and V0-025.
 - V0-005 → V0-007, V0-016/017 and V0-019/022.
 - V0-006 → all implementation tickets that need package or runtime boundaries.
@@ -1172,10 +1173,8 @@ Suggested review sequence:
 
 ## 9. Change and verification record
 
-- Added as a new design proposal on `design/v0-plan-revision-2`.
-- No existing file is intentionally removed or rewritten by this deliverable.
-- D-01–D-07 are recorded as approved; detailed technical designs remain open.
-- OQ-013 and OQ-002 retain the detailed work explicitly identified in their canonical entries.
+- This existing ticket-specification proposal was reconciled with the approved decisions D-01–D-07 and the current architecture/roadmap records.
+- D-01–D-07 remain unchanged; detailed technical designs and the V0-002B/V0-011A approval gates remain open.
 - No application code, CI workflow, deployment or pilot is authorized.
 - No local checkout is modified.
-- Verification required after publication: fetch this file from the branch, inspect the branch comparison against `main`, and confirm that only the intended new specification document was added by this commit.
+- Verify the complete documentation diff against the pre-task branch head and confirm that only the files and issues authorized by LLP-DOC-ARCH-009 changed.
