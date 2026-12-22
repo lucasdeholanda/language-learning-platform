@@ -4,7 +4,7 @@ Review ID: LLP-ARCH-012
 Date: 22/12/2026
 Reviewer: ChatGPT (independent architecture review)
 Scope: V0-003A core entities/identifiers; V0-003B assessment/attempt/evidence; V0-003C proficiency/uncertainty/aggregation; V0-003D content versioning/releases.
-Status: **PASS WITH CONDITIONS — no internal blocker found; Lucas approval and listed external gates remain mandatory.**
+Status: **PASS WITH CONDITIONS — no internal blocker found; V0-003A–D approved by Lucas under LLP-DEC-012; listed hard dependencies remain mandatory.**
 
 ## 1. Review method
 
@@ -95,7 +95,7 @@ This is a document-level architecture review, not implementation verification, p
 
 ## 4. Blockers and implementation readiness
 
-No internal contradiction requires rewriting the four contracts before owner review. However, **they are not yet approved contracts**: Lucas must approve the four proposals. The following remain hard implementation blockers:
+No internal contradiction requires rewriting the four contracts before owner review. The four contracts were subsequently approved by Lucas under LLP-DEC-012. The following remain hard implementation blockers:
 - OQ-013 detailed identity/synchronization/API/conflict/recovery contract;
 - OQ-014 privacy/legal requirements before personal learner-data synchronization;
 - OQ-016 account/identity lifecycle where accounts are needed;
@@ -109,4 +109,9 @@ The PowerSync acceptance gate in LLP-DEC-011 is also mandatory before implementi
 
 **PASS WITH CONDITIONS.** The four contracts are mutually consistent at the requested domain/architecture level and preserve the approved conceptual learner model. They avoid premature schema, API, statistical, authoring-format and UX decisions. No blocker-level contradiction was found.
 
-This conclusion is not Lucas approval, pedagogical or linguistic validation, statistical validation, privacy/legal clearance, or authorization to implement. Lucas approval is requested separately for V0-003A–D. V0-002B may now be reviewed against these contract proposals, but its final architecture boundaries also require Lucas approval.
+This conclusion is not pedagogical or linguistic validation, statistical validation, privacy/legal clearance, or authorization to implement. Lucas approved V0-003A–D and V0-002B under LLP-DEC-012. The significant findings S-01–S-04 remain hard dependencies; the approval does not waive them.
+
+
+## 6. Owner approval update (22/12/2026)
+
+Lucas approved V0-003A–D as the canonical domain/evidence/content contracts and approved V0-002B architecture/package boundaries. See [LLP-DEC-012](../decisions/architecture-contracts-and-boundaries.md). The four significant findings remain hard dependencies; they are not waived by contract approval. V0-006 design is unlocked, but implementation is not.
