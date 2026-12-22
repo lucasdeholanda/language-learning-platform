@@ -1,4 +1,5 @@
 # Domain Contracts and Architecture Boundaries
+Work item: LLP-ARCH-013 — Record Lucas's approval of V0-003A–D and V0-002B
 
 Decision ID: LLP-DEC-012
 Status: Approved
