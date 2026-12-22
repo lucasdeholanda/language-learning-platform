@@ -24,12 +24,15 @@ The original v0 direction is worth retaining, but the plan is not implementation
 
 ## 2. Scope and status rules
 
-This document records proposals, not decisions. Use these labels:
+This document contains both summaries of approved decisions and proposals for unresolved design work. Approved decisions are listed in Section 3 and the decision register in Section 7; their canonical records in `docs/decisions/` control if wording here differs. Other design recommendations remain proposals unless explicitly approved and recorded by Lucas. Use these labels:
 
 - **Requirement:** a product or architectural constraint already present in canonical project documents.
 - **Proposal:** a recommended design choice awaiting approval.
 - **Open:** a question that cannot be resolved from existing approved requirements.
 - **Deferred:** intentionally outside v0; it remains open for future product decisions.
+- **Approved:** Lucas has explicitly approved the decision and it is recorded in a canonical decision record. A review, recommendation or ticket specification alone is not approval.
+- **Reviewed:** the named review has taken place; this does not by itself mean the proposal is approved.
+- **Implementation authorized:** Lucas has separately approved a bounded implementation task or batch; an approved decision does not itself authorize implementation.
 
 The existing repository rule remains in force: architectural decisions require explicit approval and must be recorded in `docs/decisions/`. Until then, they remain open in `docs/decisions/open-questions.md`.
 
@@ -177,6 +180,8 @@ Avoid a single generic confidence formula for every dimension. Recognition, huma
 
 The nine dimensions remain conceptually available, but a dashboard displaying all nine must not imply that all nine are assessed.
 
+**Proposal only — not an approved applicability contract.** The matrix below is an initial design hypothesis. It must be reviewed dimension by dimension and assessment mode by assessment mode; the review outcome and revised matrix must be recorded as the V0-011A deliverable. ChatGPT performs the architecture review. Lucas is the explicit final approval authority for the applicability contract. Until that approval is recorded, V0-011 implementation is blocked.
+
 Proposed initial applicability matrix:
 
 | Dimension | Perception / recognition | Recall | Production / application | Human review |
@@ -191,7 +196,7 @@ Proposed initial applicability matrix:
 | Fluency | Not generally applicable | Not generally applicable | Yes | Yes |
 | Pragmatic competence | Context interpretation | Contextual retrieval | Context-sensitive production | Often |
 
-This matrix is a proposal and requires pedagogical review. The final contract must define valid evidence for each dimension and avoid forcing every assessment mode onto every dimension.
+This matrix requires pedagogical review and architecture review before approval. The final contract must define valid evidence for each dimension and avoid forcing every assessment mode onto every dimension. Pedagogical content decisions remain covered by the standing pre-approval; approval of the architecture applicability contract remains a separate Lucas decision.
 
 Use learner-facing capability statuses:
 
@@ -401,7 +406,8 @@ Preserve existing V0-001 through V0-028 identifiers where possible. Split oversi
 | ID | Revised scope | Priority |
 |---|---|---|
 | V0-001 | Record approved local-first/backend synchronization direction and enumerate detailed contracts | P0 |
-| V0-002 | Evaluate and approve the intended demo/V0 product-foundation stack and architecture | P0 |
+| V0-002A | Evaluate and select the intended demo/V0 product technology foundation | P0 |
+| V0-002B | Review and approve final architecture and package boundaries after domain/evidence contracts | P0 |
 | V0-003A | Define core domain entities and identifiers | P0 |
 | V0-003B | Define assessment, attempt, and evidence contracts | P0 |
 | V0-003C | Define proficiency, confidence, and aggregation contracts | P0 |
@@ -418,7 +424,8 @@ Preserve existing V0-001 through V0-028 identifiers where possible. Split oversi
 | ID | Revised scope | Priority |
 |---|---|---|
 | V0-010 | Implement language-service interface and capability declarations | P0 |
-| V0-011 | Implement dimension and assessment-mode applicability model | P0 |
+| V0-011A | Review and obtain Lucas's approval of the dimension/assessment applicability contract | P0 |
+| V0-011 | Implement dimension and assessment-mode applicability model using the approved V0-011A contract | P0 |
 | V0-012 | Implement evidence aggregation and proficiency estimates | P0 |
 | V0-013 | Implement deterministic, versioned review scheduler | P0 |
 | V0-014 | Implement cross-language contract test suite | P0 |
@@ -460,7 +467,8 @@ Proposed hard-dependency structure:
 
 ```text
 V0-001 Approved sync direction ─┐
-V0-002 Architecture decision ───┼-> V0-003A-D contracts
+V0-002A Technology selection ─────┼-> V0-003A-D contracts
+V0-003A-D + G-03 ────────────────┼-> V0-002B Final architecture boundaries
 V0-004 Evidence rules ──────────┤
 V0-005 Review/approval rules ───┤
 V0-006 Package boundaries ──────┘
@@ -468,7 +476,8 @@ V0-006 Package boundaries ──────┘
 V0-003A/B/D + V0-004 + V0-006 + approved sync/privacy contracts -> V0-008 Local persistence + backend sync
 V0-003 + V0-004 -> V0-009 Derived state
 V0-003 + V0-006 -> V0-010 Language services
-V0-003 + V0-005 -> V0-011 Assessment applicability
+V0-003A/B + G-03 -> V0-011A Applicability review and Lucas approval
+V0-011A + V0-006 -> V0-011 Assessment applicability
 V0-007 -> V0-016/017 Content releases
 V0-008 + V0-009 + V0-010 + V0-011 -> V0-012 Proficiency engine
 V0-012 + V0-004 -> V0-013 Scheduler
@@ -651,7 +660,7 @@ The scope decisions D-01–D-07 are approved and recorded in LLP-DEC-003–009. 
 | Hosting and operations | OQ-002 / OQ-004 | Select client/backend hosting, operational owner, costs, backup and rollback. |
 | Pilot protocol and reviewer availability | OQ-008 / OQ-011 / OQ-014 / OQ-018 | Eligibility, consent, access, retention, accessibility and qualified reviewer capacity. |
 
-Other deferred items remain deferred: repository license (OQ-001), target platforms beyond the approved V0 evaluation (OQ-004), and broader accounts/business model (OQ-016).
+Other deferred items remain deferred: repository license (OQ-001), target platforms outside the selected demo/V0 platform scope (OQ-004), and broader accounts/business model (OQ-016).
 
 ### Remaining approval gates
 
