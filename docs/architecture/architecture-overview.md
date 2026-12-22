@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Status: Draft. **Requirements and constraints only.** No technology, framework, data store, platform or implementation approach has been chosen. These are decisions for the architect ([open-questions](../decisions/open-questions.md)).
+Status: Draft. **Requirements and constraints only.** No technology, framework, data store or platform has been selected. The approved architectural direction is local-first with backend synchronization ([LLP-DEC-003](../decisions/local-first-synchronization.md)); detailed synchronization contracts remain open. The demo/V0 technology foundation and final architecture boundaries remain subject to the explicit approvals described in [open-questions](../decisions/open-questions.md).
 
 ## Required capabilities
 
@@ -33,6 +33,6 @@ Derived from [learning-model](../pedagogy/learning-model.md) and [requirements](
 
 ## Not decided
 
-Application platforms, languages and frameworks, storage, backend vs local-first split, synchronization approach, speech technology, hosting, authentication, analytics. See [open-questions](../decisions/open-questions.md).
+Application platforms, languages and frameworks, storage technology, synchronization protocol and detailed responsibilities, speech technology, hosting, authentication and analytics remain undecided. The local-first/backend-synchronization direction itself is approved by [LLP-DEC-003](../decisions/local-first-synchronization.md); see [open-questions](../decisions/open-questions.md) for unresolved details.
 
 Do not infer a choice from any wording in these documents.
