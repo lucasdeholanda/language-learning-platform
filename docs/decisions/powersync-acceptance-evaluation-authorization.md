@@ -1,4 +1,5 @@
 # PowerSync Acceptance Evaluation Authorization
+Work item: LLP-ARCH-013 — Record bounded PowerSync evaluation authorization
 
 Decision ID: LLP-DEC-013
 Status: Authorized — bounded evaluation only
