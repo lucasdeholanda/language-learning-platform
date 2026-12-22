@@ -4,8 +4,8 @@ Work item: LLP-ARCH-015 — PowerSync acceptance evaluation plan
 Evaluation ID: LLP-POWERSYNC-ACCEPT-001
 Authorization: LLP-DEC-013
 Date: 22/12/2026
-Status: **Evaluation plan published; local execution task not yet approved**
-Related: LLP-DEC-011, LLP-DEC-012, LLP-DEC-013, V0-002A, V0-002B, V0-006; OQ-013/OQ-014/OQ-016
+Status: **Evaluation plan and browser test matrix approved; local execution tasks not approved**
+Related: LLP-DEC-011, LLP-DEC-012, LLP-DEC-013, LLP-DEC-014, V0-002A, V0-002B, V0-006; OQ-013/OQ-014/OQ-016
 
 ## 1. Purpose
 
@@ -69,7 +69,7 @@ No service binds to a public interface. Use throwaway credentials. Any cleanup o
 
 ## 6. Browser/device matrix
 
-The project requirement is PC and phone browsers, installed or not. This is a proposed evaluation matrix, not a final product support promise:
+The project requirement is PC and phone browsers, installed or not. This browser/device matrix was approved by Lucas on 22/12/2026 under LLP-DEC-014 as an evaluation target only, not a final product support promise:
 
 | Class | Browser candidate | Evaluation target | Main risk |
 |---|---|---|---|
