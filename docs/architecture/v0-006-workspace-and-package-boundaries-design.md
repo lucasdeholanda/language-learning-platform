@@ -1,4 +1,5 @@
 # V0-006 — Workspace and Package Boundaries Design
+Work item: LLP-ARCH-014 — V0-006 workspace/package boundary design
 
 Status: **Design proposal — unlocked by LLP-DEC-012; implementation not authorized**
 Ticket: V0-006 · Date: 22/12/2026
