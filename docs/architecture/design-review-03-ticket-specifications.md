@@ -78,7 +78,7 @@ Decisions D-01–D-07 have been approved and are recorded in `docs/decisions/`. 
 | G-09 — Review scheduling (OQ-007) | Approve a bounded experimental V0 policy and validation plan; do not claim optimality. | V0-003C, 013, 023 |
 | G-10 — CEFR mapping (OQ-005) | Approve mapping methodology and validation before reporting CEFR estimates. | V0-012, 023 |
 | G-11 — Runtime AI and speech boundaries (D-03/D-04, OQ-010/015) | **Core AI independence and TTS-first direction approved.** Core learning must not require runtime LLM/cloud AI. TTS provider, voice, asset-generation/delivery model and offline behavior remain open. ASR, automated pronunciation scoring and learner recording are not approved. | V0-002A, 017, 018, 026 |
-| G-12 — Platform and hosting (OQ-002/004) | Select the target platform and client/backend hosting, operational owner and cost constraints through the approved technology evaluation. | V0-025, 029 |
+| G-12 — Platform and hosting (OQ-002/004) | **Initial platform approved:** web-first PWA under LLP-DEC-010. Hosting provider, region, operational owner and cost constraints remain open and must be evaluated before hosted deployment. | V0-025, 029 |
 | G-13 — Repository governance and CI (OQ-019) | Approve branch/review policy and any CI introduction separately. No CI or automation is authorized here. | Any automation or CI work |
 | G-14 — Effectiveness evaluation (OQ-017) | Approve a research protocol and external measures before efficacy claims or an effectiveness study. | V0-027 and public efficacy claims |
 
