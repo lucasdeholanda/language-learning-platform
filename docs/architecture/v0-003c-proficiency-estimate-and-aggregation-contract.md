@@ -1,6 +1,6 @@
 # V0-003C — Proficiency, Uncertainty and Aggregation Contract
 
-Status: **Contract proposal — architecture review complete; Lucas approval required before implementation**
+Status: **Approved canonical contract — LLP-DEC-012; implementation remains gated by listed dependencies**
 Ticket: V0-003C · Date: 22/12/2026
 Related: LLP-DEC-001, LLP-DEC-008, V0-003A/B, V0-004; OQ-005, OQ-006b, OQ-007, OQ-017
 
@@ -86,4 +86,4 @@ Statistical model/calibration/sufficiency thresholds; evidence quality/dependenc
 
 ## 11. Status
 
-Architecture review is recorded in [V0-003A–D independent consistency review](v0-003-contract-consistency-review.md). Lucas approval is required before implementation. No statistical algorithm, CEFR mapping, scheduling algorithm or UX is selected.
+Architecture review is recorded in [V0-003A–D independent consistency review](v0-003-contract-consistency-review.md). Approved by Lucas under LLP-DEC-012. Implementation remains blocked by the hard dependencies and owner gates listed in this contract and LLP-ARCH-012. No statistical algorithm, CEFR mapping, scheduling algorithm or UX is selected.
