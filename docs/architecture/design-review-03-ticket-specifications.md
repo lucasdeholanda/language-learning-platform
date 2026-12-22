@@ -69,10 +69,10 @@ Approved decisions LLP-DEC-001–013 are recorded in `docs/decisions/`. The gate
 |---|---|---|
 | G-01 — Synchronization direction (D-01, OQ-013) | **Direction approved:** local-first with backend synchronization. Define stable learner/device/record identity, offline boundaries, API/sync contracts, conflict behavior, idempotency, retries, recovery and migration before implementation. OQ-013 remains open for details. | V0-001, 003A, 003B, 003D, 004, 008, 009, 025, 029 |
 | G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Stack and V0-002B boundaries approved:** LLP-DEC-011/012. The bounded PowerSync evaluation is authorized by LLP-DEC-013 but has not been executed; it remains a mandatory pre-implementation gate. | V0-002A, V0-002B, V0-006 and sync-dependent tickets |
-| G-03 — Evidence and estimate contracts (D-06, OQ-006b) | **V0-003A–D approved** as canonical contracts under LLP-DEC-012. S-02 remains a hard dependency: V0-004 and V0-011A must be approved before evidence eligibility/estimate implementation. | V0-003A–D, 004, 008, 009, 012, 013, 019, 022–024 |
+| G-03 — Evidence and estimate contracts (D-06, OQ-006b) | **V0-003A–D approved** under LLP-DEC-012. V0-004 and V0-011A proposals are published and reviewed in LLP-ARCH-019; Lucas approval remains required before evidence eligibility/estimate implementation (S-02). | V0-003A–D, 004, 008, 009, 011A, 012, 013, 019, 022–024 |
 | G-04 — Assessment applicability | The nine-dimension applicability matrix is a proposal, not an approved contract. V0-011A must document pedagogical review and architecture review; ChatGPT performs the architecture review and Lucas explicitly approves the final applicability contract before V0-011 implementation. Pedagogical content decisions remain covered by the standing pre-approval. | V0-011A, V0-011, 012, 016, 017, 019, 022, 023 |
 | G-05 — Authors, reviewers, sources and varieties (OQ-008/009/011/012) | Confirm qualified reviewer availability, permitted source material, licensing and target varieties. | V0-005, 007, 015–019, 022, 027 |
-| G-06 — Content approval gates (D-07) | **Gate structure approved:** schema, linguistic, pedagogical and assessment-validity checks are distinct. Operational owners, evidence and release authority remain to be defined. | V0-005, 007, 015–017, 024 |
+| G-06 — Content approval gates (D-07) | **Gate structure approved:** schema, linguistic, pedagogical and assessment-validity checks are distinct. V0-005 workflow proposal is published and reviewed in LLP-ARCH-019; qualified reviewer availability, rights clearance and release authority remain open. | V0-005, 007, 015–017, 024 |
 | G-07 — Privacy and legal requirements (OQ-014) | Approve data minimization, consent, retention, deletion, access, sharing and portability with appropriate legal input before personal-data synchronization or collection. | V0-008, 018, 022, 026, 027, 029 |
 | G-08 — Accessibility and interface language (OQ-018) | Approve applicable accessibility standard and interface-language requirements; UX decisions remain with Lucas. | V0-020, 021, 023, 027 |
 | G-09 — Review scheduling (OQ-007) | Approve a bounded experimental V0 policy and validation plan; do not claim optimality. | V0-003C, 013, 023 |
@@ -296,7 +296,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-004 — Define evidence quality, independence and correction rules
 
-**Outcome:** Rules for deciding whether observations are valid, independent enough for a particular inference, and how mistakes are corrected without erasing history.
+**Outcome:** Rules for deciding whether observations are valid, independent enough for a particular inference, and how mistakes are corrected without erasing history. Proposal: [V0-004 evidence quality, independence and correction contract](v0-004-evidence-quality-independence-and-correction-contract.md).
 
 **Scope**
 - Define duplicate and dependent observations, repeated attempts, item familiarity, hints and assistance.
@@ -324,7 +324,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-005 — Define linguistic, pedagogical and assessment review workflow
 
-**Outcome:** A documented review process with distinct quality gates, accountable roles and auditable status.
+**Outcome:** A documented review process with distinct quality gates, accountable roles and auditable status. Proposal: [V0-005 content quality and approval workflow](v0-005-content-quality-and-approval-workflow.md).
 
 **Scope**
 - Define schema, linguistic, pedagogical and assessment-validity review as separate checks.
@@ -495,7 +495,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-011A — Review and approve dimension and assessment-mode applicability
 
-**Outcome:** A reviewed and explicitly approved applicability matrix defining which assessment modes and task conditions can support each construct and dimension.
+**Outcome:** A reviewed and explicitly approved applicability matrix defining which assessment modes and task conditions can support each construct and dimension. Proposal and review: [V0-011A dimension and assessment applicability contract](v0-011a-dimension-assessment-applicability-contract.md), included in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md).
 
 **Scope**
 - Review the proposed matrix in Section 4.5 of the V0 plan against LLP-DEC-001 and the assessment/evidence requirements.
@@ -1198,3 +1198,11 @@ Suggested review sequence:
 - LLP-DEC-013 authorizes the bounded PowerSync evaluation. Its plan is [powersync-acceptance-evaluation-plan](powersync-acceptance-evaluation-plan.md). Local installs, services, databases and browser automation require separate Lucas-approved runner tasks.
 - V0-007 remains blocked on V0-005, approved content-governance roles/workflow, source rights and OQ-008/OQ-009/OQ-011. V0-004 and V0-011A remain hard prerequisites for evidence/estimate implementation under S-02.
 - OQ-013, OQ-014, OQ-016 and hosting remain Lucas's gates; UX remains owner-approved.
+
+
+## 12. Follow-on architecture status (22/12/2026)
+
+- [V0-004](v0-004-evidence-quality-independence-and-correction-contract.md) defines evidence validity/quality/independence/correction as a proposal; Lucas approval remains required before implementation.
+- [V0-011A](v0-011a-dimension-assessment-applicability-contract.md) corrects the initial mode/channel conflation and provides a revised proposal. Lucas approval remains required before V0-011 implementation or learner-facing coverage claims.
+- [V0-005](v0-005-content-quality-and-approval-workflow.md) operationalizes the distinct content gates as a proposal. Reviewer qualifications/availability, rights and release authority remain open; V0-007 remains blocked.
+- [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md) returned PASS WITH CONDITIONS. Its S-01–S-03 findings are retained as hard dependencies.
