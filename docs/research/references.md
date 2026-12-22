@@ -43,7 +43,7 @@ No effect sizes are reproduced anywhere in this repository. Read the originals f
 ## Notes
 
 - The Dunlosky et al. (2013) review of learning techniques is discussed in R11 but not cited directly because it has not been checked.
-- Brazilian Portuguese-specific research has not been reviewed. See [OQ-011](../decisions/open-questions.md#oq-011).
+- A targeted Brazilian Portuguese–American English research review is available in [brazilian-portuguese-american-english-review](brazilian-portuguese-american-english-review.md); it is not systematic and qualified validation remains open ([OQ-011](../decisions/open-questions.md#oq-011)).
 - To upgrade a reference to V, confirm authors, title, year, venue and pages against the publisher or an indexing service, then update this table.
 
 ## Brazilian Portuguese–American English language-pair review
