@@ -7,9 +7,9 @@ Related: LLP-DEC-011, LLP-DEC-013, LLP-DEC-014, LLP-POWERSYNC-ACCEPT-001, LLP-HO
 
 ## Decision
 
-Lucas relayed **“Approve files only”** for LLP-HOST-005. This authorizes ChatGPT to author and push the local Docker deployment files to \`design/v0-plan-revision-2\`.
+Lucas relayed **“Approve files only”** for LLP-HOST-005. This authorizes ChatGPT to author and push the local Docker deployment files to `design/v0-plan-revision-2`.
 
-The approved direction is a provider-neutral Compose scaffold first for Windows + Docker Desktop + WSL2, later reusable with Docker Engine on Linux. Only Caddy publishes a host port, hard-bound to \`127.0.0.1\`. PostgreSQL, PowerSync and API publish no host ports. No credentials or runtime data belong in Git.
+The approved direction is a provider-neutral Compose scaffold first for Windows + Docker Desktop + WSL2, later reusable with Docker Engine on Linux. Only Caddy publishes a host port, hard-bound to `127.0.0.1`. PostgreSQL, PowerSync and API publish no host ports. No credentials or runtime data belong in Git.
 
 ## Scope approved
 

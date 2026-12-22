@@ -1,7 +1,7 @@
 # LLP-HOST-005 — Local Docker Files and Next Execution Gates
 
 Status: **Files approved and published; local execution NOT approved**  
-Branch: \`design/v0-plan-revision-2\`  
+Branch: `design/v0-plan-revision-2`  
 Decision: LLP-DEC-015
 
 ## Approval
@@ -10,7 +10,7 @@ Lucas's relayed decision: **“Approve files only.”** It authorizes repository
 
 ## Script naming resolution
 
-All operational scripts are Bash: \`create-env.sh\`, \`backup.sh\`, \`restore.sh\`, \`healthcheck.sh\`. There is no \`backup.ps1\`. Invoke from WSL Ubuntu on Windows and directly on Linux.
+All operational scripts are Bash: `create-env.sh`, `backup.sh`, `restore.sh`, `healthcheck.sh`. There is no `backup.ps1`. Invoke from WSL Ubuntu on Windows and directly on Linux.
 
 ## Existing PowerSync gates
 
@@ -19,7 +19,7 @@ LLP-DEC-013/014 remain authoritative:
 - LLP-POWERSYNC-LOCAL-002 = Phase C local PostgreSQL + PowerSync + disposable API evaluation.
 - Phase B/C are independent approvals; neither is approved by this publication.
 
-The branch's existing \`handoff/CURRENT.md\` still describes a different LLP-ARCH-001 handoff on \`main\`, based on \`430779d8b110cdd6508074988905437c1464c741\`. It contains neither LOCAL task and is not a valid handoff for this branch. It is intentionally unchanged to avoid rewriting an unrelated handoff. This task-specific document governs LLP-HOST-005. Updating the global CURRENT pointer should be a deliberate separate publication.
+The branch's existing `handoff/CURRENT.md` still describes a different LLP-ARCH-001 handoff on `main`, based on `430779d8b110cdd6508074988905437c1464c741`. It contains neither LOCAL task and is not a valid handoff for this branch. It is intentionally unchanged to avoid rewriting an unrelated handoff. This task-specific document governs LLP-HOST-005. Updating the global CURRENT pointer should be a deliberate separate publication.
 
 ## Next task — LLP-POWERSYNC-LOCAL-002 preflight (Phase C)
 
@@ -29,16 +29,16 @@ This task covers only local .env generation, image pulls, Compose startup and he
 
 ### Environment
 
-Windows 10; Docker Desktop installed; WSL2 Ubuntu default distribution (runner-reported read-only facts). Use existing canonical checkout/distribution. Branch \`design/v0-plan-revision-2\`; shell Bash in WSL Ubuntu. No Git mutation or repository file writes.
+Windows 10; Docker Desktop installed; WSL2 Ubuntu default distribution (runner-reported read-only facts). Use existing canonical checkout/distribution. Branch `design/v0-plan-revision-2`; shell Bash in WSL Ubuntu. No Git mutation or repository file writes.
 
 ### Permission and network
 
-Permission category: \`execution_output\`, including local filesystem writes, Docker resource creation and image registry pulls only after approval. No cloud, browser automation, CI or external learner-data endpoint.
+Permission category: `execution_output`, including local filesystem writes, Docker resource creation and image registry pulls only after approval. No cloud, browser automation, CI or external learner-data endpoint.
 
 ### Preconditions (read-only)
 
 From existing checkout root:
-\`\`\`bash
+```bash
 set -Eeuo pipefail
 git branch --show-current
 git rev-parse HEAD
@@ -46,49 +46,49 @@ git status --short
 docker version
 docker compose version
 test ! -e infra/local/.env
-\`\`\`
-Expected branch: \`design/v0-plan-revision-2\`; expected HEAD: exact SHA Lucas approves. Report status and preserve pre-existing changes. Do not stash/reset/clean/checkout/pull. If .env exists, stop without reading/overwriting it. If resources already exist, stop; do not reuse/remove them.
+```
+Expected branch: `design/v0-plan-revision-2`; expected HEAD: exact SHA Lucas approves. Report status and preserve pre-existing changes. Do not stash/reset/clean/checkout/pull. If .env exists, stop without reading/overwriting it. If resources already exist, stop; do not reuse/remove them.
 
 ### Step 1 — create local .env (secret writes; approval required)
 
 From repo root:
-\`\`\`bash
+```bash
 cd infra/local
 bash scripts/create-env.sh
 test -s .env
 stat -c '%a %n' .env
-\`\`\`
-Expected output: \`LOCAL_ENV_CREATED: infra/local/.env (secret values not displayed)\`; permissions 600. It generates four independent 256-bit hex passwords. Never print, cat, upload, paste or report values. Stop if creation fails; never overwrite.
+```
+Expected output: `LOCAL_ENV_CREATED: infra/local/.env (secret values not displayed)`; permissions 600. It generates four independent 256-bit hex passwords. Never print, cat, upload, paste or report values. Stop if creation fails; never overwrite.
 
 ### Step 2 — Compose validation (no services started)
 
-\`\`\`bash
+```bash
 docker compose --env-file .env -f compose.yaml config --quiet
-\`\`\`
+```
 Expected exit code 0.
 
 ### Step 3 — pull images (network side effect)
 
-\`\`\`bash
+```bash
 docker compose --env-file .env -f compose.yaml pull postgres api powersync proxy
-\`\`\`
+```
 Expected all four explicit tags pulled. Record image IDs/digests in runner report only; don't change repository tags or add digest pins.
 
 ### Step 4 — start services (creates local resources)
 
-\`\`\`bash
+```bash
 docker compose --env-file .env -f compose.yaml up -d --no-build
-\`\`\`
-Expected four services, one bridge network, three named volumes (\`postgres_data\`, \`caddy_data\`, \`caddy_config\`), two DBs and synthetic fixture. Only Caddy publishes \`127.0.0.1:<LOCAL_HTTP_PORT>->80/tcp\`.
+```
+Expected four services, one bridge network, three named volumes (`postgres_data`, `caddy_data`, `caddy_config`), two DBs and synthetic fixture. Only Caddy publishes `127.0.0.1:<LOCAL_HTTP_PORT>->80/tcp`.
 
 ### Step 5 — health verification
 
-\`\`\`bash
+```bash
 docker compose --env-file .env -f compose.yaml ps
 bash scripts/healthcheck.sh
 docker compose --env-file .env -f compose.yaml logs --no-color --tail 100 postgres powersync api proxy
-\`\`\`
-Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API and PowerSync liveness HTTP 200; marker \`LOCAL_HEALTHCHECK_PASS\`.
+```
+Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API and PowerSync liveness HTTP 200; marker `LOCAL_HEALTHCHECK_PASS`.
 
 ### Side effects
 
@@ -108,4 +108,4 @@ Full Phase C is not ready: API is health-only and JWKS issuer is OPEN. A later t
 
 ## Phase B — LLP-POWERSYNC-LOCAL-001
 
-Phase B remains independent and unapproved. It tests OPFS persistence without calling \`connect()\`, per LLP-POWERSYNC-ACCEPT-001, and does not need Docker. A separate handoff must specify exact browser/device actions before Lucas approves.
+Phase B remains independent and unapproved. It tests OPFS persistence without calling `connect()`, per LLP-POWERSYNC-ACCEPT-001, and does not need Docker. A separate handoff must specify exact browser/device actions before Lucas approves.
