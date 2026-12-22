@@ -1,24 +1,24 @@
 # Demo/V0 Technology Evaluation
 
-Status: **Evaluation proposal; no technology is selected.** Prepared 22/12/2026 for OQ-002 under LLP-DEC-004. Lucas retains approval of the product-foundation stack. This document is not implementation authorization.
+Status: **Final stack recommendation submitted; Lucas approval pending.** Prepared 22/12/2026 for OQ-002 under LLP-DEC-004. The initial web-first PWA platform is approved by LLP-DEC-010; the technology stack remains unselected. This document is not implementation authorization.
 
 ## 1. Executive recommendation
 
 The strongest current direction is a **web-first, installable PWA**, with a TypeScript client and backend, PostgreSQL as the server database, and a local-first synchronization layer that preserves an application-controlled write path.
 
-This recommendation is conditional on Lucas approving web/PWA as the initial target platform. Target platforms remain open under OQ-004; this evaluation does not close that question or assume that a PWA satisfies future native-app requirements.
+The web-first PWA target is approved by LLP-DEC-010, resolving OQ-004. Native app distribution is deferred until a concrete requirement justifies it.
 
 For a web/PWA-first V0, the leading candidate is:
 
 - Client: React + TypeScript + Vite, delivered as a responsive PWA.
-- Local persistence and synchronization: evaluate the PowerSync JavaScript Web SDK as the leading sync candidate; compare it against an application-owned transactional outbox and sync API before selection.
-- Backend: Node.js 26 LTS + TypeScript, with NestJS as the structured application framework and its Fastify adapter as the HTTP adapter candidate.
+- Local persistence and synchronization: PowerSync Web SDK with persistent OPFS-backed SQLite is recommended, subject to the bounded acceptance evaluation in §10; an application-owned transactional outbox is the fallback.
+- Backend: Node.js 26 LTS + TypeScript + Fastify, organized as a modular monolith with explicit domain/application/adapter boundaries.
 - Server database: PostgreSQL 18.x.
 - Identity: an application-owned identity boundary compatible with a standards-based OIDC provider; do not select an identity vendor or account model here.
 - Testing: Vitest for unit/component tests and Playwright for browser workflows, supplemented by real-device/browser offline and storage tests.
 - Delivery: static PWA assets plus separately deployed API, sync service (if selected) and database. Hosting provider and deployment automation remain open.
 
-This is a **candidate foundation**, not an approved stack. It is not ready to implement until Lucas decides the initial platform and approves the stack. The sync engine needs a bounded compatibility and integrity evaluation before selection.
+This is a **recommended foundation**, not an approved stack. It is not ready to implement until Lucas explicitly approves it and the PowerSync acceptance evaluation passes. The platform category is already approved; stack and sync-engine implementation remain gated.
 
 ## 2. Decision constraints
 
@@ -37,7 +37,7 @@ Canonical constraints: [LLP-DEC-003](../decisions/local-first-synchronization.md
 
 ## 3. Client/runtime alternatives
 
-### A. Web-first PWA (recommended, conditional)
+### A. Web-first PWA (approved initial platform)
 
 Candidate: React + TypeScript + Vite, semantic browser UI, service worker, installable PWA.
 
@@ -108,7 +108,7 @@ Sources: [React Native environment setup](https://reactnative.dev/docs/environme
 
 ### Client conclusion
 
-Unless Lucas identifies native mobile distribution or native-only capabilities as a V0 requirement, the PWA has the lowest initial platform and delivery complexity while meeting the currently approved offline direction. This is a platform recommendation, not a unilateral resolution of OQ-004.
+The PWA is the approved initial platform under LLP-DEC-010. Native distribution remains deferred unless a concrete requirement is identified and approved.
 
 ## 4. Local persistence and synchronization
 
@@ -229,9 +229,9 @@ Hosting provider, region, cost ceiling, database service, observability vendor a
 
 ## 8. Recommended decision sequence
 
-1. Lucas decides whether web/PWA is the initial V0 target or whether native mobile distribution is required from the start (OQ-004).
-2. If web/PWA-first is approved, Lucas reviews the proposed React/TypeScript/Vite + Node/TypeScript + PostgreSQL foundation.
-3. Run a bounded technical evaluation of PowerSync Web against the acceptance scenarios in §4; compare with an application-owned transactional outbox. This is evaluation work, not permission to build application code or deploy services.
+1. The web-first PWA target is approved by LLP-DEC-010; native distribution is deferred.
+2. Lucas reviews the coherent React/TypeScript/Vite + PowerSync Web + Node/TypeScript/Fastify + PostgreSQL foundation in §10.
+3. After Lucas approves the recommendation, run the bounded, isolated PowerSync acceptance evaluation in §10.4 before implementation. This is evaluation work, not permission to build application code or deploy services.
 4. Resolve identity, synchronization and privacy contracts (OQ-013/OQ-014/OQ-016) before any real learner-data synchronization.
 5. Record the final stack only after Lucas explicitly approves it. Then proceed to V0-002B after V0-003A–D domain/evidence/content contracts are reviewed and approved.
 
@@ -240,7 +240,7 @@ Hosting provider, region, cost ceiling, database service, observability vendor a
 - This is a desk evaluation based on official documentation available on 22/12/2026, not a benchmark, prototype or production compatibility test.
 - Vendor documentation is evidence of documented capabilities, not independent proof of reliability, cost or suitability for this project's workload.
 - Browser/device storage durability, PowerSync SDK maturity for the selected client, synchronization failure semantics, accessibility and deployment costs remain unverified.
-- No technology, provider, platform, framework, database, package manager, hosting service, identity provider or sync engine is selected.
+- No framework, database, package manager, hosting service, identity provider or sync engine is selected. The platform category (web-first PWA) is approved by LLP-DEC-010.
 - No application code, workspace, CI workflow, cloud resource, PR, merge or deployment is authorized or created.
 
 
