@@ -38,7 +38,7 @@ Key remaining details are tracked under OQ-002, OQ-013, OQ-014 and OQ-015 below.
 Offline support is a cross-cutting requirement; specific offline capabilities and synchronization behavior remain open under [OQ-013](#oq-013). Privacy and legal requirements remain open under [OQ-014](#oq-014). Accessibility must not exclude learners; applicable standards and interface-language requirements remain open under [OQ-018](#oq-018). Target platforms remain open under [OQ-004](#oq-004). Language varieties, content authoring, and content sources and licensing remain open under OQ-012, OQ-008 and OQ-009 respectively.
 
 ### OQ-004
-**Target platforms.** Web, mobile, desktop, or a subset; and their order.
+**RESOLVED — Initial target platform.** The initial product target is a web-first, installable PWA; native app distribution is deferred until a concrete requirement justifies it. Recorded in [LLP-DEC-010](web-first-pwa.md). This selects the platform category only, not the framework, sync provider, hosting or identity provider.
 
 ### OQ-006
 **RESOLVED — Conceptual learner model.** The approved conceptual model is recorded in [LLP-DEC-001](learner-model.md) and specified in [learner-model-concept](../pedagogy/learner-model-concept.md). The decision retains the nine existing dimensions as the initial organizing set, distinguishes cross-cutting constructs, subskills and learning items, and establishes evidence, assessment-mode, uncertainty, validity and freshness requirements. Detailed taxonomy and statistical treatment remain open for subsequent design and validation.
