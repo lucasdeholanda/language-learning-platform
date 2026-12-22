@@ -242,3 +242,104 @@ Hosting provider, region, cost ceiling, database service, observability vendor a
 - Browser/device storage durability, PowerSync SDK maturity for the selected client, synchronization failure semantics, accessibility and deployment costs remain unverified.
 - No technology, provider, platform, framework, database, package manager, hosting service, identity provider or sync engine is selected.
 - No application code, workspace, CI workflow, cloud resource, PR, merge or deployment is authorized or created.
+
+
+## 10. Final synchronization comparison and stack recommendation
+
+Prepared after the web/PWA target was approved by LLP-DEC-010. This section supersedes the earlier conditional platform assumption. It remains a recommendation for Lucas's explicit approval, not a technology-selection decision.
+
+### 10.1 PowerSync Web versus an application-owned transactional outbox
+
+| Criterion | PowerSync Web + application write API | Application-owned outbox + sync API |
+|---|---|---|
+| Local persistence | Managed client-side SQLite and upload queue; Web SDK uses browser storage (OPFS/other supported VFS options). | The project chooses and operates its local persistence layer (for example IndexedDB or SQLite/WASM). |
+| Initial and incremental download | PowerSync Service replicates PostgreSQL changes and streams filtered data through Sync Streams/checkpoints. | The project builds snapshots, cursors/checkpoints, incremental change feeds, pagination and resumption. |
+| Offline writes | SDK records local mutations and retries upload through the app's uploader. | The project builds durable outbox records, retries, backoff, ordering, acknowledgement and recovery. |
+| Server authority | App API remains responsible for authentication, authorization, validation, conflict policy and committing writes. | Same responsibility; the project also owns the sync transport and replication protocol. |
+| Conflict handling | Not automatic domain conflict resolution. Backend must process ordered mutations and apply the chosen policy; server-authoritative reconciliation returns canonical state. | Entirely project-defined, including concurrent writes, version checks, merges/rejections and reconciliation. |
+| Evidence integrity | Can be safe if the app models evidence as immutable observations, uses idempotent commands, and preserves rejected writes; PowerSync does not supply those domain guarantees automatically. | Can be safe with the same domain rules, but all queue and replication failure modes are project-owned. |
+| Partial sync | Sync Streams provide per-user/subscription filtering. | Must be designed and maintained by the project. |
+| Schema evolution | PowerSync handles parts of replication/schema change; application still owns domain/content migrations and compatibility. | Project owns both local and server sync schema evolution. |
+| Operations | Adds PowerSync Service and bucket storage. Self-hosting avoids managed sync processing but adds service/database operations; cloud reduces operations but adds vendor processing and recurring usage cost. | Fewer external services, but substantially more custom code, operational behavior and test surface. |
+| Lock-in/portability | Moderate. Client data and backend remain PostgreSQL/SQLite-based, but sync configuration, SDK and operational model are PowerSync-specific. Export and a migration path must be designed. | Lower vendor lock-in; higher internal maintenance burden and a custom protocol that itself becomes a long-term dependency. |
+| Project fit | Preferred: delegates generic replication mechanics while keeping domain decisions in the app backend. | Viable fallback if PowerSync fails a hard requirement or its operational/cost model is unacceptable. |
+
+**Important clarification:** PowerSync is not a conflict-resolution product that automatically understands learner evidence. It records local CRUD mutations in an ordered queue. The application must implement the upload endpoint and decide how each mutation is authorized, validated, committed, rejected or reconciled. PowerSync documents that backend conflict handling is deliberately application-defined. [Client integration](https://docs.powersync.com/configuration/app-backend/client-side-integration), [handling update conflicts](https://docs.powersync.com/handling-writes/handling-update-conflicts).
+
+### 10.2 Specific PowerSync risks and mitigations
+
+1. **Browser persistence is not absolute durability.** The Web SDK's current release notes describe OPFS-backed SQLite options and an automatic mode that can fall back to an in-memory database when browser features are unavailable. The app must not silently treat an in-memory fallback as satisfying offline durability. Require a persistent storage mode for offline-capable sessions, verify storage initialization, request persistent browser storage where supported, surface storage failure clearly, and test Chrome/Edge, Firefox and Safari. Do not promise survival after user-cleared site data, browser profile loss or device failure. [PowerSync Web SDK 2.7.2 release notes](https://releases.powersync.com/announcements/powersync-js-web-client-sdk), [PowerSync browser database diagnostics](https://docs.powersync.com/maintenance-ops/client-database-diagnostics).
+2. **Backend write path is still mandatory.** Every mutation passes through an app-owned endpoint. The backend must own identity checks, authorization, validation, idempotency, domain rules and database transactions. Do not let the client write directly to PostgreSQL. [Client-side integration](https://docs.powersync.com/configuration/app-backend/client-side-integration).
+3. **Evidence should be append-only at the domain level.** A learner response observation is an immutable source fact. A correction or invalidation should create a linked superseding/retraction record with reason and actor, not silently mutate the original observation. PowerSync CRUD updates are a transport representation, not permission to make evidence mutable.
+4. **Idempotency and rejection handling are critical.** The backend must identify a mutation by stable client-generated ID plus learner/device scope, enforce uniqueness transactionally, and return a canonical acknowledgement. Transient network/5xx/408/429 failures should remain retryable. Permanent validation/authorization rejection must not block the entire ordered queue forever or disappear silently: preserve the rejected mutation in a local rejected-write ledger and/or server dead-letter record, expose an actionable state, then remove it from the retry queue under a documented policy. [PowerSync write-path guidance](https://docs.powersync.com/handling-writes/overview), [PowerSync write-failure example](https://docs.powersync.com/migration-guides/mongodb-flutter).
+5. **Avoid generic last-write-wins for learning evidence.** Concurrent edits to a mutable projection (for example a review-state cache) may use a versioned server-authoritative policy. Evidence observations, assessment attempts, content versions and audit history must not be resolved by last-write-wins.
+6. **Authorization and data minimization must be enforced twice.** Sync Streams limit what a client receives, but their filters and JWT claims must be designed and tested against cross-account leakage. The application API must independently authorize every uploaded mutation. No personal learner-data sync until OQ-014 is resolved.
+7. **PostgreSQL replication adds operational requirements.** PowerSync reads PostgreSQL logical replication/WAL and needs a replication-capable, read-scoped database role and publication. Self-hosted PowerSync also needs bucket storage (PostgreSQL or MongoDB), authentication and Sync Streams configuration. Do not select a hosting provider until logical replication support and network access are confirmed. [PowerSync setup guide](https://docs.powersync.com/intro/setup-guide), [self-hosted configuration](https://docs.powersync.com/configuration/powersync-service/self-hosted-instances).
+8. **Managed service has recurring cost and third-party data flow.** Current published cloud pricing has a free tier with soft limits and inactivity deactivation, and a Pro tier starting at US$49/month; usage and higher tiers vary. This is not a cost estimate for this product. A managed service must not receive personal learner data before OQ-014/legal review. Self-hosting avoids that managed data-processing relationship but transfers uptime, upgrades, monitoring, backups and incident response to the project. [PowerSync pricing](https://powersync.com/pricing), accessed 22/12/2026.
+
+### 10.3 Recommendation
+
+**Recommend PowerSync Web as the V0 synchronization engine, with an application-owned command/write API and PostgreSQL as the source of truth.** Prefer self-hosting for the initial evaluation if it is operationally feasible; do not commit to PowerSync Cloud before privacy, cost and data-processing review. If self-hosting is not operationally realistic, compare the managed service's data-processing terms and cost after OQ-014.
+
+This is preferred over a fully custom outbox because:
+- the project needs reliable local persistence, initial/partial downloads, incremental replication, retries, checkpoints and multi-device convergence;
+- those are generic synchronization mechanisms with a substantial failure/test surface;
+- PowerSync supplies that mechanism while leaving learner-specific validation and conflict policy in the application backend;
+- a custom sync protocol would increase the amount of infrastructure the project must design, implement, observe and maintain without creating a corresponding learning-product advantage.
+
+**The recommendation is conditional on a bounded technical acceptance evaluation.** PowerSync is not approved for implementation until that evaluation passes. If it fails a hard requirement, use the application-owned outbox alternative rather than weakening evidence-integrity or offline guarantees.
+
+### 10.4 Required acceptance evaluation before implementation
+
+The technical spike must be isolated and non-production, use synthetic data only, and must not create cloud resources or trigger CI. It should test the current PowerSync Web SDK release against the following pass/fail scenarios:
+
+- OPFS-backed database initializes on each supported target browser; no silent in-memory fallback is accepted for an offline-capable session.
+- Offline writes survive reload and browser restart, then upload after reconnect.
+- A client can download only its authorized user/content subset; cross-user and cross-device authorization tests fail closed.
+- Duplicate upload of the same mutation is idempotent and produces one source record.
+- Network interruption, server restart and retry do not lose or double-apply evidence.
+- A permanent rejected mutation is preserved and surfaced, while the queue can make progress under the explicitly documented rejection policy.
+- Two devices submit independent evidence for the same learning item; both observations survive and are visible after convergence.
+- Concurrent edits to a mutable review projection follow an explicit server-authoritative version policy, not generic LWW for source evidence.
+- App/content schema upgrade while offline preserves queued writes or stops safely with a recoverable migration path.
+- Sign-out/account switching cannot expose the prior learner's local or synchronized data.
+- Storage quota exhaustion and unavailable persistent storage produce an explicit blocked/degraded state rather than false claims of offline readiness.
+- Data export can recover learner-owned source evidence independently of PowerSync's internal database representation.
+
+The spike should report browser/version matrix, SDK version, exact test outcomes, known gaps and operational requirements. No production learner data, final sync schema, account model or cloud deployment is in scope.
+
+### 10.5 Coherent recommended V0 foundation
+
+Subject to Lucas's explicit approval and the acceptance gate above:
+
+| Layer | Recommendation | Boundary |
+|---|---|---|
+| Platform/client | Web-first installable PWA (approved by LLP-DEC-010) | Native app distribution deferred. |
+| UI | React + TypeScript | UI state and browser APIs stay outside the learning domain. |
+| Frontend build/delivery | Vite; service-worker/PWA support | No hosting provider or CI selected. |
+| Local data and sync | PowerSync Web SDK with persistent OPFS-backed SQLite; PowerSync Service | Require persistent storage; no silent memory fallback. |
+| Backend | Node.js 26 LTS + TypeScript + Fastify, organized as a modular monolith | Application API owns commands, authorization, validation and conflict policy. |
+| Server source of truth | PostgreSQL 18.x | Append-only source evidence; mutable projections are separately versioned. |
+| Testing | Vitest for unit/domain tests; Playwright for browser workflows; real-browser/device storage/offline matrix | CI remains separately gated by OQ-019. |
+| Identity | Application identity boundary; standards-compatible token integration | Provider/account model remains open under OQ-016; OQ-014 gates personal data. |
+| Deployment | Static PWA + API + PowerSync Service + bucket storage + PostgreSQL | Hosting, region, operations owner and cost ceiling remain open. |
+
+**Why Fastify rather than NestJS:** the V0 backend is best treated as a small modular monolith with explicit ports/adapters and a narrow HTTP layer. NestJS adds a framework/module/decorator system that is not currently justified by known team size or service complexity. Fastify is the leaner default; if the project later needs NestJS's conventions, that is a separate evidence-based change. This recommendation does not prescribe package boundaries; V0-002B must define those after domain contracts.
+
+**Still not selected:** package manager, ORM/query builder, CSS/component library, exact PWA plugin, authentication vendor, hosting/database host, observability vendor, CI, release automation and license.
+
+### 10.6 OQ-002 recommendation status
+
+The complete recommendation is now submitted for Lucas's decision. OQ-002 remains open until Lucas explicitly approves or rejects the proposed foundation and the conditional PowerSync acceptance gate. The evaluation does not authorize the technical spike, application code, cloud resources or deployment.
+
+## 11. Updated source register for the synchronization comparison
+
+- PowerSync client-side integration and write-path responsibility: https://docs.powersync.com/configuration/app-backend/client-side-integration
+- PowerSync conflict handling: https://docs.powersync.com/handling-writes/handling-update-conflicts
+- PowerSync write-failure handling: https://docs.powersync.com/handling-writes/overview
+- PowerSync Web SDK 2.7.2 release notes (09/12/2026): https://releases.powersync.com/announcements/powersync-js-web-client-sdk
+- PowerSync browser storage diagnostics: https://docs.powersync.com/maintenance-ops/client-database-diagnostics
+- PowerSync Sync Streams: https://docs.powersync.com/sync/streams/overview
+- PowerSync PostgreSQL setup: https://docs.powersync.com/intro/setup-guide
+- PowerSync self-hosted configuration: https://docs.powersync.com/configuration/powersync-service/self-hosted-instances
+- PowerSync pricing: https://powersync.com/pricing
