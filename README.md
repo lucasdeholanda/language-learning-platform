@@ -37,7 +37,7 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 | Pedagogy | [learning-model](docs/pedagogy/learning-model.md), [proficiency-framework](docs/pedagogy/proficiency-framework.md), [curriculum-design](docs/pedagogy/curriculum-design.md), [language-specific-requirements](docs/pedagogy/language-specific-requirements.md) |
 | Architecture | [architecture-overview](docs/architecture/architecture-overview.md), [v0-plan-revision-2](docs/architecture/v0-plan-revision-2.md), [language-agnostic-design](docs/architecture/language-agnostic-design.md), [ai-integration-principles](docs/architecture/ai-integration-principles.md), [offline-first-requirements](docs/architecture/offline-first-requirements.md) |
 | Product | [requirements](docs/product/requirements.md), [user-experience](docs/product/user-experience.md), [roadmap](docs/product/roadmap.md) |
-| Decisions | [LLP-DEC-001–009](docs/decisions/), [open-questions](docs/decisions/open-questions.md) |
+| Decisions | [Decision records LLP-DEC-001–009](docs/decisions/README.md), [open-questions](docs/decisions/open-questions.md) |
 
 ## Conventions
 
