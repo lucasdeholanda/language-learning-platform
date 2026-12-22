@@ -1,6 +1,6 @@
 # Language-Specific Requirements
 
-Status: Draft. The points below are widely known contrastive features listed as **areas needing attention**. They are not researched here, carry no citations, and **require review by qualified linguists and native-speaker educators** before use ([OQ-011](../decisions/open-questions.md#oq-011)).
+Status: Draft. The contrastive areas below are preliminary. The targeted evidence review is in [Brazilian Portuguese and American English Research Review](../research/brazilian-portuguese-american-english-review.md). Findings remain subject to qualified review by linguists and native-speaker educators; the review is not a systematic review or an approved syllabus ([OQ-011](../decisions/open-questions.md#oq-011)).
 
 ## Configurations
 
@@ -11,14 +11,14 @@ Status: Draft. The points below are widely known contrastive features listed as 
 
 Choice of target varieties, audio accents and dialect coverage: [OQ-012](../decisions/open-questions.md#oq-012).
 
-## en-US → pt-BR: areas needing attention
+## en-US → pt-BR: preliminary areas needing attention
 
 - Pronunciation: nasal vowels and diphthongs; rhotic consonants; vowel quality in unstressed syllables.
 - Grammar: gender and number agreement; verb conjugation across tenses and moods; subjunctive; *ser* vs *estar*; use of the personal infinitive.
 - Pragmatics and register: gap between spoken and written/formal norms; second-person forms (*você*, *tu*) and regional variation.
 - Orthography: accents and diacritics; spelling is more regular than English.
 
-## pt-BR → en-US: areas needing attention
+## pt-BR → en-US: preliminary areas needing attention
 
 - Pronunciation: English vowel contrasts; consonants not present in Portuguese; word-final consonant clusters; stress and rhythm; irregular spelling-to-sound mapping.
 - Grammar: articles; auxiliary *do*; phrasal verbs; tense and aspect choices; word order in questions.
