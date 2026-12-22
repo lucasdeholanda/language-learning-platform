@@ -1,6 +1,6 @@
 # V0-003B — Assessment, Attempt and Evidence Contract
 
-Status: **Contract proposal — architecture review complete; Lucas approval required before implementation**
+Status: **Approved canonical contract — LLP-DEC-012; implementation remains gated by listed dependencies**
 Ticket: V0-003B · Date: 22/12/2026
 Related: LLP-DEC-001, LLP-DEC-008, V0-003A; OQ-006b, OQ-013, OQ-014
 
@@ -105,4 +105,4 @@ Response retention under OQ-014; scoring thresholds/rubric validation/evaluator 
 
 ## 11. Status
 
-Architecture review is recorded in [V0-003A–D independent consistency review](v0-003-contract-consistency-review.md). Lucas approval is required before implementation. No database/API, scoring engine, real learner-data collection or synchronization behavior is authorized.
+Architecture review is recorded in [V0-003A–D independent consistency review](v0-003-contract-consistency-review.md). Approved by Lucas under LLP-DEC-012. Implementation remains blocked by the hard dependencies and owner gates listed in this contract and LLP-ARCH-012. No database/API, scoring engine, real learner-data collection or synchronization behavior is authorized.
