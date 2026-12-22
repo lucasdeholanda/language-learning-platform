@@ -1,14 +1,35 @@
 # LLP-HOST-005 — Local Docker Files and LOCAL-002 Execution Handoff
 
-Status: **Compose tag correction approved; LOCAL-002 execution previously stopped at image pull and requires a new explicit execution approval.**
+Status: **LOCAL-002 PASS; host-specific port override documented.**
 Branch: `design/v0-plan-revision-2`
 Decision: LLP-DEC-015
 
 ## Approval and scope
 
-Lucas approved the original local scaffold files and separately approved LOCAL-002 execution. That execution created `infra/local/.env` (mode `600`) and passed Compose validation, but stopped at the PowerSync image pull. No images were pulled successfully, no containers/volumes/project networks were created, and no service was started.
+Lucas approved the original local scaffold files and separately approved LOCAL-002 execution. After the initial image-tag failure, the PowerSync tag was corrected to `journeyapps/powersync-service:1.32.2-next` and the subsequent LOCAL-002 run passed.
 
-Lucas subsequently approved changing the PowerSync image tag to `journeyapps/powersync-service:1.32.2-next`. Read-only `docker manifest inspect` succeeded for this tag (linux/amd64 and linux/arm64) and failed for `1.32.2`. The correction is recorded in Compose and the operations documentation. This file publication does not itself authorize another Docker pull or startup attempt.
+Final runtime state reported by Lucas: PostgreSQL, API and PowerSync healthy; Caddy running on `127.0.0.1:8201`; healthcheck marker `LOCAL_HEALTHCHECK_PASS`. Four containers, three named volumes and one project network exist. The unrelated `open-webui` project was left untouched. The ignored `infra/local/.env` exists with mode `600` and has `LOCAL_HTTP_PORT=8201`. No run reports were written for LOCAL-003, LOCAL-002A or LOCAL-002; this documentation records the result relayed by Lucas, not independent runner artifacts.
+
+The stable PowerSync `1.32.2` tag was not found; `1.32.2-next` was verified for linux/amd64 and linux/arm64 and used for the successful run.
+
+## Host port selection
+
+The Compose default remains `8080`. On Lucas's Windows/WSL2 machine, Windows excluded TCP ranges caused bind failures on the earlier candidate ports; the working local override is `LOCAL_HTTP_PORT=8201` in the ignored `infra/local/.env`. The .env file is machine-local configuration and must not be committed.
+
+To inspect Windows TCP excluded ranges:
+
+```powershell
+netsh interface ipv4 show excludedportrange protocol=tcp
+netsh interface ipv6 show excludedportrange protocol=tcp
+```
+
+Choose a candidate outside all applicable excluded ranges and check for a listener:
+
+```powershell
+Get-NetTCPConnection -State Listen -LocalPort <candidate> -ErrorAction SilentlyContinue
+```
+
+An empty listener query does not mean a port is outside Windows excluded ranges. Keep any machine-specific override in the ignored .env; do not alter the Compose default. A future port change requires separate explicit approval.
 
 ## Script naming resolution
 
@@ -98,7 +119,7 @@ Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API a
 
 ### Side effects
 
-Download four images; create one bridge network and three volumes; initialize two local DBs and synthetic table/publication; start four local containers; bind proxy only to `127.0.0.1:8080` (or configured localhost port). No Git changes, LAN/public port, firewall/router, cloud, CI, browser automation or real learner data.
+Download four images; create one bridge network and three volumes; initialize two local DBs and synthetic table/publication; start four local containers; bind proxy only to `127.0.0.1:8201` on the current machine (`8080` remains the Compose default). No Git changes, LAN/public port, firewall/router, cloud, CI, browser automation or real learner data.
 
 ### Stop conditions
 
