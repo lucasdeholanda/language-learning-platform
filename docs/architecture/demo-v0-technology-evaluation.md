@@ -158,13 +158,13 @@ If PowerSync fails any evidence-integrity or platform requirement, prefer an app
 
 ### Backend runtime/framework
 
-**Candidate:** Node.js 26 LTS + TypeScript + NestJS, with the Fastify adapter evaluated as the HTTP adapter.
+**Recommended candidate:** Node.js 26 LTS + TypeScript + Fastify, organized as a modular monolith.
 
-Rationale: the project can use TypeScript on both client and server; Node.js 26 is listed as Active LTS in the current release schedule; NestJS provides a structured TypeScript application framework and supports alternative HTTP adapters. The framework is an application-layer choice, not a reason to couple domain logic to NestJS decorators or runtime services.
+Rationale: TypeScript can be shared across client and server; Node.js 26 is listed as Active LTS in the current release schedule; Fastify provides a focused HTTP layer with schema-based request validation/serialization and an encapsulated plugin model. Keep domain/application services independent of Fastify and expose them through adapters.
 
-Tradeoffs: NestJS adds framework conventions and abstraction. A plain Fastify service is leaner and may be preferable if the backend remains small. The choice should be made against module boundaries and testability, not benchmark headlines.
+Tradeoffs: Fastify provides fewer prescribed application-architecture conventions than NestJS, so module boundaries, dependency rules and lifecycle conventions must be designed explicitly in V0-002B. NestJS remains a viable alternative if the project later demonstrates a need for its stronger framework conventions; it is not recommended as the default before that need exists.
 
-Sources: [Node.js release schedule](https://github.com/nodejs/Release), [NestJS first steps](https://docs.nestjs.com/first-steps), [NestJS framework and adapter overview](https://docs.nestjs.com/fundamentals).
+Sources: [Node.js release schedule](https://github.com/nodejs/Release), [Fastify TypeScript documentation](https://fastify.dev/docs/latest/Reference/TypeScript/), [Fastify validation and serialization](https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/), [Fastify plugin encapsulation](https://fastify.dev/docs/latest/Guides/Getting-Started/).
 
 ### Server database
 
