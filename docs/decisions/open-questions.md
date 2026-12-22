@@ -18,6 +18,8 @@ Status: proposed by the architect, not approved by Lucas. Recorded in the docume
 | PD-04 | Adopt the roadmap Phases 0–5; privacy, accessibility, offline and sync are cross-cutting | [roadmap](../product/roadmap.md) |
 | PD-05 | Adopt the architectural requirements: difficulty ≠ proficiency; content provenance, versioning and validation; assessment validity; no automatic trust of AI content; data portability; insufficient evidence ≠ poor performance; translation is a tool; pedagogy over gamification; no LLM dependence for core learning | [curriculum-design](../pedagogy/curriculum-design.md#content-requirements), [architecture-overview](../architecture/architecture-overview.md), [ai-integration-principles](../architecture/ai-integration-principles.md) |
 
+Review 01 supplied the classification below and the proposals above. It supplied no per-question recommendations, so none are recorded for individual questions.
+
 ## Proposed v0 plan revision
 
 [Architectural and backlog review — v0 Plan Revision 2](../architecture/v0-plan-revision-2.md) consolidates the second review into proposals for synchronization scope, POC technology boundaries, evidence and proficiency contracts, assessment applicability, language services, productive review, content releases, PWA delivery, backlog dependencies, verification, and the remaining pending questions.
@@ -78,7 +80,7 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **Speech technology.** Speech recognition and synthesis capabilities, accuracy for the target accents, offline need (ASR assessment is E3).
 
 ### OQ-017
-**Evaluation of effectiveness.** How the product will be shown to improve proficiency (study design, external measures).
+**Evaluation of effectiveness.** How the product will be shown to improve proficiency (study design, external measures). See [assessment-and-evidence](../research/assessment-and-evidence.md).
 
 ### OQ-018
 **Accessibility and interface language.** Accessibility standards to meet; UI language(s).
