@@ -16,7 +16,7 @@ psql --username "$POSTGRES_USER" --dbname postgres \
   --set=source_user="$PS_SOURCE_USER" --set=source_password="$PS_SOURCE_PASSWORD" <<'SQL'
 CREATE ROLE :"app_user" LOGIN PASSWORD :'app_password';
 CREATE ROLE :"storage_user" LOGIN PASSWORD :'storage_password';
-CREATE ROLE :"source_user" LOGIN REPLICATION PASSWORD :'source_password';
+CREATE ROLE :"source_user" LOGIN REPLICATION BYPASSRLS PASSWORD :'source_password';
 CREATE DATABASE :"app_db" OWNER :"app_user";
 CREATE DATABASE :"storage_db" OWNER :"storage_user";
 SQL

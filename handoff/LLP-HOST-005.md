@@ -92,7 +92,7 @@ Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API a
 
 ### Side effects
 
-Create local .env with four random secrets; download four images; create one bridge network and three volumes; initialize two local DBs and synthetic table/publication; start four containers; bind proxy only to 127.0.0.1:8080 (or configured localhost port). No Git changes, LAN/public port, firewall/router, cloud, CI, browser automation or real learner data.
+Create local .env with four random secrets; download four images; create one bridge network and three volumes; initialize two local DBs and synthetic table/publication; start four local containers; bind proxy only to 127.0.0.1:8080 (or configured localhost port). No Git changes, LAN/public port, firewall/router, cloud, CI, browser automation or real learner data.
 
 ### Stop conditions
 

@@ -13,7 +13,7 @@ Provider-neutral local scaffold for Docker Desktop + WSL2 and Docker Engine on L
 |---|---|---|
 | PostgreSQL | \`postgres:18.7-bookworm\` | Source and bucket databases |
 | PowerSync | \`journeyapps/powersync-service:1.32.2\` | Synthetic sync evaluation |
-| API placeholder | \`node:26.14.0-bookworm-slim\` | Health only; other routes 501 |
+| API placeholder | \`node:26.15.1-bookworm-slim\` | Health only; other routes 501 |
 | Caddy | \`caddy:2.11.9-alpine\` | Local reverse proxy |
 
 These are explicit version tags, not \`latest\`; they are not registry digests. Digest locking remains OPEN pending separately approved image inspection.

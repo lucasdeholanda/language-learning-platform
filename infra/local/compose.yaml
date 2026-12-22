@@ -26,7 +26,7 @@ services:
     restart: "no"
     networks: [backend]
   api:
-    image: node:26.14.0-bookworm-slim
+    image: node:26.15.1-bookworm-slim
     command: ["node", "/app/placeholder.mjs"]
     environment:
       PORT: "3000"
