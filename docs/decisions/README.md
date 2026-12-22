@@ -15,6 +15,8 @@ This directory is the canonical register of approved decisions. Unresolved quest
 | [LLP-DEC-009](content-approval-gates.md) | Content approval gates | Approved |
 | [LLP-DEC-010](web-first-pwa.md) | Web-first PWA initial target platform | Approved |
 | [LLP-DEC-011](technology-foundation.md) | Demo/V0 technology foundation | Approved selection; PowerSync acceptance gate remains |
+| [LLP-DEC-012](architecture-contracts-and-boundaries.md) | Domain contracts and architecture boundaries | Approved; hard dependencies retained |
+| [LLP-DEC-013](powersync-acceptance-evaluation-authorization.md) | Bounded PowerSync acceptance evaluation | Authorized; local execution separately gated |
 
 ## Status discipline
 
