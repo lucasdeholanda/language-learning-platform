@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Status: Draft. **Requirements and constraints only.** No technology, framework, data store or platform has been selected. The approved architectural direction is local-first with backend synchronization ([LLP-DEC-003](../decisions/local-first-synchronization.md)); detailed synchronization contracts remain open. The demo/V0 technology foundation and final architecture boundaries remain subject to the explicit approvals described in [open-questions](../decisions/open-questions.md).
+Status: Draft. Requirements and constraints plus selected technology foundation. Lucas selected the demo/V0 stack in [LLP-DEC-011](../decisions/technology-foundation.md): React + TypeScript + Vite PWA; PowerSync Web with persistent OPFS-backed SQLite subject to a mandatory synthetic-data acceptance gate; Node.js 26 LTS + TypeScript + Fastify modular monolith; PostgreSQL 18.x; Vitest and Playwright. The approved architectural direction is local-first with backend synchronization ([LLP-DEC-003](../decisions/local-first-synchronization.md)); detailed synchronization contracts remain open under OQ-013. Final architecture/package boundaries are proposed in [V0-002B](v0-002b-architecture-and-package-boundaries.md) and require Lucas approval. Technology selection does not authorize implementation.
 
 ## Required capabilities
 
@@ -33,6 +33,6 @@ Derived from [learning-model](../pedagogy/learning-model.md) and [requirements](
 
 ## Not decided
 
-Application platforms, languages and frameworks, storage technology, synchronization protocol and detailed responsibilities, speech technology, hosting, authentication and analytics remain undecided. The local-first/backend-synchronization direction itself is approved by [LLP-DEC-003](../decisions/local-first-synchronization.md); see [open-questions](../decisions/open-questions.md) for unresolved details.
+The platform and technology foundation are selected in LLP-DEC-010/011. The PowerSync acceptance gate, detailed synchronization protocol, identity/account model, package boundaries, hosting, speech technology and analytics remain open or gated. The local-first/backend-synchronization direction itself is approved by [LLP-DEC-003](../decisions/local-first-synchronization.md); see [open-questions](../decisions/open-questions.md) for unresolved details.
 
 Do not infer a choice from any wording in these documents.
