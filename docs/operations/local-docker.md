@@ -18,17 +18,38 @@ Provider-neutral local scaffold for Docker Desktop + WSL2 and Docker Engine on L
 
 These are explicit version/channel tags, not `latest`; they are not registry digests. The PowerSync `1.32.2-next` tag was verified by `docker manifest inspect` for linux/amd64 and linux/arm64 on 22/12/2026. Digest locking remains OPEN pending separately approved image inspection.
 
-## Local URLs
+## Local URLs and host port
 
-- API placeholder: `http://api.localhost:8080/health`
-- PowerSync: `http://sync.localhost:8080`
-- Host listener: `127.0.0.1:8080`
+The documented Compose default is **8080**. Compose uses `LOCAL_HTTP_PORT` with a default of `8080`; do not change that default merely to accommodate one host.
+
+On the current Windows/WSL2 machine, the local-only override is **8201**, stored in the ignored file `infra/local/.env` as `LOCAL_HTTP_PORT=8201`. The running Caddy listener is therefore `127.0.0.1:8201`. With the override:
+- API placeholder: `http://api.localhost:8201/health`
+- PowerSync: `http://sync.localhost:8201`
+
+Without a local override, the documented URLs use port `8080`.
+
+### Choosing a host port on Windows
+
+Windows may reserve/exclude TCP port ranges; attempting to bind one can fail with `WSAEACCES` even when no ordinary listener appears to be using it. Inspect the excluded ranges from an elevated or ordinary PowerShell prompt:
+
+```powershell
+netsh interface ipv4 show excludedportrange protocol=tcp
+netsh interface ipv6 show excludedportrange protocol=tcp
+```
+
+Choose a candidate TCP port outside every applicable excluded range, and check whether it is already listening:
+
+```powershell
+Get-NetTCPConnection -State Listen -LocalPort <candidate> -ErrorAction SilentlyContinue
+```
+
+An empty result means no matching listener was reported; it does not override an excluded-range reservation. Set the selected value only in the local ignored `infra/local/.env`, for example `LOCAL_HTTP_PORT=8201`. Keep the Compose default at 8080. A future change to the machine's override or to the published port requires its own explicit approval.
 
 The PWA is not in this Compose file. Browser CORS/origin details remain OPEN until the actual web app exists.
 
 ## Environment and secrets
 
-The local execution generated `infra/local/.env` successfully; its permissions were verified as mode `600`. Preserve this existing file. Do not rerun `bash scripts/create-env.sh`, overwrite it, display its contents, or commit it. If it is missing, stop and request a separately approved recovery procedure; do not regenerate credentials against an existing volume.
+The local execution generated `infra/local/.env` successfully; its permissions were verified as mode `600`. This ignored file is machine-local configuration, not a tracked project setting. It currently contains the host-specific port override `LOCAL_HTTP_PORT=8201` in addition to secrets. Preserve it. Do not rerun `bash scripts/create-env.sh`, overwrite it, display secret values, or commit it. If it is missing, stop and request a separately approved recovery procedure; do not regenerate credentials against an existing volume.
 
 ## Database initialization
 
