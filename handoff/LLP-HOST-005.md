@@ -47,7 +47,7 @@ docker version
 docker compose version
 test ! -e infra/local/.env
 ```
-Expected branch: `design/v0-plan-revision-2`; expected HEAD: `3009652ba89b068e798ccdc79056a7ce46bcec05`. Report status and preserve pre-existing changes. Do not stash/reset/clean/checkout/pull. If .env exists, stop without reading/overwriting it. If resources already exist, stop; do not reuse/remove them.
+Expected branch: `design/v0-plan-revision-2`; expected HEAD: the exact `origin/design/v0-plan-revision-2` head recorded in Lucas's execution approval. Claude must compare local HEAD to that approved SHA before proceeding. Report status and preserve pre-existing changes. Do not stash/reset/clean/checkout/pull. If .env exists, stop without reading/overwriting it. If resources already exist, stop; do not reuse/remove them.
 
 Also run these read-only resource checks:
 ```bash
