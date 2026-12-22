@@ -1,15 +1,15 @@
 # V0-011A — Dimension and Assessment Applicability Contract
 
 Work item: LLP-ARCH-017 — V0-011A applicability review
-Status: **Reviewed proposal — pedagogical review and architecture review documented; Lucas approval required**
+Status: **Approved applicability contract — current capability limits retained; implementation separately gated**
 Ticket: V0-011A · Date: 22/12/2026
-Related: LLP-DEC-001, LLP-DEC-006, LLP-DEC-008, LLP-DEC-012; V0-003A/B/C, V0-004; OQ-005/OQ-006b/OQ-015/OQ-018
+Related: LLP-DEC-001, LLP-DEC-006, LLP-DEC-008, LLP-DEC-012, LLP-DEC-014; V0-003A/B/C, V0-004; OQ-005/OQ-006b/OQ-015/OQ-018
 
 ## 1. Purpose and scope
 
 Review and refine the proposed dimension/mode applicability matrix so the system does not infer proficiency from unrelated tasks or imply that all nine dimensions are assessed. This is a conceptual applicability contract, not an implementation schema, statistical model, dashboard design or UX decision.
 
-An internal desk review of pedagogical consistency and a separate architecture review are recorded below. This is not external educator/linguist validation. Pedagogy/language-learning decisions fall within Lucas's standing pre-approval; the final architecture applicability contract still requires Lucas's explicit approval under the V0-011A ticket.
+An internal desk review of pedagogical consistency and a separate architecture review are recorded below. This is not external educator/linguist validation. Lucas explicitly approved this applicability contract on 22/12/2026 under LLP-DEC-014; that approval does not imply external educator/linguist validation.
 
 ## 2. Essential terminology correction
 
@@ -94,4 +94,4 @@ Conditions:
 
 ## 8. Status and approval
 
-Pedagogical desk review and architecture review are documented here and in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. The revised matrix is a proposal, not yet the approved applicability contract. Lucas must explicitly approve or request changes before V0-011 implementation. No code, schema, scoring method, recording/ASR, dashboard UX or data collection is authorized.
+Pedagogical desk review and architecture review are documented here and in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approved the revised applicability contract on 22/12/2026 under [LLP-DEC-014](../decisions/architecture-contract-approvals.md). Current capability limits are explicit: writing, speaking, fluency and pronunciation production are not currently supportable; pronunciation perception may be partially supportable. These are current V0 limits, not permanent product exclusions. No code, schema, scoring method, recording/ASR, dashboard UX or data collection is authorized.
