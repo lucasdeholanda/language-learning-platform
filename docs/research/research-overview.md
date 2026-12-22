@@ -65,6 +65,6 @@ Details and qualifiers: [learning-methods](learning-methods.md). Citation keys (
 ## Limits of this review
 
 - Written without a systematic literature search. Selection reflects well-known sources, not exhaustive coverage.
-- Most meta-analyses concern English as the target language. Transfer to Brazilian Portuguese is an assumption ([OQ-011](../decisions/open-questions.md#oq-011)).
+- Most meta-analyses concern English as the target language. Transfer to Brazilian Portuguese is an assumption; a targeted pair-specific review is now available in [brazilian-portuguese-american-english-review](brazilian-portuguese-american-english-review.md), but it is not systematic and requires qualified review ([OQ-011](../decisions/open-questions.md#oq-011)).
 - Laboratory memory findings (spacing, testing) do not automatically predict long-term proficiency.
 - Verification status of each reference is in [references](references.md); Review 01 changed no citation or verification label.
