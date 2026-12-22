@@ -117,4 +117,4 @@ These are external/owner prerequisites, not assumptions this proposal can close.
 
 ## 11. Status
 
-Workflow proposal ready for architecture review and Lucas decision on any owner-level operational assignments. Gate categories are already approved by LLP-DEC-009; this document does not claim the workflow is fully operational. V0-007 remains blocked until qualified reviewer availability, source rights and the required owner gates are resolved. No content is approved or published by this document.
+Architecture review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approval is required for the workflow baseline; reviewer availability, rights and release authority remain separate owner/external gates. Gate categories are already approved by LLP-DEC-009; this document does not claim the workflow is fully operational. V0-007 remains blocked until qualified reviewer availability, source rights and the required owner gates are resolved. No content is approved or published by this document.
