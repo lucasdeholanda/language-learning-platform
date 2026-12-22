@@ -4,7 +4,7 @@ Status: Draft, revised after Architectural Review 01 (proposed). Canonical defin
 
 ## Dimensions (requirement)
 
-The nine dimensions are retained and organized in three groups. Each is measured separately.
+The nine dimensions are an initial organizing set, not a claim that they are independent, equivalent, or exhaustive.
 
 | Group | Dimensions |
 |---|---|
@@ -12,18 +12,24 @@ The nine dimensions are retained and organized in three groups. Each is measured
 | **B. Language skills** | Reading; Listening; Writing; Speaking |
 | **C. Performance and communicative competence** | Pronunciation; Fluency; Pragmatic competence |
 
-Whether the nine are the final set, and how they interrelate (for example fluency across skills), is open ([OQ-006](../decisions/open-questions.md#oq-006)).
+The dimensions provide useful reporting categories. Their boundaries and relationships remain open to validation; for example, fluency can be relevant across multiple language skills. The detailed taxonomy is not fixed by this document.
+
+A **construct** is a specific ability or quality that an assessment intends to measure. Constructs may sit within a dimension or cut across dimensions. A construct may be decomposed into subskills where that distinction is useful and supported by evidence.
+
+Learning items (such as words, collocations, grammatical constructions, and phonemic contrasts) are not themselves proficiency dimensions or constructs. They are content through which particular constructs can be practised and assessed.
 
 ## Requirements on the proficiency model
 
-1. **Assessment modes, not stages.** Recognition, recall and contextual application are separate **assessment modes**. They are not mandatory sequential learner states: a learner need not pass through recognition before recall or application ([rationale](learning-model.md#why-recognition-recall-and-application-are-assessed-separately)).
-2. **Perception and production are distinguishable.** For example, hearing a contrast is recorded separately from producing it; likewise reading versus writing a form.
-3. **Finer-grained subskills.** Each dimension must be able to hold subskills (for example particular grammar structures or phonemic contrasts). The set of subskills is language-specific content ([language-specific-requirements](language-specific-requirements.md)).
-4. **Knowledge, performance and confidence stay distinct.** What a learner is estimated to know, what they were observed to do, and how confident the estimate is are recorded and reported separately.
-5. **Insufficient evidence is not weakness.** Missing or sparse evidence is reported as "insufficient evidence", never interpreted as demonstrated weakness.
-6. **Composites must not hide weaknesses.** Any composite or overall score is accompanied by, and cannot replace, the per-dimension and per-subskill picture.
-7. **Traceability.** Every proficiency estimate can be traced to the evidence that supports it.
+1. **Assessment modes, not stages.** Recognition, recall and contextual application are distinct assessment modes. They are not mandatory sequential learner states: a learner need not pass through recognition before recall or application ([rationale](learning-model.md#why-recognition-recall-and-application-are-assessed-separately)).
+2. **Perception and production are distinguishable.** Where relevant, evidence of perceiving or understanding a form is distinguished from evidence of producing it. For example, hearing a phonemic contrast is distinct from producing it; reading a form is distinct from writing it.
+3. **Finer-grained subskills.** Dimensions and constructs must support finer-grained subskills where useful, such as particular grammatical structures or phonemic contrasts. The detailed taxonomy and language-specific content remain open ([language-specific-requirements](language-specific-requirements.md)).
+4. **Observed performance, estimates and uncertainty.** The learner model distinguishes what was observed on an assessment, what is estimated about the learner's ability, and the uncertainty or confidence associated with that estimate. These are related but not interchangeable.
+5. **Insufficient evidence is not weakness.** Missing, sparse, stale or otherwise inadequate evidence is represented as insufficient evidence. It must not be interpreted as demonstrated weakness. The platform must distinguish inconclusive evidence from insufficient evidence: an assessment may produce evidence that does not support a reliable conclusion.
+6. **Composites must not hide weaknesses.** Any composite or overall score is accompanied by, and cannot replace, the underlying dimension, construct and subskill evidence.
+7. **Traceability.** Every proficiency estimate can be traced to the evidence and assessment conditions that support it.
 8. **Difficulty is not proficiency.** Content difficulty and learner proficiency are separate concepts ([curriculum-design](curriculum-design.md)).
+9. **Evidence freshness is explicit.** The age and relevance of evidence are represented when interpreting estimates. Older evidence may warrant less confidence, but age alone does not prove that a learner has forgotten something.
+
 
 ## External reference: CEFR
 

@@ -6,7 +6,7 @@ Status: Draft, revised after Architectural Review 01 (proposed). Describes inter
 
 | System | Responsibility | Depends on |
 |---|---|---|
-| **Learner model** | Holds evidence-based estimates of what the learner knows and can do, per dimension, subskill and assessment mode, with confidence | Assessment |
+| **Learner model** | Shared evidence-based representation of observed performance and estimated ability, organized by dimension, construct, subskill and assessment mode, with uncertainty and traceability | Assessment |
 | **Instruction** | Explicit explanation of grammar, vocabulary, pronunciation and pragmatics, linked to examples | Curriculum, learner model |
 | **Input** | Comprehensible reading and listening at appropriate difficulty; extensive reading and listening | Curriculum, learner model |
 | **Production** | Speaking and writing tasks, including task-based activities | Instruction, input |
@@ -41,7 +41,7 @@ These are **assessment modes, not sequential learner states.** A learner can be 
 
 Perception and production are likewise tracked separately ([proficiency-framework](proficiency-framework.md)).
 
-Requirement: the learner model records evidence per item or subskill and per assessment mode. Conceptual structure is an immediate decision ([OQ-006](../decisions/open-questions.md#oq-006)); implementation details are deferred ([OQ-006b](../decisions/open-questions.md#oq-006b)).
+Requirement: the shared learner model records assessment evidence with attribution to the relevant dimension, construct, subskill and assessment mode, while keeping observed performance, estimated ability and uncertainty distinguishable. Evidence must retain sufficient context and traceability to explain the resulting estimates. Learning items are content associated with constructs and subskills, not a substitute for them. The conceptual structure is an immediate decision ([OQ-006](../decisions/open-questions.md#oq-006)); implementation details are deferred ([OQ-006b](../decisions/open-questions.md#oq-006b)).
 
 ## Translation
 

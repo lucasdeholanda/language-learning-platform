@@ -8,7 +8,7 @@ Derived from [learning-model](../pedagogy/learning-model.md) and [requirements](
 
 | Capability | Source of requirement |
 |---|---|
-| Hold a learner model with per-dimension, per-knowledge-type evidence and uncertainty | [proficiency-framework](../pedagogy/proficiency-framework.md) |
+| Hold a shared learner model with traceable assessment evidence and separate representations of observed performance, estimated ability and uncertainty across dimensions, constructs, subskills and assessment modes | [proficiency-framework](../pedagogy/proficiency-framework.md) |
 | Schedule adaptive review | [learning-model](../pedagogy/learning-model.md) |
 | Deliver and sequence curriculum content with provenance | [curriculum-design](../pedagogy/curriculum-design.md) |
 | Record and score assessment evidence, including speech and writing | [assessment-and-evidence](../research/assessment-and-evidence.md) |
@@ -23,8 +23,8 @@ Derived from [learning-model](../pedagogy/learning-model.md) and [requirements](
 3. AI-generated educational content is untrusted until reviewed.
 4. Core study must function without connectivity.
 5. Learner data handling must satisfy privacy requirements to be defined ([OQ-014](../decisions/open-questions.md#oq-014)).
-6. Evidence must be traceable: any proficiency estimate can be explained from recorded evidence ([proficiency-framework](../pedagogy/proficiency-framework.md#requirements-on-the-proficiency-model)).
-7. Insufficient evidence is represented distinctly from poor performance.
+6. Assessment evidence and proficiency estimates must be traceable to the relevant task, scoring method, conditions and underlying evidence ([proficiency-framework](../pedagogy/proficiency-framework.md#requirements-on-the-proficiency-model)).
+7. Insufficient evidence and inconclusive evidence are represented distinctly from demonstrated poor performance; absence of adequate evidence must not be treated as weakness.
 8. Educational content carries provenance, versioning and validation status ([curriculum-design](../pedagogy/curriculum-design.md#content-requirements)).
 9. Core learning functionality must not depend on an LLM ([ai-integration-principles](ai-integration-principles.md)).
 10. Data portability is required: learners can obtain their own data in a documented, reusable form. Scope and format are open ([OQ-014](../decisions/open-questions.md#oq-014)).
