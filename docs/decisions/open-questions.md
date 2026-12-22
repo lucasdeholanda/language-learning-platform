@@ -28,6 +28,10 @@ Key remaining details are tracked under OQ-002, OQ-013, OQ-014 and OQ-015 below.
 
 ## A. Immediate foundational decisions
 
+### OQ-002
+**Demo/V0 product-foundation technology selection.** [LLP-DEC-004](demo-v0-technology-selection.md) approves evaluating and selecting the stack intended for the demo/V0 as the product foundation, rather than a disposable POC stack. The actual stack remains unselected. Evaluate client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing and deployment against approved requirements; Lucas must approve the recommendation.
+
+
 ### OQ-003
 **RESOLVED — Initial learner profile.** The approved profile is recorded in [LLP-DEC-002](initial-learner-profile.md): adult learners aged 18 and older; both en-US to pt-BR and pt-BR to en-US; an initial A1–A2 curriculum; broad learning goals; and self-directed study with no minimum daily commitment or fixed schedule. Minors are outside the initial scope.
 
@@ -85,17 +89,14 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 ### OQ-018
 **Accessibility and interface language.** Accessibility standards to meet; UI language(s).
 
-## C. Deferred / staged decisions
+## C. Deferred decisions
 
 ### OQ-001
 **License.** Which license applies? Not assumed; no LICENSE file exists. Owner: Lucas.
-
-### OQ-002
-**Demo/V0 product-foundation technology selection.** [LLP-DEC-004](demo-v0-technology-selection.md) approves evaluating and selecting the stack intended for the demo/V0 as the product foundation, rather than a disposable POC stack. The actual stack remains unselected. Evaluate client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing and deployment against approved requirements; Lucas must approve the recommendation.
 
 ### OQ-016
 **Accounts and business model.** Authentication, pricing, funding. Out of scope until decided.
 
 ## Reclassification from the first draft
 
-Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-016. OQ-002 is now an active foundational evaluation/selection item under LLP-DEC-004. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003 is resolved; OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
+Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-016. OQ-002 moved to A as an active foundational evaluation/selection item under LLP-DEC-004. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003 is resolved; OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
