@@ -45,3 +45,29 @@ No effect sizes are reproduced anywhere in this repository. Read the originals f
 - The Dunlosky et al. (2013) review of learning techniques is discussed in R11 but not cited directly because it has not been checked.
 - Brazilian Portuguese-specific research has not been reviewed. See [OQ-011](../decisions/open-questions.md#oq-011).
 - To upgrade a reference to V, confirm authors, title, year, venue and pages against the publisher or an indexing service, then update this table.
+
+## Brazilian Portuguese–American English language-pair review
+
+The following sources were added for [LLP-ARCH-007](brazilian-portuguese-american-english-review.md). Verification means bibliographic metadata and the accessible abstract/repository record were checked; it does not mean every full text, method or dataset was audited. See the review for evidence limits and how each source is used.
+
+| Key | Reference | Status | Link |
+|---|---|---|---|
+| R21 | Kivistö-de Souza, H. (2017). Brazilian EFL learners’ awareness about L2 phones: Is mall pronounced as ‘mal’? *Trabalhos em Linguística Aplicada, 56*(1). doi:10.1590/010318135071200021 | V | https://doi.org/10.1590/010318135071200021 |
+| R22 | Madureira, S. (2020). English and Portuguese consonant clusters: Contrasts and challenges. *DELTA, 36*(2). doi:10.1590/1678-460X2020360207 | V | https://doi.org/10.1590/1678-460X2020360207 |
+| R23 | Cardoso, W. (2008). Word-final stops in Brazilian Portuguese English: Acquisition and pronunciation instruction. *Ilha do Desterro*, 55. doi:10.5007/2175-8026.2008n55p153 | V | https://doi.org/10.5007/2175-8026.2008n55p153 |
+| R24 | Kluge, D. C., & Baptista, B. O. (2008). Production and identification of English word-final nasal consonants by Brazilian EFL learners. *Ilha do Desterro*, 55. doi:10.5007/2175-8026.2008n55p15 | V | https://doi.org/10.5007/2175-8026.2008n55p15 |
+| R25 | Fragozo, C., & Santos, R. S. (2021). Acquisition of English stress shift by speakers of Brazilian Portuguese. *Alfa: Revista de Linguística, 65*. doi:10.1590/1981-5794-e11797 | V | https://doi.org/10.1590/1981-5794-e11797 |
+| R26 | Oliveira, A. A. (2005). A aquisição do Present Perfect: Um estudo de caso. *Revista Brasileira de Linguística Aplicada, 5*(2). doi:10.1590/S1984-63982005000200003 | V | https://doi.org/10.1590/S1984-63982005000200003 |
+| R27 | Zara, J. V., Oliveira, F. L. P., & Souza, R. A. (2013). Selective transfer in the acquisition of English double object constructions by Brazilian learners. *Alfa: Revista de Linguística, 57*(2). doi:10.1590/S1981-57942013000200009 | V | https://doi.org/10.1590/S1981-57942013000200009 |
+| R28 | Derkach, K., & Alexopoulou, T. (2024). Definite and indefinite article accuracy in learner English: A multifactorial analysis. *Studies in Second Language Acquisition, 46*(3), 710–740. doi:10.1017/S0272263123000463 | V | https://doi.org/10.1017/S0272263123000463 |
+| R29 | Fadanelli, S. (2012). A corpus study on Brazilian learners’ usage of English phrasal verbs. *Revista Estudos Anglo-Americanos*, 37. | V | https://ojs.sites.ufsc.br/index.php/reaa/article/view/1620 |
+| R30 | The translation process of Brazilian Portuguese-English false cognates. (UFC institutional repository record; author and full publication metadata require confirmation). | P | https://www.repositorio.ufc.br/handle/riufc/80733 |
+| R31 | Toassi, P. F. P., & Pereira, S. H. A. (2020). Understanding cognate words in a first contact with English. *Caderno de Letras*, 35. doi:10.15210/cdl.v0i35.17604 | V | https://doi.org/10.15210/cdl.v0i35.17604 |
+| R32 | Munaretti, M. C. (2005). *A realização de pedidos em inglês como L2 em linguagem de hotelaria: Um estudo contrastivo* [Master’s dissertation]. Universidade Federal do Rio Grande do Sul. | V | https://lume.ufrgs.br/bitstream/10183/5388/1/000469600.pdf |
+| R33 | Koike, D. A. (1992; publisher edition 2014). *Language and Social Relationship in Brazilian Portuguese: The Pragmatics of Politeness*. University of Texas Press. | V | https://utpress.utexas.edu/9780292768994/ |
+| R34 | Laméris, T. J. (2022). L2 perception of contrastive vowel nasality in Brazilian Portuguese. *Studies in Hispanic and Lusophone Linguistics, 15*(1), 141–174. doi:10.1515/shll-2022-2058 | V | https://doi.org/10.1515/shll-2022-2058 |
+| R35 | Garcia, G. D. (2015). Extrametricality and second language acquisition. *Proceedings of the Annual Meetings on Phonology, 3*. doi:10.3765/amp.v3i0.3678 | V | https://doi.org/10.3765/amp.v3i0.3678 |
+| R36 | Xavier, G. R. (2012). Português Brasileiro como segunda língua: Um estudo sobre o sujeito nulo. *Estudos da Língua(gem), 10*(2). doi:10.22481/el.v10i2.5512 | V | https://doi.org/10.22481/el.v10i2.5512 |
+| R37 | Barbosa, M. R. (M.A. thesis; institutional record available since 2011). *Null objects in the L2 acquisition of Brazilian Portuguese by English-speaking learners*. Purdue University. | P | https://docs.lib.purdue.edu/dissertations/AAI1501165/ |
+| R38 | Montrul, S., Dias, R., & Santos, H. (2011). Clitics and object expression in the L3 acquisition of Brazilian Portuguese: Structural similarity matters for transfer. *Second Language Research, 27*(1), 21–58. doi:10.1177/0267658310386649 | V | https://doi.org/10.1177/0267658310386649 |
+
