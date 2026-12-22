@@ -94,4 +94,4 @@ Conditions:
 
 ## 8. Status and approval
 
-Pedagogical review and architecture review are documented; the revised matrix is a proposal, not yet the approved applicability contract. Lucas must explicitly approve or request changes before V0-011 implementation. No code, schema, scoring method, recording/ASR, dashboard UX or data collection is authorized.
+Pedagogical desk review and architecture review are documented here and in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. The revised matrix is a proposal, not yet the approved applicability contract. Lucas must explicitly approve or request changes before V0-011 implementation. No code, schema, scoring method, recording/ASR, dashboard UX or data collection is authorized.
