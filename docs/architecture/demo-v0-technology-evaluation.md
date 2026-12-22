@@ -1,6 +1,6 @@
 # Demo/V0 Technology Evaluation
 
-Status: **Stack selected by Lucas; mandatory PowerSync acceptance gate remains before implementation.** Prepared 22/12/2026 for OQ-002 under LLP-DEC-004. The web-first PWA platform is approved by LLP-DEC-010. The selected foundation is recorded in [LLP-DEC-011](../decisions/technology-foundation.md). This document is not implementation authorization. This document is not implementation authorization.
+Status: **Stack selected by Lucas; mandatory PowerSync acceptance gate remains before implementation.** Prepared 22/12/2026 for OQ-002 under LLP-DEC-004. The web-first PWA platform is approved by LLP-DEC-010. The selected foundation is recorded in [LLP-DEC-011](../decisions/technology-foundation.md). Contract and architecture approval is recorded in [LLP-DEC-012](../decisions/architecture-contracts-and-boundaries.md); the evaluation authorization and plan are [LLP-DEC-013](../decisions/powersync-acceptance-evaluation-authorization.md) and [the evaluation plan](powersync-acceptance-evaluation-plan.md). This document is not implementation authorization.
 
 ## 1. Executive recommendation
 
