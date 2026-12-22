@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: **Proposal** (revised after Architectural Review 01; proposed by the architect, not yet approved by Lucas).
+Status: **Proposal** (revised after Architectural Review 01; proposed by the architect, not yet approved by Lucas). Approved scope decisions are recorded separately and remain binding; see [V0 roadmap scope decision LLP-DEC-007](../decisions/v0-roadmap-scope.md).
 
 **Approved implementation commitments: none.** The phases below are a proposed sequence, not commitments. Scope, order and timing are for the architect and Lucas to decide, and nothing here authorizes application implementation. No dates are given.
 
@@ -32,7 +32,11 @@ Content beyond A2, additional languages (validating [language-agnostic-design](.
 
 ## Cross-cutting requirements
 
-Privacy, accessibility, offline support and synchronization are architectural requirements on every phase, not deferred standalone features ([requirements](requirements.md), [architecture-overview](../architecture/architecture-overview.md)). Their detailed designs are open ([OQ-013](../decisions/open-questions.md#oq-013), [OQ-014](../decisions/open-questions.md#oq-014), [OQ-018](../decisions/open-questions.md#oq-018)).
+Privacy, accessibility, offline support and synchronization are architectural requirements on every phase, not deferred standalone features ([requirements](requirements.md), [architecture-overview](../architecture/architecture-overview.md)). The local-first/backend-synchronization direction is approved by [LLP-DEC-003](../decisions/local-first-synchronization.md); detailed synchronization, privacy and accessibility designs remain open ([OQ-013](../decisions/open-questions.md#oq-013), [OQ-014](../decisions/open-questions.md#oq-014), [OQ-018](../decisions/open-questions.md#oq-018)).
+
+## V0 scope exception
+
+V0 is a deliberately scoped combination of selected foundations and capabilities from multiple roadmap phases. It is not completion of those phases, a commitment to deliver every proposed capability, or evidence of learning effectiveness. The canonical scope decision is [LLP-DEC-007 — V0 Roadmap Scope Exception](../decisions/v0-roadmap-scope.md).
 
 ## Change from the first draft
 
