@@ -61,8 +61,8 @@ The evaluation in [demo-v0-technology-evaluation](../architecture/demo-v0-techno
 - OQ-014 remains a hard gate before personal learner-data synchronization.
 - OQ-016 remains open for accounts/business model; no identity vendor or account policy is selected.
 - Hosting and operational ownership remain Lucas's gate.
-- V0-002B must define architecture and package boundaries against this selected stack and the V0-003A–D contracts, then receive Lucas's explicit approval.
-- The PowerSync acceptance evaluation is a mandatory pre-implementation gate and is not itself implementation authorization.
+- V0-002B architecture/package boundaries and V0-003A–D contracts were approved under LLP-DEC-012. V0-006 design is unlocked; workspace implementation remains separately gated.
+- The PowerSync acceptance evaluation is authorized under LLP-DEC-013, but local installation/service execution requires a separate approved runner task. It is a mandatory pre-implementation gate and is not itself implementation authorization.
 
 ## Approval
 
