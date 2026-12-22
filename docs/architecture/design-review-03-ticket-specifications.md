@@ -69,10 +69,10 @@ Approved decisions LLP-DEC-001–013 are recorded in `docs/decisions/`. The gate
 |---|---|---|
 | G-01 — Synchronization direction (D-01, OQ-013) | **Direction approved:** local-first with backend synchronization. Define stable learner/device/record identity, offline boundaries, API/sync contracts, conflict behavior, idempotency, retries, recovery and migration before implementation. OQ-013 remains open for details. | V0-001, 003A, 003B, 003D, 004, 008, 009, 025, 029 |
 | G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Stack and V0-002B boundaries approved:** LLP-DEC-011/012. The bounded PowerSync evaluation is authorized by LLP-DEC-013 but has not been executed; it remains a mandatory pre-implementation gate. | V0-002A, V0-002B, V0-006 and sync-dependent tickets |
-| G-03 — Evidence and estimate contracts (D-06, OQ-006b) | **V0-003A–D approved** under LLP-DEC-012. V0-004 and V0-011A proposals are published and reviewed in LLP-ARCH-019; Lucas approval remains required before evidence eligibility/estimate implementation (S-02). | V0-003A–D, 004, 008, 009, 011A, 012, 013, 019, 022–024 |
-| G-04 — Assessment applicability | The nine-dimension applicability matrix is a proposal, not an approved contract. V0-011A must document pedagogical review and architecture review; ChatGPT performs the architecture review and Lucas explicitly approves the final applicability contract before V0-011 implementation. Pedagogical content decisions remain covered by the standing pre-approval. | V0-011A, V0-011, 012, 016, 017, 019, 022, 023 |
+| G-03 — Evidence and estimate contracts (D-06, OQ-006b) | **V0-003A–D, V0-004 and V0-011A approved** under LLP-DEC-012/014. S-02 remains a hard implementation dependency: the approved contracts must be applied in estimate/evidence-eligibility design and implementation; approval alone does not authorize implementation. | V0-003A–D, 004, 008, 009, 011A, 012, 013, 019, 022–024 |
+| G-04 — Assessment applicability | The V0-011A applicability matrix is approved under LLP-DEC-014 with current capability limits: writing, speaking, fluency and pronunciation production are not currently supportable; pronunciation perception may be partially supportable. These are not permanent exclusions. Approval does not authorize V0-011 implementation or learner-facing capability claims without UX approval. | V0-011A, V0-011, 012, 016, 017, 019, 022, 023 |
 | G-05 — Authors, reviewers, sources and varieties (OQ-008/009/011/012) | Confirm qualified reviewer availability, permitted source material, licensing and target varieties. | V0-005, 007, 015–019, 022, 027 |
-| G-06 — Content approval gates (D-07) | **Gate structure approved:** schema, linguistic, pedagogical and assessment-validity checks are distinct. V0-005 workflow proposal is published and reviewed in LLP-ARCH-019; qualified reviewer availability, rights clearance and release authority remain open. | V0-005, 007, 015–017, 024 |
+| G-06 — Content approval gates (D-07) | **Governance baseline approved** under LLP-DEC-014: schema, linguistic, pedagogical, assessment-validity and rights checks remain distinct. The workflow is not operational until qualified reviewer availability, rights clearance and release authority are confirmed. | V0-005, 007, 015–017, 024 |
 | G-07 — Privacy and legal requirements (OQ-014) | Approve data minimization, consent, retention, deletion, access, sharing and portability with appropriate legal input before personal-data synchronization or collection. | V0-008, 018, 022, 026, 027, 029 |
 | G-08 — Accessibility and interface language (OQ-018) | Approve applicable accessibility standard and interface-language requirements; UX decisions remain with Lucas. | V0-020, 021, 023, 027 |
 | G-09 — Review scheduling (OQ-007) | Approve a bounded experimental V0 policy and validation plan; do not claim optimality. | V0-003C, 013, 023 |
@@ -84,7 +84,7 @@ Approved decisions LLP-DEC-001–013 are recorded in `docs/decisions/`. The gate
 
 **Important distinctions:**
 - G-01 approves the direction only; it does not approve a synchronization protocol or permit implementation before the detailed contracts and privacy gate are satisfied.
-- G-02 stack selection is recorded in LLP-DEC-011; V0-002B boundaries and V0-003A–D contracts were approved in LLP-DEC-012. The PowerSync synthetic-data acceptance evaluation is authorized by LLP-DEC-013 but remains a mandatory pre-implementation gate. V0-006 design is unlocked; implementation is not.
+- G-02 stack selection is recorded in LLP-DEC-011; V0-002B boundaries and V0-003A–D contracts were approved in LLP-DEC-012. V0-004 and V0-011A are approved under LLP-DEC-014; V0-005 is an approved but not yet operational governance baseline. npm workspaces are selected for V0-006. The PowerSync evaluation is authorized, but both local execution phases remain separately approval-gated. No implementation is authorized.
 - G-03 does not reopen or replace the conceptual learner model in LLP-DEC-001.
 - G-06 approves separate content gate categories, not a named reviewer, release authority or a claim that any current content has passed.
 - G-11 does not authorize a TTS provider, runtime cloud synthesis, ASR, recording or optional runtime AI features.
@@ -123,7 +123,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-002A — Evaluate and select the demo/V0 product technology foundation
 
-**Outcome:** A documented evaluation and Lucas-approved selection of the technology foundation intended for the demo/V0 product, not a disposable POC stack. **Status: selected in LLP-DEC-011; PowerSync acceptance gate remains pending.**
+**Outcome:** A documented evaluation and Lucas-approved selection of the technology foundation intended for the demo/V0 product, not a disposable POC stack. **Status: selected in LLP-DEC-011; PowerSync acceptance gate remains mandatory and unexecuted.**
 
 **Scope**
 - Evaluate viable alternatives for client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing, deployment and maintainability.
@@ -171,7 +171,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Boundaries are coherent with the selected stack and approved domain/evidence contracts.
 - Dependency rules and prohibited dependencies are explicit.
 - Implementation details remain constrained by the approved boundaries; open choices are not silently selected.
-- V0-002B approval unlocks V0-006 design only, not workspace or application implementation.
+- V0-002B approval unlocks V0-006 design. V0-006 design and npm workspaces are now approved under LLP-DEC-014; workspace or application implementation remains separately gated.
 
 **Verification:** Trace each boundary to its approved requirement/contract and check for contradictions with D-01–D-07.
 
@@ -296,7 +296,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-004 — Define evidence quality, independence and correction rules
 
-**Outcome:** Rules for deciding whether observations are valid, independent enough for a particular inference, and how mistakes are corrected without erasing history. Proposal: [V0-004 evidence quality, independence and correction contract](v0-004-evidence-quality-independence-and-correction-contract.md).
+**Outcome:** Rules for deciding whether observations are valid, independent enough for a particular inference, and how mistakes are corrected without erasing history. Approved contract: [V0-004 evidence quality, independence and correction contract](v0-004-evidence-quality-independence-and-correction-contract.md), under LLP-DEC-014. Implementation remains separately gated.
 
 **Scope**
 - Define duplicate and dependent observations, repeated attempts, item familiarity, hints and assistance.
@@ -324,7 +324,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-005 — Define linguistic, pedagogical and assessment review workflow
 
-**Outcome:** A documented review process with distinct quality gates, accountable roles and auditable status. Proposal: [V0-005 content quality and approval workflow](v0-005-content-quality-and-approval-workflow.md).
+**Outcome:** An approved governance baseline with distinct quality gates and auditable status: [V0-005 content quality and approval workflow](v0-005-content-quality-and-approval-workflow.md), under LLP-DEC-014. It is not operational until qualified reviewers/availability, rights clearance and release authority are confirmed.
 
 **Scope**
 - Define schema, linguistic, pedagogical and assessment-validity review as separate checks.
@@ -363,7 +363,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Choosing the stack before G-02, adding CI, or creating packages before the design is approved.
 
-**Dependencies / gates:** Hard: approved V0-002B, approved V0-003A and G-02; satisfied for design by LLP-DEC-012. Hard for implementation: V0-006 design approval, selected package manager/tooling and a separate Lucas implementation authorization. Soft: V0-010.
+**Dependencies / gates:** Hard: approved V0-002B, approved V0-003A and G-02; design baseline and npm workspaces approved under LLP-DEC-012/014. Hard for implementation: a separate Lucas implementation authorization and verified tooling/runtime preflight. Soft: V0-010.
 
 **Permitted paths:** Design documentation now. Workspace/app/configuration paths only after V0-006 design approval and separate implementation authorization. CI/workflow paths remain forbidden unless separately authorized under G-13.
 
@@ -495,7 +495,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-011A — Review and approve dimension and assessment-mode applicability
 
-**Outcome:** A reviewed and explicitly approved applicability matrix defining which assessment modes and task conditions can support each construct and dimension. Proposal and review: [V0-011A dimension and assessment applicability contract](v0-011a-dimension-assessment-applicability-contract.md), included in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md).
+**Outcome:** An approved applicability matrix defining which assessment modes and task conditions can support each construct and dimension, with explicit current capability limits. Approved contract: [V0-011A dimension and assessment applicability contract](v0-011a-dimension-assessment-applicability-contract.md), under LLP-DEC-014; review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md).
 
 **Scope**
 - Review the proposed matrix in Section 4.5 of the V0 plan against LLP-DEC-001 and the assessment/evidence requirements.
@@ -517,7 +517,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Verification:** Trace matrix entries to assessment constructs, response channels and task conditions; verify that no unsupported evidence attribution is authorized.
 
-**Failure / block:** Matrix presented as approved without the required reviews and Lucas approval, or unsupported universal applicability.
+**Failure / block:** Matrix or capability claims exceed the approved applicability contract, conflate response channel with construct, or imply support for writing, speaking, fluency or pronunciation production without new evidence and owner approval.
 
 ### V0-011 — Implement dimension and assessment-mode applicability
 
@@ -1194,7 +1194,7 @@ Suggested review sequence:
 ## 11. Owner approval and next-task status (22/12/2026)
 
 - LLP-DEC-012 records Lucas's approval of V0-003A–D and V0-002B. LLP-ARCH-012's S-01–S-04 remain hard dependencies; approval does not waive them.
-- V0-006 design is published in [v0-006-workspace-and-package-boundaries-design](v0-006-workspace-and-package-boundaries-design.md). The package-manager recommendation and exact workspace/tooling remain proposals pending Lucas review. No workspace or application files are authorized.
+- V0-006 design is approved under LLP-DEC-014 and selects npm workspaces. No workspace or application files, manifests, lockfiles or dependencies are authorized.
 - LLP-DEC-013 authorizes the bounded PowerSync evaluation. Its plan is [powersync-acceptance-evaluation-plan](powersync-acceptance-evaluation-plan.md). Local installs, services, databases and browser automation require separate Lucas-approved runner tasks.
 - V0-007 remains blocked on V0-005, approved content-governance roles/workflow, source rights and OQ-008/OQ-009/OQ-011. V0-004 and V0-011A remain hard prerequisites for evidence/estimate implementation under S-02.
 - OQ-013, OQ-014, OQ-016 and hosting remain Lucas's gates; UX remains owner-approved.
@@ -1202,7 +1202,7 @@ Suggested review sequence:
 
 ## 12. Follow-on architecture status (22/12/2026)
 
-- [V0-004](v0-004-evidence-quality-independence-and-correction-contract.md) defines evidence validity/quality/independence/correction as a proposal; Lucas approval remains required before implementation.
-- [V0-011A](v0-011a-dimension-assessment-applicability-contract.md) corrects the initial mode/channel conflation and provides a revised proposal. Lucas approval remains required before V0-011 implementation or learner-facing coverage claims.
-- [V0-005](v0-005-content-quality-and-approval-workflow.md) operationalizes the distinct content gates as a proposal. Reviewer qualifications/availability, rights and release authority remain open; V0-007 remains blocked.
+- [V0-004](v0-004-evidence-quality-independence-and-correction-contract.md) is the approved evidence validity/quality/independence/correction contract under LLP-DEC-014; implementation remains separately gated.
+- [V0-011A](v0-011a-dimension-assessment-applicability-contract.md) is the approved applicability contract under LLP-DEC-014. Writing, speaking, fluency and pronunciation production are not currently supportable; this is not a permanent exclusion. V0-011 implementation and learner-facing capability claims remain gated.
+- [V0-005](v0-005-content-quality-and-approval-workflow.md) is an approved governance baseline, not yet operational. Reviewer qualifications/availability, rights clearance and release authority remain open; V0-007 content release remains blocked.
 - [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md) returned PASS WITH CONDITIONS. Its S-01–S-03 findings are retained as hard dependencies.
