@@ -33,7 +33,7 @@ This is a document-level architecture review and internal pedagogical consistenc
 **S-03 — Evidence eligibility depends on policy approval and privacy limits.**
 - Evidence: V0-004 defines qualitative validity/quality/dependence and append-only correction requirements, but deliberately leaves policy versions, detailed eligibility thresholds, response retention and identity/clock reconciliation open.
 - Risk: implementation could invent eligibility semantics or retain response content without privacy approval.
-- Required action: Lucas must approve the V0-004 contract before implementation; V0-014 privacy decisions and OQ-013 identity/clock reconciliation remain hard prerequisites where applicable. V0-004 and V0-011A must both be approved before estimate/evidence-eligibility implementation.
+- Required action: Lucas must approve the V0-004 contract before implementation; OQ-014 privacy decisions and OQ-013 identity/clock reconciliation remain hard prerequisites where applicable. V0-004 and V0-011A must both be approved before estimate/evidence-eligibility implementation.
 - Disposition: acceptable proposal; blocks evidence eligibility and estimate implementation.
 
 ### Minor
