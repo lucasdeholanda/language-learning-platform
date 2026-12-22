@@ -1,9 +1,9 @@
 # V0-006 — Workspace and Package Boundaries Design
 Work item: LLP-ARCH-014 — V0-006 workspace/package boundary design
 
-Status: **Design proposal — unlocked by LLP-DEC-012; implementation not authorized**
+Status: **Approved design baseline — npm workspaces selected; implementation not authorized**
 Ticket: V0-006 · Date: 22/12/2026
-Related: LLP-DEC-011, LLP-DEC-012; V0-002B; V0-003A–D; LLP-ARCH-012; OQ-013/OQ-014/OQ-016/OQ-018
+Related: LLP-DEC-011, LLP-DEC-012, LLP-DEC-014; V0-002B; V0-003A–D; LLP-ARCH-012; OQ-013/OQ-014/OQ-016/OQ-018
 
 ## 1. Purpose and authorization boundary
 
@@ -114,9 +114,9 @@ Mandatory prohibitions:
 
 ## 7. Package manager proposal
 
-**Recommendation: npm workspaces initially.** Node.js 26 LTS includes npm, and one root lockfile/native workspace support should be sufficient for two applications and one or two internal packages. This avoids an additional package-manager bootstrap.
+**Decision: npm workspaces initially, approved by Lucas on 22/12/2026 under LLP-DEC-014.** Node.js 26 LTS includes npm, and one root lockfile/native workspace support should be sufficient for two applications and one or two internal packages. This avoids an additional package-manager bootstrap.
 
-Tradeoffs: pnpm offers stricter dependency isolation and efficient storage, and may be preferable if workspace complexity or dependency hygiene becomes material. npm workspaces do not enforce architecture by themselves; import-graph checks remain necessary. The package manager and exact version remain unselected until Lucas approves. Do not create a lockfile before that approval.
+Tradeoffs: pnpm offers stricter dependency isolation and efficient storage, and may be preferable if workspace complexity or dependency hygiene becomes material. npm workspaces do not enforce architecture by themselves; import-graph checks remain necessary. This selects the initial package manager for V0-006 design/implementation planning; it does not authorize workspace creation, dependency installation, a lockfile, local checkout changes or application implementation.
 
 ## 8. Boundary enforcement proposal
 
@@ -137,8 +137,8 @@ Proposed local script names (not existing commands): typecheck, lint, test:unit,
 
 ## 10. Open decisions and dependencies
 
-- Lucas approval of the package-manager recommendation and exact V0-006 implementation plan.
-- Browser/device support matrix, including desktop browser versions and iOS/Android versions; OQ-018 accessibility and interface-language decisions remain open.
+- Exact V0-006 implementation plan and separate implementation authorization.
+- Browser/device evaluation matrix is approved as a test target under LLP-DEC-014, not a final support promise. Exact support claims remain subject to evaluation results and OQ-018 accessibility/interface-language decisions.
 - OQ-013: stable sync identities, upload/download protocol, idempotency, conflict/rejection/recovery, checkpoints and migration.
 - OQ-014: privacy/legal approval before personal learner-data sync.
 - OQ-016: account/identity provider and lifecycle.
@@ -152,4 +152,4 @@ Proposed local script names (not existing commands): typecheck, lint, test:unit,
 
 V0-006 design acceptance requires a layout mapped to V0-002B, explicit allowed/forbidden dependencies, documented package-manager alternatives, boundary-enforcement/test strategy, and developer commands clearly labelled as proposals until implemented and verified. No workspace files, manifests, lockfiles, dependencies, services or CI are created.
 
-**Status: design proposal ready for Lucas review.** No workspace or application implementation is authorized. V0-006 implementation remains separately gated after this design is approved and the local execution handoff is explicitly authorized.
+**Status: design baseline approved by Lucas under LLP-DEC-014.** No workspace or application implementation is authorized. V0-006 implementation remains separately gated after this design is approved and the local execution handoff is explicitly authorized.
