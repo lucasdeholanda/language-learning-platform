@@ -136,4 +136,4 @@ Evidence quality/independence policy versions and any calibrated thresholds; res
 
 ## 12. Status
 
-Architecture proposal ready for independent consistency review and Lucas approval. No numeric quality score, statistical independence formula, database/API schema, automatic scoring, UX or implementation is selected. V0-004 remains a hard dependency for estimate/evidence-eligibility implementation under LLP-ARCH-012 S-02.
+Independent architecture review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approval remains required before implementation. No numeric quality score, statistical independence formula, database/API schema, automatic scoring, UX or implementation is selected. V0-004 remains a hard dependency for estimate/evidence-eligibility implementation under LLP-ARCH-012 S-02.
