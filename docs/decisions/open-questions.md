@@ -2,7 +2,7 @@
 
 Status: Canonical register of undecided items, reclassified after Architectural Review 01. Owner of decisions: architect (ChatGPT) with Lucas as final authority. When a question is decided, record the decision in a new file in this folder and mark the question resolved here; do not delete it.
 
-**Approved decisions are recorded in LLP-DEC-001 through LLP-DEC-011.** Remaining entries below are unresolved questions; proposals are not approved unless a linked decision record says so.
+**Approved decisions are recorded in LLP-DEC-001 through LLP-DEC-013.** Remaining entries below are unresolved questions; proposals are not approved unless a linked decision record says so.
 
 Classes: **A** Immediate foundational decisions · **B** Detailed architecture decisions · **C** Deferred.
 
@@ -24,7 +24,7 @@ Review 01 supplied the classification below and the proposals above. It supplied
 
 The V0 plan revision records approved decisions D-01–D-07 in [LLP-DEC-003–009](.). These settle synchronization direction, the demo/V0 technology-evaluation approach, core runtime-AI independence, TTS-first audio, roadmap scope, evidence transparency and separate content approval gates. They do not authorize implementation or settle detailed technical contracts.
 
-Key remaining details are tracked under OQ-013, OQ-014 and OQ-015 below.
+V0-003A–D and V0-002B were approved under LLP-DEC-012. The bounded PowerSync acceptance evaluation was authorized under LLP-DEC-013; local execution still requires a separate approved runner task. Remaining owner gates include OQ-013, OQ-014, OQ-016 and hosting.
 
 ## A. Immediate foundational decisions
 
@@ -98,4 +98,4 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 
 ## Reclassification from the first draft
 
-Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-016. OQ-002 moved to A as an active foundational evaluation/selection item under LLP-DEC-004 and is now resolved by LLP-DEC-011. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003 is resolved; OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
+Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-016. OQ-002 moved to A as an active foundational evaluation/selection item under LLP-DEC-004 and is now resolved by LLP-DEC-011. V0-003A–D and V0-002B approvals are recorded in LLP-DEC-012; the PowerSync evaluation authorization is recorded in LLP-DEC-013. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003 is resolved; OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
