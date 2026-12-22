@@ -7,17 +7,183 @@ next: lucas
 repository:
   identity: "lucasdeholanda/language-learning-platform"
   branch: "main"
-  expected_commit: "8f8df2029859c64eab10f217a8b57e496b0c48b0"
+  expected_base_commit: "430779d8b110cdd6508074988905437c1464c741"
 
 handoff:
-  revision: "2.0"
-  status: "awaiting_lucas_approval"
+  revision: "2.2"
+  status: "awaiting_handoff_publication_approval"
 
 execution_policy:
   default_order: "sequential"
   continue_after_failure: false
   network_access: "none"
   ci_execution: "forbidden_without_explicit_approval"
+
+handoff_publication:
+  approval:
+    status: "pending"
+    reference: >
+      Lucas must explicitly approve publication of this complete revision
+      before Claude applies, commits or pushes it.
+
+  target_file: "handoff/CURRENT.md"
+  expected_base_commit: "430779d8b110cdd6508074988905437c1464c741"
+  commit_message: "chore: approve LLP-ARCH-001 handoff"
+  branch: "main"
+
+  shell: "PowerShell 5.1"
+
+  commands:
+
+    - |
+      $ErrorActionPreference = 'Stop'
+
+      $base = '430779d8b110cdd6508074988905437c1464c741'
+
+      $branch = git branch --show-current
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot read branch.' }
+      if ($branch -ne 'main') { throw "Unexpected branch: $branch" }
+
+      $head = git rev-parse HEAD
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot read HEAD.' }
+      if ($head -ne $base) { throw "Unexpected HEAD: $head" }
+
+      $status = @(git status --short)
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect working tree.' }
+      if ($status.Count -ne 0) {
+        throw "Working tree must be clean before publication: $($status -join '; ')"
+      }
+
+      $target = 'handoff/CURRENT.md'
+      if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
+        throw "Target file does not exist: $target"
+      }
+
+      git diff --check
+      if ($LASTEXITCODE -ne 0) { throw 'Whitespace validation failed.' }
+
+      Write-Output "PUBLICATION_PREFLIGHT_OK: $head"
+
+    - |
+      $ErrorActionPreference = 'Stop'
+
+      git add -- handoff/CURRENT.md
+      if ($LASTEXITCODE -ne 0) { throw 'git add failed.' }
+
+      git diff --cached --check
+      if ($LASTEXITCODE -ne 0) { throw 'Staged whitespace validation failed.' }
+
+      $staged = @(git diff --cached --name-only)
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect staged paths.' }
+
+      if ($staged.Count -ne 1 -or $staged[0] -ne 'handoff/CURRENT.md') {
+        throw "Unexpected staged paths: $($staged -join ', ')"
+      }
+
+      git commit -m "chore: approve LLP-ARCH-001 handoff"
+      if ($LASTEXITCODE -ne 0) { throw 'Commit failed.' }
+
+      Write-Output 'PUBLICATION_COMMIT_CREATED'
+
+    - |
+      $ErrorActionPreference = 'Stop'
+
+      $base = '430779d8b110cdd6508074988905437c1464c741'
+
+      $branch = git branch --show-current
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot read branch.' }
+      if ($branch -ne 'main') { throw "Unexpected branch: $branch" }
+
+      $head = git rev-parse HEAD
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot read HEAD.' }
+
+      $parents = @(git rev-list --parents -n 1 HEAD)
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect commit ancestry.' }
+
+      $parts = $parents[0] -split '\s+'
+      if ($parts.Count -ne 2 -or $parts[1] -ne $base) {
+        throw "HEAD is not exactly one direct child of publication base $base"
+      }
+
+      $changed = @(git diff-tree --no-commit-id --name-only -r HEAD)
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect publication commit.' }
+
+      if ($changed.Count -ne 1 -or $changed[0] -ne 'handoff/CURRENT.md') {
+        throw "Unexpected publication commit contents: $($changed -join ', ')"
+      }
+
+      git push origin main
+      if ($LASTEXITCODE -ne 0) { throw 'Push failed.' }
+
+      $remote = git ls-remote origin refs/heads/main
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot verify origin/main.' }
+
+      $remoteHead = ($remote -split '\s+')[0]
+      if ($head -ne $remoteHead) {
+        throw "Local/remote mismatch: $head / $remoteHead"
+      }
+
+      $status = @(git status --short)
+      if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect working tree.' }
+      if ($status.Count -ne 0) {
+        throw "Working tree is not clean: $($status -join '; ')"
+      }
+
+      Write-Output "PUBLICATION_VERIFIED: $head"
+
+  expected_exit_codes:
+    - command: 1
+      exit_code: 0
+    - command: 2
+      exit_code: 0
+    - command: 3
+      exit_code: 0
+
+  timeout:
+    seconds: 120
+
+  retry_policy:
+    automatic: false
+    on_failure: >
+      Stop and report exact command, output and exit code.
+      Do not retry, repair, amend, force-push or continue.
+
+  permission_category: "external_mutation"
+
+  allowed_paths:
+    read:
+      - "handoff/CURRENT.md"
+    write:
+      - "handoff/CURRENT.md"
+    forbidden:
+      - "All other repository paths"
+    external_systems:
+      - "origin/main"
+
+  network_requirement: "git push and git ls-remote only"
+
+  expected_side_effects:
+    - "Create exactly one commit modifying handoff/CURRENT.md."
+    - "Push that commit to origin/main using a normal fast-forward push."
+    - "No force-push."
+    - "No CI or GitHub Actions execution."
+
+  success_criteria:
+    - "Starting branch is main."
+    - "Starting HEAD equals the publication base commit."
+    - "Working tree was clean before publication."
+    - "Only handoff/CURRENT.md is staged and committed."
+    - "Publication commit has exactly one parent, the publication base."
+    - "Publication commit changes only handoff/CURRENT.md."
+    - "origin/main equals local HEAD after push."
+    - "Working tree is clean after publication."
+
+  failure_continuation:
+    policy: "stop"
+    action: >
+      Preserve all state. Report exact command, output, exit code,
+      current HEAD, origin/main and working-tree status.
+      Do not attempt repair or retry without GPT instructions.
 
 tasks:
 
@@ -29,38 +195,82 @@ tasks:
       required by OQ-006.
 
     approval:
-      status: "pending"
+      status: "approved"
       reference: >
-        Requires Lucas's explicit approval of this task and its proposed
-        document before Claude executes it.
+        Lucas explicitly approved execution in chat by answering "Sure"
+        to: "Do you approve running LLP-ARCH-001 (Conceptual Learner Model,
+        OQ-006)?"
 
     repository: "lucasdeholanda/language-learning-platform"
     expected_branch: "main"
-    expected_starting_commit: "8f8df2029859c64eab10f217a8b57e496b0c48b0"
+
+    expected_starting_state:
+      publication_base_commit: "430779d8b110cdd6508074988905437c1464c741"
+      required_head_relationship: >
+        HEAD must be exactly one direct child commit of publication_base_commit.
+        That commit must modify only handoff/CURRENT.md.
+        origin/main must point to HEAD.
+        The working tree must be clean.
 
     working_directory: >
       C:\Users\lucas\Documents\Projects\language-learning-platform
+
+    shell: "PowerShell 5.1"
 
     commands:
 
       - |
         $ErrorActionPreference = 'Stop'
 
+        $base = '430779d8b110cdd6508074988905437c1464c741'
+
         $branch = git branch --show-current
         if ($LASTEXITCODE -ne 0) { throw 'Cannot read branch.' }
         if ($branch -ne 'main') { throw "Unexpected branch: $branch" }
 
-        $commit = git rev-parse HEAD
+        $head = git rev-parse HEAD
         if ($LASTEXITCODE -ne 0) { throw 'Cannot read HEAD.' }
-        if ($commit -ne '8f8df2029859c64eab10f217a8b57e496b0c48b0') {
-          throw "Unexpected HEAD: $commit"
+
+        $parents = @(git rev-list --parents -n 1 HEAD)
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect commit ancestry.' }
+
+        $parts = $parents[0] -split '\s+'
+        if ($parts.Count -ne 2 -or $parts[1] -ne $base) {
+          throw "Unexpected HEAD ancestry. Expected exactly one commit above $base"
+        }
+
+        $changed = @(git diff-tree --no-commit-id --name-only -r HEAD)
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect publication commit.' }
+
+        if ($changed.Count -ne 1 -or $changed[0] -ne 'handoff/CURRENT.md') {
+          throw "Unexpected publication commit contents: $($changed -join ', ')"
+        }
+
+        $remote = git ls-remote origin refs/heads/main
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot verify origin/main.' }
+
+        $remoteHead = ($remote -split '\s+')[0]
+        if ($head -ne $remoteHead) {
+          throw "Local/remote mismatch: $head / $remoteHead"
+        }
+
+        $status = @(git status --short)
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect working tree.' }
+        if ($status.Count -ne 0) {
+          throw "Working tree is not clean: $($status -join '; ')"
         }
 
         $target = 'docs/pedagogy/learner-model-concept.md'
-
         if (Test-Path -LiteralPath $target) {
           throw "Target already exists. Preserve it and report to GPT: $target"
         }
+
+        Write-Output "STARTING_STATE_VERIFIED: $head"
+
+      - |
+        $ErrorActionPreference = 'Stop'
+
+        $target = 'docs/pedagogy/learner-model-concept.md'
 
         $content = @'
         # Conceptual Learner Model
@@ -338,7 +548,6 @@ tasks:
         '@
 
         $content = $content -replace "`r`n", "`n"
-        $content = $content -replace '(?m)^ ', ''
 
         $encoding = New-Object System.Text.UTF8Encoding($false)
         [System.IO.File]::WriteAllText(
@@ -355,10 +564,19 @@ tasks:
 
       - |
         $ErrorActionPreference = 'Stop'
+
         $target = 'docs/pedagogy/learner-model-concept.md'
-        $content = [System.IO.File]::ReadAllText(
-          (Join-Path (Get-Location) $target)
-        )
+        $path = Join-Path (Get-Location) $target
+
+        $bytes = [System.IO.File]::ReadAllBytes($path)
+        if ($bytes.Length -lt 3) { throw 'Document is unexpectedly short.' }
+
+        if ($bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+          throw 'UTF-8 BOM detected.'
+        }
+
+        $utf8 = New-Object System.Text.UTF8Encoding($false, $true)
+        $content = $utf8.GetString($bytes)
 
         $requiredHeadings = @(
           '# Conceptual Learner Model',
@@ -387,21 +605,31 @@ tasks:
           throw 'Trailing whitespace detected.'
         }
 
-        if ($content -match 'Status: Proposal') {
-          Write-Output 'PROPOSAL_STATUS_OK'
-        } else {
+        if ($content -notmatch '(?m)^Status: Proposal\.') {
           throw 'Proposal status missing.'
         }
 
+        $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+
+        Write-Output 'UTF8_NO_BOM_OK'
+        Write-Output 'REQUIRED_HEADINGS_OK'
+        Write-Output 'TRAILING_WHITESPACE_OK'
+        Write-Output 'PROPOSAL_STATUS_OK'
+        Write-Output "SHA256: $hash"
         Write-Output 'DOCUMENT_VERIFICATION_OK'
 
-      - |
-        git status --short
+        $status = @(git status --short)
         if ($LASTEXITCODE -ne 0) {
           throw 'Unable to inspect working-tree status.'
         }
 
-    shell: "PowerShell 5.1"
+        $expected = '?? docs/pedagogy/learner-model-concept.md'
+        if ($status.Count -ne 1 -or $status[0] -ne $expected) {
+          throw "Unexpected working-tree state: $($status -join '; ')"
+        }
+
+        Write-Output 'WORKING_TREE_SCOPE_OK'
+        $status
 
     expected_exit_codes:
       - command: 1
@@ -439,7 +667,9 @@ tasks:
         - ".github/"
       external_systems: []
 
-    network_requirement: "none"
+    network_requirement: >
+      No network access except the git ls-remote origin/main read
+      required to verify the published handoff starting state.
 
     expected_side_effects:
       - >
@@ -450,14 +680,19 @@ tasks:
       - "No CI or GitHub Actions execution."
 
     success_criteria:
-      - "Starting branch and commit match the specification."
+      - "Starting branch is main."
+      - >
+        Starting HEAD is exactly one direct child of the publication
+        base commit, and its only changed path is handoff/CURRENT.md.
+      - "origin/main equals starting HEAD."
+      - "Working tree is clean before task execution."
       - "Target document did not previously exist."
       - "Exactly the specified document is created."
       - "All required headings are present."
-      - "Document is UTF-8 without BOM."
+      - "Document is valid UTF-8 without BOM."
       - "No trailing whitespace."
       - "Document explicitly identifies itself as a Proposal."
-      - "No other repository files are modified."
+      - "The working tree contains only the expected new document."
 
     failure_continuation:
       policy: "stop"
@@ -468,9 +703,12 @@ tasks:
     expected_report:
       - "Task ID and approval reference."
       - "Starting branch and commit."
+      - "Publication base commit and ancestry verification."
+      - "Publication commit changed paths."
+      - "origin/main verification."
       - "Commands and exact exit codes."
-      - "Created file and file hash."
-      - "Verification output."
+      - "Created file and SHA256 hash."
+      - "Document verification output."
       - "Complete git status --short."
       - "Unexpected modifications, if any."
       - "Overall verification status."
