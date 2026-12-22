@@ -29,7 +29,9 @@ Review 01 supplied the classification below and the proposals above. It supplied
 **Target platforms.** Web, mobile, desktop, or a subset; and their order.
 
 ### OQ-006
-**Conceptual learner model.** Dimension set and groupings, item and subskill granularity, how evidence from different modes and task types combines, how confidence is represented. See [learning-model](../pedagogy/learning-model.md), [proficiency-framework](../pedagogy/proficiency-framework.md). Implementation details are in [OQ-006b](#oq-006b).
+**RESOLVED — Conceptual learner model.** The approved conceptual model is recorded in [LLP-DEC-001](learner-model.md) and specified in [learner-model-concept](../pedagogy/learner-model-concept.md). The decision retains the nine existing dimensions as the initial organizing set, distinguishes cross-cutting constructs, subskills and learning items, and establishes evidence, assessment-mode, uncertainty, validity and freshness requirements. Detailed taxonomy and statistical treatment remain open for subsequent design and validation.
+
+Implementation details remain deferred under [OQ-006b](#oq-006b).
 
 ### OQ-008
 **Content authoring.** Who writes and reviews content, workflow, quality gates, and how provenance, versioning and validation status are maintained.
