@@ -23,7 +23,9 @@ Review 01 supplied the classification below and the proposals above. It supplied
 ## A. Immediate foundational decisions
 
 ### OQ-003
-**Learner profile.** Age range, goals, daily time, connectivity, accessibility needs, minors. See [target-learners](../vision/target-learners.md).
+**RESOLVED — Initial learner profile.** The approved profile is recorded in [LLP-DEC-002](initial-learner-profile.md): adult learners aged 18 and older; both en-US to pt-BR and pt-BR to en-US; an initial A1–A2 curriculum; broad learning goals; and self-directed study with no minimum daily commitment or fixed schedule. Minors are outside the initial scope.
+
+Offline support is a cross-cutting requirement; specific offline capabilities and synchronization behavior remain open under [OQ-013](#oq-013). Privacy and legal requirements remain open under [OQ-014](#oq-014). Accessibility must not exclude learners; applicable standards and interface-language requirements remain open under [OQ-018](#oq-018). Target platforms remain open under [OQ-004](#oq-004). Language varieties, content authoring, and content sources and licensing remain open under OQ-012, OQ-008 and OQ-009 respectively.
 
 ### OQ-004
 **Target platforms.** Web, mobile, desktop, or a subset; and their order.
@@ -90,4 +92,4 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 
 ## Reclassification from the first draft
 
-Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-002, OQ-016. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003, OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
+Moved to A: OQ-008, OQ-009, OQ-012, OQ-013 (now "requirements"), OQ-014 (now "principles"), OQ-019. Moved to B: OQ-005, OQ-007, OQ-010, OQ-015, OQ-017, OQ-018. Moved to C: OQ-001, OQ-002, OQ-016. OQ-006 split into OQ-006 (conceptual, A) and OQ-006b (implementation, B). OQ-003 is resolved; OQ-004 and OQ-011 stay in A. The first draft's A/B/C priority labels are retired.
