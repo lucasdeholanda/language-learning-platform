@@ -1,9 +1,9 @@
 # V0-004 — Evidence Quality, Independence and Correction Contract
 
 Work item: LLP-ARCH-016 — V0-004 evidence policy contract
-Status: **Architecture contract proposal — V0-003A/B approved; Lucas approval required before implementation**
+Status: **Approved architecture contract — implementation remains separately gated**
 Ticket: V0-004 · Date: 22/12/2026
-Related: LLP-DEC-001, LLP-DEC-008, LLP-DEC-012; V0-003A/B/C/D; LLP-ARCH-012; OQ-006b/OQ-013/OQ-014
+Related: LLP-DEC-001, LLP-DEC-008, LLP-DEC-012, LLP-DEC-014; V0-003A/B/C/D; LLP-ARCH-012; OQ-006b/OQ-013/OQ-014
 
 ## 1. Purpose and boundary
 
@@ -136,4 +136,4 @@ Evidence quality/independence policy versions and any calibrated thresholds; res
 
 ## 12. Status
 
-Independent architecture review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approval remains required before implementation. No numeric quality score, statistical independence formula, database/API schema, automatic scoring, UX or implementation is selected. V0-004 remains a hard dependency for estimate/evidence-eligibility implementation under LLP-ARCH-012 S-02.
+Independent architecture review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approved this contract on 22/12/2026 under [LLP-DEC-014](../decisions/architecture-contract-approvals.md). No numeric quality score, statistical independence formula, database/API schema, automatic scoring, UX or implementation is selected. V0-004 remains a hard dependency for estimate/evidence-eligibility implementation under LLP-ARCH-012 S-02.
