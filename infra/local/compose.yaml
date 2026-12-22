@@ -40,7 +40,7 @@ services:
     restart: "no"
     networks: [backend]
   powersync:
-    image: journeyapps/powersync-service:1.32.2
+    image: journeyapps/powersync-service:1.32.2-next
     environment:
       POWERSYNC_CONFIG_PATH: /config/powersync.yaml
       PS_SOURCE_URI: postgresql://${PS_SOURCE_USER:-powersync_source}:${PS_SOURCE_PASSWORD:?Create infra/local/.env first}@postgres:5432/${APP_DB_NAME:-llp_app}?sslmode=disable

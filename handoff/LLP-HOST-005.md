@@ -1,12 +1,14 @@
-# LLP-HOST-005 — Local Docker Files and Next Execution Gates
+# LLP-HOST-005 — Local Docker Files and LOCAL-002 Execution Handoff
 
-Status: **Files approved and published; local execution NOT approved**  
-Branch: `design/v0-plan-revision-2`  
+Status: **Compose tag correction approved; LOCAL-002 execution previously stopped at image pull and requires a new explicit execution approval.**
+Branch: `design/v0-plan-revision-2`
 Decision: LLP-DEC-015
 
-## Approval
+## Approval and scope
 
-Lucas's relayed decision: **“Approve files only.”** It authorizes repository files only. It does not authorize Claude to create local files, generate secrets, pull images, execute Docker, create volumes/databases, start/stop services, run browser tests, expose LAN/internet access, install software, trigger CI, create PR or merge.
+Lucas approved the original local scaffold files and separately approved LOCAL-002 execution. That execution created `infra/local/.env` (mode `600`) and passed Compose validation, but stopped at the PowerSync image pull. No images were pulled successfully, no containers/volumes/project networks were created, and no service was started.
+
+Lucas subsequently approved changing the PowerSync image tag to `journeyapps/powersync-service:1.32.2-next`. Read-only `docker manifest inspect` succeeded for this tag (linux/amd64 and linux/arm64) and failed for `1.32.2`. The correction is recorded in Compose and the operations documentation. This file publication does not itself authorize another Docker pull or startup attempt.
 
 ## Script naming resolution
 
@@ -17,23 +19,19 @@ All operational scripts are Bash: `create-env.sh`, `backup.sh`, `restore.sh`, `h
 LLP-DEC-013/014 remain authoritative:
 - LLP-POWERSYNC-LOCAL-001 = Phase B OPFS/browser evaluation, without Docker.
 - LLP-POWERSYNC-LOCAL-002 = Phase C local PostgreSQL + PowerSync + disposable API evaluation.
-- Phase B/C are independent approvals; neither is approved by this publication.
+- Phase B/C are independent approvals; neither approval authorizes the full Phase C acceptance suite.
 
-The branch's existing `handoff/CURRENT.md` still describes a different LLP-ARCH-001 handoff on `main`, based on `430779d8b110cdd6508074988905437c1464c741`. It contains neither LOCAL task and is not a valid handoff for this branch. It is intentionally unchanged to avoid rewriting an unrelated handoff. This task-specific document governs LLP-HOST-005. Updating the global CURRENT pointer should be a deliberate separate publication.
+## Next task — LLP-POWERSYNC-LOCAL-002 retry (Phase C preflight)
 
-## Next task — LLP-POWERSYNC-LOCAL-002 preflight (Phase C)
+**REQUIRES A NEW EXPLICIT LUCAS APPROVAL. Do not execute before approval.**
 
-**REQUIRES NEW EXPLICIT LUCAS APPROVAL. Do not execute before approval.**
+This retry covers only image pulls, Compose startup and health verification. It does not authorize the full Phase C acceptance suite.
 
-This task covers only local .env generation, image pulls, Compose startup and health verification. It does not authorize the full Phase C acceptance suite.
+### Environment and baseline
 
-### Environment
+Windows 10; Docker Desktop + WSL2 Ubuntu. Use the existing canonical checkout/distribution. Branch `design/v0-plan-revision-2`; shell Bash in WSL Ubuntu. No Git mutation or repository file writes.
 
-Windows 10; Docker Desktop installed; WSL2 Ubuntu default distribution (runner-reported read-only facts). Use existing canonical checkout/distribution. Branch `design/v0-plan-revision-2`; shell Bash in WSL Ubuntu. No Git mutation or repository file writes.
-
-### Permission and network
-
-Permission category: `execution_output`, including local filesystem writes, Docker resource creation and image registry pulls only after approval. No cloud, browser automation, CI or external learner-data endpoint.
+Expected branch HEAD must be the exact commit SHA Lucas approves for this retry. Compare local HEAD to that SHA before proceeding. Preserve pre-existing changes. Do not stash/reset/clean/checkout/pull.
 
 ### Preconditions (read-only)
 
@@ -45,56 +43,48 @@ git rev-parse HEAD
 git status --short
 docker version
 docker compose version
-test ! -e infra/local/.env
+test -s infra/local/.env
+test "$(stat -c '%a' infra/local/.env)" = "600"
 ```
-Expected branch: `design/v0-plan-revision-2`; expected HEAD: the exact `origin/design/v0-plan-revision-2` head recorded in Lucas's execution approval. Claude must compare local HEAD to that approved SHA before proceeding. Report status and preserve pre-existing changes. Do not stash/reset/clean/checkout/pull. If .env exists, stop without reading/overwriting it. If resources already exist, stop; do not reuse/remove them.
 
-Also run these read-only resource checks:
+Do not display, cat, upload, paste, hash, or report secret values. Do not rerun `create-env.sh`; the existing .env is intentional and must be preserved. If it is missing or its mode is not exactly 600, stop and report. Do not overwrite or regenerate it.
+
+Run read-only resource checks:
 ```bash
-docker compose --env-file infra/local/.env.example -f infra/local/compose.yaml ps --all
+docker compose --env-file infra/local/.env -f infra/local/compose.yaml ps --all
 docker volume ls --filter label=com.docker.compose.project=language-learning-platform-local
 docker network ls --filter label=com.docker.compose.project=language-learning-platform-local
 ```
-Expected: no containers, volumes or network for this Compose project. If any are listed, stop and report names; do not inspect contents or remove/reuse them.
+Expected: no containers, volumes or network for this Compose project. If any are listed, stop and report names; do not inspect contents or remove/reuse them. Do not touch unrelated projects, especially `open-webui`.
 
-### Step 1 — create local .env (secret writes; approval required)
+### Step 1 — Compose validation (no services started)
 
-From repo root:
+From repository root:
 ```bash
-cd infra/local
-bash scripts/create-env.sh
-test -s .env
-stat -c '%a %n' .env
-```
-Expected output: `LOCAL_ENV_CREATED: infra/local/.env (secret values not displayed)`; `stat` must report mode `600`. It generates four independent 256-bit hex passwords. Never print, cat, upload, paste or report values. If mode 600 is not supported by the checkout filesystem, stop and report; do not change ACLs or move the checkout. Stop if creation fails; never overwrite.
-
-### Step 2 — Compose validation (no services started)
-
-```bash
-docker compose --env-file .env -f compose.yaml config --quiet
+docker compose --env-file infra/local/.env -f infra/local/compose.yaml config --quiet
 ```
 Expected exit code 0.
 
-### Step 3 — pull images (network side effect)
+### Step 2 — pull images (network side effect)
 
 ```bash
-docker compose --env-file .env -f compose.yaml pull postgres api powersync proxy
+docker compose --env-file infra/local/.env -f infra/local/compose.yaml pull postgres api powersync proxy
 ```
-Expected all four explicit tags pulled. Record image IDs/digests in runner report only; don't change repository tags or add digest pins.
+Expected all four explicit tags pulled, including `journeyapps/powersync-service:1.32.2-next`. Record image IDs/digests in runner report only; don't change repository tags or add digest pins.
 
-### Step 4 — start services (creates local resources)
+### Step 3 — start services (creates local resources)
 
 ```bash
-docker compose --env-file .env -f compose.yaml up -d --no-build
+docker compose --env-file infra/local/.env -f infra/local/compose.yaml up -d --no-build
 ```
 Expected four services, one bridge network, three named volumes (`postgres_data`, `caddy_data`, `caddy_config`), two DBs and synthetic fixture. Only Caddy publishes `127.0.0.1:<LOCAL_HTTP_PORT>->80/tcp`.
 
-### Step 5 — health verification
+### Step 4 — health verification
 
 ```bash
-docker compose --env-file .env -f compose.yaml ps
-bash scripts/healthcheck.sh
-docker compose --env-file .env -f compose.yaml logs --no-color --tail 100 postgres powersync api proxy
+docker compose --env-file infra/local/.env -f infra/local/compose.yaml ps
+bash infra/local/scripts/healthcheck.sh
+docker compose --env-file infra/local/.env -f infra/local/compose.yaml logs --no-color --tail 100 postgres powersync api proxy
 ```
 Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API and PowerSync liveness HTTP 200; marker `LOCAL_HEALTHCHECK_PASS`.
 
@@ -108,11 +98,11 @@ Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API a
 
 ### Side effects
 
-Create local .env with four random secrets; download four images; create one bridge network and three volumes; initialize two local DBs and synthetic table/publication; start four local containers; bind proxy only to 127.0.0.1:8080 (or configured localhost port). No Git changes, LAN/public port, firewall/router, cloud, CI, browser automation or real learner data.
+Download four images; create one bridge network and three volumes; initialize two local DBs and synthetic table/publication; start four local containers; bind proxy only to `127.0.0.1:8080` (or configured localhost port). No Git changes, LAN/public port, firewall/router, cloud, CI, browser automation or real learner data.
 
 ### Stop conditions
 
-Stop on precondition mismatch, existing .env/resources, command failure, unexpected binding, health failure or config error. Preserve state. No retries, repair, file edits, volume deletion, down -v, prune or Git mutation. Report exact command/output/exit code, branch/HEAD and status.
+Stop on precondition mismatch, missing/insecure .env, existing project resources, command failure, unexpected binding, health failure or config error. Preserve all state. No retries, repair, file edits, volume deletion, down -v, prune or Git mutation. Report exact command/output/exit code, branch/HEAD and status.
 
 ### Cleanup
 

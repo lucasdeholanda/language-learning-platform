@@ -1,6 +1,6 @@
 # Local Docker deployment
 
-Status: **Approved for repository files only. Runtime execution is not approved.**
+Status: **Scaffold approved; LOCAL-002 execution attempted and stopped at image pull.**
 Decision: LLP-DEC-015. Runner handoff: `handoff/LLP-HOST-005.md`.
 
 ## Scope and network boundary
@@ -12,11 +12,11 @@ Provider-neutral local scaffold for Docker Desktop + WSL2 and Docker Engine on L
 | Service | Image | Purpose |
 |---|---|---|
 | PostgreSQL | `postgres:18.7-bookworm` | Source and bucket databases |
-| PowerSync | `journeyapps/powersync-service:1.32.2` | Synthetic sync evaluation |
+| PowerSync | `journeyapps/powersync-service:1.32.2-next` | Synthetic sync evaluation; the stable `1.32.2` tag was not found during the 22/12/2026 pull attempt |
 | API placeholder | `node:26.15.1-bookworm-slim` | Health only; other routes 501 |
 | Caddy | `caddy:2.11.9-alpine` | Local reverse proxy |
 
-These are explicit version tags, not `latest`; they are not registry digests. Digest locking remains OPEN pending separately approved image inspection.
+These are explicit version/channel tags, not `latest`; they are not registry digests. The PowerSync `1.32.2-next` tag was verified by `docker manifest inspect` for linux/amd64 and linux/arm64 on 22/12/2026. Digest locking remains OPEN pending separately approved image inspection.
 
 ## Local URLs
 
@@ -28,7 +28,7 @@ The PWA is not in this Compose file. Browser CORS/origin details remain OPEN unt
 
 ## Environment and secrets
 
-After separate explicit approval, run `bash scripts/create-env.sh` from this directory. It refuses to overwrite `.env`, generates independent 256-bit hexadecimal passwords, writes restrictive permissions, and never prints secrets. Never commit/paste/report secret values. Do not use `.env.example` unchanged. If .env is lost, do not regenerate credentials against an existing volume.
+The local execution generated `infra/local/.env` successfully; its permissions were verified as mode `600`. Preserve this existing file. Do not rerun `bash scripts/create-env.sh`, overwrite it, display its contents, or commit it. If it is missing, stop and request a separately approved recovery procedure; do not regenerate credentials against an existing volume.
 
 ## Database initialization
 
@@ -53,7 +53,7 @@ Named volumes: `postgres_data`, `caddy_data`, `caddy_config`. Never use `docker 
 ## Backup and restore
 
 All scripts are Bash for WSL/Linux; there is no PowerShell duplicate:
-- Environment: `bash scripts/create-env.sh`
+- Environment: `bash scripts/create-env.sh` (initial setup only; existing .env must be preserved)
 - Backup: `bash scripts/backup.sh`
 - Health: `bash scripts/healthcheck.sh`
 - Restore: `bash scripts/restore.sh --replace-existing backups/<timestamp>`
@@ -66,5 +66,4 @@ Copy this directory and provide a compatible .env on Docker Engine for Linux. Mo
 
 ## Open / unverified
 
-Product API/JWKS issuer; OQ-013 sync protocol and OQ-014 privacy; browser CORS; digest locking; backup encryption/off-machine retention/recovery test; production restart policy, hardening, monitoring, DNS and remote access. Compose and sync have not been executed.
-No Docker command, image pull, container start, DB creation or browser test is authorized by this document.
+Product API/JWKS issuer; OQ-013 sync protocol and OQ-014 privacy; browser CORS; digest locking; backup encryption/off-machine retention/recovery test; production restart policy, hardening, monitoring, DNS and remote access. Compose configuration passed validation. Image pull stopped because the stable PowerSync `1.32.2` tag did not exist; the `1.32.2-next` manifest was subsequently verified, but has not yet been pulled. No containers, volumes or project network have been created by this attempt.
