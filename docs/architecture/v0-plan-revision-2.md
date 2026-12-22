@@ -180,7 +180,7 @@ Avoid a single generic confidence formula for every dimension. Recognition, huma
 
 The nine dimensions remain conceptually available, but a dashboard displaying all nine must not imply that all nine are assessed.
 
-**Initial proposal superseded for review by [V0-011A — Dimension and Assessment Applicability Contract](v0-011a-dimension-assessment-applicability-contract.md).** V0-011A corrects the initial matrix's conflation of assessment mode, dimension/construct and response channel, and documents a revised proposal plus pedagogical/architecture review. The revised matrix remains unapproved until Lucas explicitly approves it; V0-011 implementation remains blocked.
+**Initial proposal superseded by the approved [V0-011A — Dimension and Assessment Applicability Contract](v0-011a-dimension-assessment-applicability-contract.md) under LLP-DEC-014.** V0-011A corrects the initial matrix's conflation of assessment mode, dimension/construct and response channel, and records pedagogical/architecture review. Its current capability limits remain binding: writing, speaking, fluency and pronunciation production are not currently supportable. V0-011 implementation remains separately gated.
 
 Proposed initial applicability matrix:
 
