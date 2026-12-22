@@ -47,7 +47,15 @@ docker version
 docker compose version
 test ! -e infra/local/.env
 ```
-Expected branch: `design/v0-plan-revision-2`; expected HEAD: exact SHA Lucas approves. Report status and preserve pre-existing changes. Do not stash/reset/clean/checkout/pull. If .env exists, stop without reading/overwriting it. If resources already exist, stop; do not reuse/remove them.
+Expected branch: `design/v0-plan-revision-2`; expected HEAD: `3009652ba89b068e798ccdc79056a7ce46bcec05`. Report status and preserve pre-existing changes. Do not stash/reset/clean/checkout/pull. If .env exists, stop without reading/overwriting it. If resources already exist, stop; do not reuse/remove them.
+
+Also run these read-only resource checks:
+```bash
+docker compose --env-file infra/local/.env.example -f infra/local/compose.yaml ps --all
+docker volume ls --filter label=com.docker.compose.project=language-learning-platform-local
+docker network ls --filter label=com.docker.compose.project=language-learning-platform-local
+```
+Expected: no containers, volumes or network for this Compose project. If any are listed, stop and report names; do not inspect contents or remove/reuse them.
 
 ### Step 1 — create local .env (secret writes; approval required)
 
@@ -58,7 +66,7 @@ bash scripts/create-env.sh
 test -s .env
 stat -c '%a %n' .env
 ```
-Expected output: `LOCAL_ENV_CREATED: infra/local/.env (secret values not displayed)`; permissions 600. It generates four independent 256-bit hex passwords. Never print, cat, upload, paste or report values. Stop if creation fails; never overwrite.
+Expected output: `LOCAL_ENV_CREATED: infra/local/.env (secret values not displayed)`; `stat` must report mode `600`. It generates four independent 256-bit hex passwords. Never print, cat, upload, paste or report values. If mode 600 is not supported by the checkout filesystem, stop and report; do not change ACLs or move the checkout. Stop if creation fails; never overwrite.
 
 ### Step 2 — Compose validation (no services started)
 
@@ -89,6 +97,14 @@ bash scripts/healthcheck.sh
 docker compose --env-file .env -f compose.yaml logs --no-color --tail 100 postgres powersync api proxy
 ```
 Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API and PowerSync liveness HTTP 200; marker `LOCAL_HEALTHCHECK_PASS`.
+
+### Execution controls
+
+- Overall timeout: 600 seconds.
+- Expected exit code: 0 for every command; any non-zero exit stops the task.
+- Automatic retries: none.
+- Continue after failure: no.
+- Preserve all created state for diagnosis; no automatic cleanup.
 
 ### Side effects
 
