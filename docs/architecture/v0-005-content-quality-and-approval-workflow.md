@@ -1,15 +1,15 @@
 # V0-005 — Content Quality and Approval Workflow
 
 Work item: LLP-ARCH-018 — V0-005 content review workflow proposal
-Status: **Governance workflow proposal — gate categories approved; operational roles and reviewer availability remain open**
+Status: **Approved governance baseline — not operational until roles, rights and release authority are confirmed**
 Ticket: V0-005 · Date: 22/12/2026
-Related: LLP-DEC-009, LLP-DEC-012; V0-003D; V0-007; OQ-008/OQ-009/OQ-011/OQ-012
+Related: LLP-DEC-009, LLP-DEC-012, LLP-DEC-014; V0-003D; V0-007; OQ-008/OQ-009/OQ-011/OQ-012
 
 ## 1. Purpose and boundary
 
 Define an auditable content lifecycle that keeps schema validity, linguistic quality, pedagogical suitability, assessment validity and rights clearance as distinct approval gates. This proposal operationalizes the gate structure in LLP-DEC-009 and the immutable review records required by V0-003D.
 
-This document does not name or assume any reviewer, assert that reviewers are available, approve any existing content, select source material or licensing, select an authoring tool/format, or authorize publication. OQ-008, OQ-009, OQ-011 and OQ-012 remain open.
+This document does not name or assume any reviewer, assert that reviewers are available, approve any existing content, select source material or licensing, select an authoring tool/format, or authorize publication. Lucas approved this workflow as a governance baseline on 22/12/2026 under [LLP-DEC-014](../decisions/architecture-contract-approvals.md). It is not operational until qualified reviewers and their availability, rights clearance, and release authority are confirmed. OQ-008, OQ-009, OQ-011 and OQ-012 remain open.
 
 ## 2. Required principles
 
