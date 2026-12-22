@@ -7,13 +7,14 @@ This directory is the canonical register of approved decisions. Unresolved quest
 | [LLP-DEC-001](learner-model.md) | Conceptual learner model | Approved |
 | [LLP-DEC-002](initial-learner-profile.md) | Initial learner profile | Approved |
 | [LLP-DEC-003](local-first-synchronization.md) | Local-first synchronization scope | Approved |
-| [LLP-DEC-004](demo-v0-technology-selection.md) | Demo/V0 technology-selection boundary | Approved; stack selection pending |
+| [LLP-DEC-004](demo-v0-technology-selection.md) | Demo/V0 technology-selection boundary | Approved |
 | [LLP-DEC-005](runtime-ai-independence.md) | Runtime AI independence for core learning | Approved |
 | [LLP-DEC-006](tts-first-audio-scope.md) | TTS-first audio scope | Approved |
 | [LLP-DEC-007](v0-roadmap-scope.md) | V0 roadmap scope exception | Approved |
 | [LLP-DEC-008](evidence-estimate-transparency.md) | Evidence and estimate transparency | Approved |
 | [LLP-DEC-009](content-approval-gates.md) | Content approval gates | Approved |
 | [LLP-DEC-010](web-first-pwa.md) | Web-first PWA initial target platform | Approved |
+| [LLP-DEC-011](technology-foundation.md) | Demo/V0 technology foundation | Approved selection; PowerSync acceptance gate remains |
 
 ## Status discipline
 
