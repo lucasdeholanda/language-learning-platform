@@ -44,7 +44,7 @@ PostgreSQL runs with `wal_level=logical`. Init scripts run only when the data di
 
 There is no product API implementation. The Node placeholder returns 200 only from `GET /health`, 501 for all other routes, has no DB credentials and performs no writes. V0-008 owns source-evidence persistence, backend synchronization and actual API; V0-007 is content authoring/build pipeline. Replace the placeholder when the approved Fastify API exists.
 
-The configured JWKS endpoint is unresolved until V0-008 supplies a real authentication issuer. Authenticated PowerSync sync is therefore not yet ready.
+The configured JWKS endpoint is unresolved until V0-008 supplies a real authentication issuer. Authenticated PowerSync sync is therefore not yet ready; PowerSync startup/health with this placeholder configuration is unverified and must be treated as a stop-and-report condition if it fails.
 
 ## Persistent state
 
