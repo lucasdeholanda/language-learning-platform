@@ -15,12 +15,13 @@ The evaluation must consider the complete relevant system boundary, including cl
 
 This decision does not select any particular language, framework, database, hosting provider, identity provider, vendor or library. It does not require every long-term operational detail to be settled before a bounded demo/V0 evaluation. Candidates and tradeoffs must be documented, and Lucas must approve the resulting stack selection.
 
-OQ-002 is no longer a question of whether to choose a throwaway POC stack. It remains open for the actual technology evaluation and explicit approval of the demo/V0 foundation. Future changes remain possible when supported by evidence and a recorded decision.
+OQ-002 is resolved by the explicit selection in [LLP-DEC-011](technology-foundation.md). The PowerSync acceptance evaluation remains a mandatory pre-implementation gate. Future changes remain possible when supported by evidence and a recorded decision.
 
 ## Consequences
 
 - V0-002 must evaluate and propose the intended demo/V0 product foundation, not a disposable stack.
-- Technology-dependent tickets remain blocked until the evaluation and stack approval are complete.
+- The selected stack is recorded in LLP-DEC-011; the PowerSync evaluation gate remains open until its acceptance criteria pass.
+- Technology-dependent implementation remains blocked by the PowerSync gate and the separate V0-002B architecture approval.
 - The architecture should avoid unnecessary premature commitment to long-term hosting/operations where those details do not affect the demo/V0 decision.
 
 ## Alternatives considered
@@ -30,4 +31,4 @@ OQ-002 is no longer a question of whether to choose a throwaway POC stack. It re
 
 ## Approval
 
-Approved by Lucas on 22/12/2026. The technology selection itself remains pending.
+The evaluation approach was approved by Lucas on 22/12/2026. The actual technology foundation was explicitly approved by Lucas on 22/12/2026 and is recorded in LLP-DEC-011.
