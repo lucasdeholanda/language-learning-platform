@@ -1,6 +1,6 @@
 # v0 Plan Revision 2 — Architecture and Backlog Review
 
-**Status:** Proposal for owner review. Nothing in this document is an approved architecture decision or authorization to implement.
+**Status:** Consolidated design proposal incorporating approved scope decisions D-01–D-07. Remaining architecture, product and implementation details are still subject to their listed gates; this document does not authorize implementation.
 **Review basis:** Two independent code/design reviews of the v0 plan, consolidated into one revision.
 **Base repository revision:** `7c70b72d00e7e7fa9038053f120625a43eb457c4`
 **Decision authority:** ChatGPT is design authority; Lucas is project owner and final approver; Claude is execution agent only.
@@ -8,9 +8,9 @@
 
 ## 1. Executive summary
 
-The original v0 direction is worth retaining, but the plan is not implementation-ready. Its overall product direction, initial curriculum approach, proposed technology family, and backlog structure are reusable. The main weaknesses are concentrated in foundational contracts and delivery assumptions:
+The original v0 direction is worth retaining, but the plan is not implementation-ready. Its overall product direction, initial curriculum approach and backlog structure are reusable. Approved scope decisions are recorded in LLP-DEC-003–009; technology selection and implementation contracts remain pending. The main weaknesses are concentrated in foundational contracts and delivery assumptions:
 
-1. The proposed local-only POC conflicts with the repository's multi-device synchronization requirement unless explicitly treated as a scoped deviation.
+1. The approved V0 direction is local-first with backend synchronization; detailed identity, privacy, API, sync, conflict and recovery contracts remain prerequisites.
 2. Evidence, assessment, proficiency, confidence, and scheduling need precise contracts before implementation.
 3. The nine proficiency dimensions must not be presented as assessed when the product has no corresponding assessment workflow.
 4. Recognition, recall, and application cannot be forced uniformly onto every skill dimension.
@@ -35,52 +35,21 @@ The existing repository rule remains in force: architectural decisions require e
 
 This revision does not authorize implementation, merges, CI runs, automated test sweeps, deployment, or changes to local checkouts.
 
-## 3. Decisions and scope proposals
+## 3. Approved scope decisions
 
-### D-01 — Synchronization scope
+The following decisions were explicitly approved by Lucas on 22/12/2026. Their formal records are canonical; this section summarizes their consequences for this proposal.
 
-**Problem:** the repository's offline-first requirements include preserving learner evidence while offline and synchronizing across devices without silently losing evidence. A local-only design with manual export/import does not satisfy that requirement.
-
-Options:
-
-| Option | Advantages | Costs and limitations |
+| Decision | Approved direction | Canonical record |
 |---|---|---|
-| A. Local-only POC | Lowest cost; fast; simpler privacy and infrastructure | No automatic multi-device synchronization; manual export/import; does not satisfy the full synchronization requirement |
-| B. Local-first with backend synchronization | Supports offline use and multiple devices | Requires identity, backend, synchronization, conflict handling, and operational work |
+| D-01 | Local-first with backend synchronization for the first usable V0 | [LLP-DEC-003](../decisions/local-first-synchronization.md) |
+| D-02 | No disposable POC stack; evaluate and select the intended demo/V0 product foundation | [LLP-DEC-004](../decisions/demo-v0-technology-selection.md) |
+| D-03 | Core learning, assessment, evidence preservation, proficiency estimation and scheduling do not require runtime LLM/cloud AI | [LLP-DEC-005](../decisions/runtime-ai-independence.md) |
+| D-04 | TTS-first audio in V0; human-sourced recordings are a future direction, not a V0 commitment | [LLP-DEC-006](../decisions/tts-first-audio-scope.md) |
+| D-05 | V0 is a deliberately scoped roadmap exception, not phase completion or proof of effectiveness | [LLP-DEC-007](../decisions/v0-roadmap-scope.md) |
+| D-06 | Learner-facing estimates must explain evidence, coverage, limitations and what cannot be concluded | [LLP-DEC-008](../decisions/evidence-estimate-transparency.md) |
+| D-07 | Schema, linguistic, pedagogical and assessment-validity gates are distinct and applied as relevant | [LLP-DEC-009](../decisions/content-approval-gates.md) |
 
-**Proposal:** Option A is acceptable only if v0 is explicitly a single-device learning-engine prototype. Mark the synchronization requirement unmet, retain sync-compatible identifiers and event semantics, and do not claim full offline-first compliance. If the first usable product must work across devices, choose B before implementation. Retrofitting synchronization into a model designed around a single device is a material risk.
-
-**Approval required:** Lucas must select A or B and accept the consequences.
-
-### D-02 — POC technology versus production architecture
-
-**Proposal:** approve a POC-specific stack independently of the long-term production technology decision. A reasonable candidate is TypeScript, React, Vite, pnpm, Dexie/IndexedDB, Zod, Vitest, Playwright, and PWA support.
-
-This is not a production architecture decision. The repository's OQ-002 remains deferred until separately resolved. The POC stack proposal must be labelled as such and must not silently close OQ-002.
-
-### D-03 — Runtime AI boundary
-
-**Proposal for v0:** no runtime LLM dependency and no cloud AI dependency for core learning. This is consistent with the existing principle that core learning must not depend on an LLM.
-
-This is a v0 scope boundary, not a decision about future AI providers or authoring tools.
-
-### D-04 — Speech technology boundary
-
-**Proposal for v0:** support local audio playback. Do not include automatic speech recognition. Optional learner recording is conditional on a defined privacy, retention, access-control, and human-review workflow.
-
-This does not resolve the future speech technology question in OQ-015.
-
-### D-05 — Roadmap exception
-
-**Proposal:** document v0 as a deliberately scoped combination of selected foundations from multiple roadmap phases. Do not represent v0 as completion of those phases or as proof that the adaptive learning approach is effective.
-
-### D-06 — Evidence and estimate transparency
-
-**Proposal:** every learner-facing proficiency result must explain what was measured, what was not measured, which evidence supports the result, the strength and limitations of that evidence, and what cannot yet be concluded.
-
-### D-07 — Content approval gates
-
-**Proposal:** content must pass separate schema, linguistic, pedagogical, and assessment-validity checks as applicable. Passing one gate does not imply passing another.
+These approvals establish scope and constraints, not detailed technical designs or implementation authorization. In particular, D-01 does not choose the backend, identity provider, synchronization protocol or conflict algorithm; D-02 does not select a stack; D-03 does not select or prohibit future optional AI providers; D-04 does not select a TTS provider or promise offline synthesis.
 
 ## 4. Revised architecture
 
@@ -93,9 +62,11 @@ React UI
   -> Application services
        -> Learning domain and engine
        -> Application/domain ports
-             <- Persistence adapter (e.g. Dexie)
+             <- Local persistence adapter
+             <- Backend/API adapter
+             <- Synchronization coordinator
              <- Content-release adapter
-             <- Media adapter
+             <- Media adapter (TTS-first assets)
              <- Clock/scheduling adapter
 ```
 
@@ -103,13 +74,13 @@ Rules:
 
 1. The learning engine must not depend on React, Dexie, browser APIs, or file serialization.
 2. Application services coordinate use cases; they do not independently implement proficiency or scheduling calculations.
-3. Persistence, content loading, media, and time are accessed through explicit interfaces.
+3. Local persistence, backend/API access, synchronization, content loading, media, and time are accessed through explicit interfaces. The learning domain must not depend directly on network availability.
 4. The UI displays domain results; it does not calculate proficiency, confidence, or review intervals.
 5. Runtime content is loaded through a versioned release interface, not arbitrary authoring files scattered through the application.
 6. Domain and application logic must be testable without a browser or database.
 7. Package dependency direction must be enforced by project structure and tests where practical.
 
-The boundary is more important than the specific libraries. It should allow storage and UI changes without rewriting learning logic.
+The boundary is more important than the specific libraries. It should allow storage, backend, synchronization and UI changes without rewriting learning logic. Core learning must remain functional when runtime LLM/cloud-AI services are unavailable.
 
 ### 4.2 Core domain concepts
 
@@ -380,82 +351,46 @@ Record who reviewed each item and which approval gates it passed. Confirm qualif
 
 ## 6. Offline operation, deployment, and updates
 
-### 6.1 Local data model
+### 6.1 Local-first data and synchronization
 
-Separate:
+Separate source-of-truth records from derived estimates, scheduling state and rebuildable caches. The local store must support core study and evidence capture while offline. A backend synchronizes learner state across devices when connectivity is available.
 
-1. Immutable source evidence and audit events.
-2. Derived proficiency estimates.
-3. Derived scheduling state.
-4. Rebuildable caches and presentation data.
+Before implementation, define and approve:
+- Stable learner, device, attempt, evidence, review and other syncable-record identities.
+- Ownership and authority for each record and derived value.
+- Upload/download cursors or equivalent change-tracking semantics.
+- Idempotency, retries, duplicate detection and partial-failure behavior.
+- Conflict detection and resolution without silent evidence loss or overwrite.
+- Correction, invalidation, tombstone, deletion and retention semantics.
+- Schema migration, recovery, backup and re-sync behavior.
+- Device/server responsibilities for estimates and scheduling.
+- Privacy, consent, access control and data minimization under OQ-014.
 
-For local-only v0, export/import must:
-
-- Include a schema version and stable IDs.
-- Include evidence and review history.
-- Validate the entire import before applying it.
-- Detect duplicates.
-- Report incompatible versions.
-- Never silently discard conflicting records.
-- Provide an explicit backup and recovery procedure.
-
-Manual export/import is not automatic multi-device convergence.
+Manual export/import remains useful for portability and recovery, but it is not a substitute for the approved multi-device synchronization direction. Do not implement synchronization until the detailed contracts and privacy gates are approved.
 
 ### 6.2 PWA update integrity
 
-Define:
-
-- App version and content-release compatibility.
-- Service worker update behavior.
-- When updates become active.
-- Whether an active learning session can finish on its original version.
-- How incompatible local data is migrated.
-- What happens if an update is interrupted.
-- How a previous release can be restored.
-
-A session must not unexpectedly switch activity or scoring definitions because a service worker activated a new release.
+Define app version and content-release compatibility, service-worker update behavior, update activation, active-session behavior, local data migration, interrupted-update recovery and rollback. A session must not unexpectedly switch activity or scoring definitions because a new release activates.
 
 ### 6.3 Hosting and release delivery
 
-Add an explicit deployment ticket. A development server does not prove that the product works as a hosted PWA.
+V0-029 must cover both the hosted PWA and the backend/API/synchronization services required by D-01. Select and approve providers, operational ownership, cost constraints, HTTPS, deployment and rollback procedures. Production-origin verification must cover client and backend behavior, including offline operation, later synchronization, recovery and compatibility.
 
-The v0 deployment should include:
+CI and automatic deployment are not authorized and require separate approval.
 
-- An explicitly selected static hosting provider.
-- HTTPS.
-- A versioned production build.
-- Manual deployment.
-- Verified installation from the hosted origin.
-- Offline reload and learning-session tests.
-- A documented rollback procedure.
+## 7. Approved decision register
 
-CI and automatic deployment are not authorized by this proposal and require separate approval.
-
-## 7. Revised decision register
-
-The following decisions are proposals, not approvals:
-
-| ID | Decision | Proposed status |
+| Decision | Status | Canonical record |
 |---|---|---|
-| D-01 | Local-only versus backend synchronization | Open; owner decision required |
-| D-02 | POC technology stack | Proposed |
-| D-03 | Long-term production technology | Deferred |
-| D-04 | Runtime AI excluded from v0 | Proposed |
-| D-05 | ASR excluded from v0 | Proposed |
-| D-06 | Local audio playback | Proposed |
-| D-07 | Optional learner recording | Conditional on privacy and review design |
-| D-08 | Evidence event and correction model | Proposed |
-| D-09 | Proficiency and confidence model | Proposed |
-| D-10 | Assessment-mode applicability | Proposed; pedagogical approval required |
-| D-11 | Content authoring and release format | Open; sample prototype required |
-| D-12 | PWA hosting and release strategy | Proposed |
-| D-13 | Scheduler policy | Proposed; experimental |
-| D-14 | Productive response review workflow | Proposed |
-| D-15 | Content and assessment approval gates | Proposed |
+| D-01 — Local-first with backend synchronization | Approved | [LLP-DEC-003](../decisions/local-first-synchronization.md) |
+| D-02 — Demo/V0 product-foundation technology evaluation | Approved as decision process; stack selection pending | [LLP-DEC-004](../decisions/demo-v0-technology-selection.md) |
+| D-03 — Runtime AI independence for core learning | Approved | [LLP-DEC-005](../decisions/runtime-ai-independence.md) |
+| D-04 — TTS-first V0 audio | Approved with stated boundaries | [LLP-DEC-006](../decisions/tts-first-audio-scope.md) |
+| D-05 — V0 roadmap exception | Approved | [LLP-DEC-007](../decisions/v0-roadmap-scope.md) |
+| D-06 — Evidence and estimate transparency | Approved | [LLP-DEC-008](../decisions/evidence-estimate-transparency.md) |
+| D-07 — Separate content approval gates | Approved | [LLP-DEC-009](../decisions/content-approval-gates.md) |
 
-Every eventual decision record should include status (PROPOSED, APPROVED, REJECTED, DEFERRED), context, alternatives, recommendation and rationale, consequences and risks, related open questions, affected tickets, approval owner, and date.
-
-Do not let a proposed ticket description silently become an approved architectural decision.
+Other proposed design topics are not owner-approved decisions merely because they appear in this plan. Evidence/correction contracts, proficiency aggregation, assessment applicability, authoring/release format, hosting, scheduler policy and productive review remain subject to their own gates. The former conflicting D-08–D-15 labels are retired; use ticket IDs, OQ IDs and canonical decision-record filenames rather than reusing those ambiguous labels.
 
 ## 8. Revised backlog
 
@@ -465,7 +400,7 @@ Preserve existing V0-001 through V0-028 identifiers where possible. Split oversi
 
 | ID | Revised scope | Priority |
 |---|---|---|
-| V0-001 | Approve synchronization scope and document unmet requirements if local-only | P0 |
+| V0-001 | Record approved local-first/backend synchronization direction and enumerate detailed contracts | P0 |
 | V0-002 | Approve POC architecture boundaries, stack proposal, and decision register | P0 |
 | V0-003A | Define core domain entities and identifiers | P0 |
 | V0-003B | Define assessment, attempt, and evidence contracts | P0 |
@@ -475,7 +410,7 @@ Preserve existing V0-001 through V0-028 identifiers where possible. Split oversi
 | V0-005 | Define linguistic, pedagogical, and assessment approval workflows | P0 |
 | V0-006 | Establish workspace, package boundaries, and dependency rules | P0 |
 | V0-007 | Prototype and approve content authoring format and build pipeline | P0 |
-| V0-008 | Implement source evidence persistence and data portability | P0 |
+| V0-008 | Implement local source-evidence persistence, backend synchronization and data portability | P0 |
 | V0-009 | Implement derived learner state and versioned aggregation | P0 |
 
 ### 8.2 Learning engine and assessment
@@ -490,7 +425,7 @@ Preserve existing V0-001 through V0-028 identifiers where possible. Split oversi
 | V0-015 | Establish source provenance and content licensing checks | P1 |
 | V0-016 | Create and approve instructional and unseen reading material | P1 |
 | V0-017 | Create and approve instructional and unseen listening material | P1 |
-| V0-018 | Implement audio asset and playback compatibility | P1 |
+| V0-018 | Implement TTS-first audio asset and playback compatibility | P1 |
 | V0-019 | Implement productive assessment rubric and scoring model | P1 |
 | V0-020 | Implement explicit UI, native, and target language separation | P1 |
 | V0-021 | Implement accessibility requirements for learning activities | P1 |
@@ -502,11 +437,11 @@ Preserve existing V0-001 through V0-028 identifiers where possible. Split oversi
 |---|---|---|
 | V0-023 | Implement dimension coverage and evidence limitations in learner UI | P1 |
 | V0-024 | Test release integrity, historical evidence, and review consistency | P1 |
-| V0-025 | Implement PWA offline behavior and safe update compatibility | P1 |
+| V0-025 | Implement PWA offline behavior, safe updates and synchronization compatibility | P1 |
 | V0-026 | Define pilot privacy, consent, accessibility, and operational safeguards | P1 |
 | V0-027 | Conduct a controlled usability and learning-workflow pilot | P2 |
 | V0-028 | Maintain canonical architecture, pedagogy, product, and operational documentation | P1 |
-| V0-029 | Establish hosted PWA deployment, production verification, and rollback | P0 |
+| V0-029 | Establish hosted PWA and backend deployment, production verification, recovery and rollback | P0 |
 
 ### 8.4 Additional explicit acceptance work
 
@@ -524,13 +459,13 @@ Do not allow these concerns to disappear into vague ticket descriptions:
 Proposed hard-dependency structure:
 
 ```text
-V0-001 Sync decision ───────────┐
+V0-001 Approved sync direction ─┐
 V0-002 Architecture decision ───┼-> V0-003A-D contracts
 V0-004 Evidence rules ──────────┤
 V0-005 Review/approval rules ───┤
 V0-006 Package boundaries ──────┘
 
-V0-003 + V0-006 -> V0-008 Persistence
+V0-003A/B/D + V0-004 + V0-006 + approved sync/privacy contracts -> V0-008 Local persistence + backend sync
 V0-003 + V0-004 -> V0-009 Derived state
 V0-003 + V0-006 -> V0-010 Language services
 V0-003 + V0-005 -> V0-011 Assessment applicability
@@ -541,7 +476,7 @@ V0-010 + V0-011 + V0-012 -> V0-014 Contract tests
 V0-005 + V0-019 -> V0-022 Productive review
 V0-012 + approved content -> V0-023 Learner UI
 V0-008 + V0-007 -> V0-024/025 Release and offline verification
-V0-025 + hosting decision -> V0-029 Hosted PWA
+V0-025 + approved client/backend hosting and operations -> V0-029 Hosted PWA + backend
 V0-026 -> V0-027 Pilot
 ```
 
@@ -606,7 +541,7 @@ A learner must be able to:
 - Automatic assessment of productive speaking and writing.
 - Scientifically optimal spaced repetition.
 - Universal language agnosticism.
-- Multi-device synchronization if Option A is chosen.
+- Multi-device synchronization before it is verified end-to-end.
 - Proven learning effectiveness from a small usability pilot.
 
 Limitations should be visible in the product and documentation.
@@ -695,70 +630,67 @@ This revision is the consolidated review proposal. Once approved, promote its de
 
 ## 12. Pending decisions and open questions
 
-The following items remain unresolved. Existing OQ IDs should be preserved; do not silently close or reclassify them merely because this review proposes a v0-specific scope.
+The scope decisions D-01–D-07 are approved and recorded in LLP-DEC-003–009. The following details remain open; existing OQ IDs are preserved.
 
-| Pending item | Existing reference | What is still needed |
+| Pending item | Reference | What is still needed |
 |---|---|---|
-| Local-only versus backend synchronization | OQ-013 | Lucas selects Option A or B and accepts the requirement implications |
-| POC technology proposal | OQ-002 | Explicit POC-only approval; long-term production technology remains deferred |
-| Content authoring and reviewers | OQ-008 | Confirm authors, qualified reviewers, workflow, and ownership |
-| Content sources and licensing | OQ-009 | Select permitted sources and verify licensing |
-| Target language varieties | OQ-012 | Confirm text, audio, and pronunciation standards |
-| Privacy and legal requirements | OQ-014 | Data collection, retention, sharing, deletion, consent, legal input |
-| Repository governance and CI | OQ-019 | Branch/review process and separate approval for CI |
-| CEFR mapping | OQ-005 | Mapping method and validation; do not imply certification in v0 |
-| Learner-model implementation | OQ-006b | Final evidence representation, update, storage, and uncertainty details |
-| Review scheduling | OQ-007 | Approve experimental v0 policy and future validation plan |
-| Future AI providers | OQ-010 | Runtime v0 exclusion can be approved separately; future providers remain open |
-| Speech technology | OQ-015 | ASR exclusion and local playback scope can be approved separately; future speech capability remains open |
-| Effectiveness evaluation | OQ-017 | Study design and external measures |
-| Accessibility and interface language | OQ-018 | Applicable standards and UI language requirements |
-| Hosting provider | Related to OQ-002 / OQ-004 | Select host and deployment constraints for the POC |
-| Pilot protocol | Related to OQ-014 / OQ-018 | Eligibility, consent, access, retention, accessibility, and reviewer operations |
-| Reviewer availability | Related to OQ-008 / OQ-011 | Confirm qualified linguistic and assessment reviewers before scheduling review-dependent work |
+| Demo/V0 stack selection | OQ-002 / D-02 | Evaluate candidate client, local storage, backend/API, identity integration, synchronization, testing and deployment foundations; Lucas approves the selected stack. |
+| Detailed synchronization design | OQ-013 / D-01 | Identity semantics, device/server responsibilities, sync protocol, conflict handling, retries, idempotency, recovery, migration and offline capability boundaries. |
+| Privacy and legal requirements | OQ-014 | Data minimization, consent, retention, sharing, deletion, access, portability and legal input before personal-data synchronization. |
+| Content authoring and reviewers | OQ-008 | Confirm authors, qualified reviewers, workflow and ownership. |
+| Content sources and licensing | OQ-009 | Select permitted sources and verify licensing. |
+| Target language varieties | OQ-012 | Confirm text, audio and pronunciation standards. |
+| Repository governance and CI | OQ-019 | Branch/review process and separate approval for CI. |
+| CEFR mapping | OQ-005 | Mapping method and validation; do not imply certification in V0. |
+| Learner-model implementation | OQ-006b | Evidence representation, update, storage and uncertainty details consistent with LLP-DEC-001. |
+| Review scheduling | OQ-007 | Approve experimental V0 policy and future validation plan. |
+| Optional AI features/providers | OQ-010 | Provider, model, feature, data-flow and fallback decisions; core learning remains independent. |
+| TTS implementation details | OQ-015 | Provider/engine, target variety, voice quality, pre-generated versus runtime delivery, offline behavior, caching and fallback. ASR/recording remain unapproved. |
+| Effectiveness evaluation | OQ-017 | Study design and external measures. |
+| Accessibility and interface language | OQ-018 | Applicable standards and UI language requirements. |
+| Hosting and operations | OQ-002 / OQ-004 | Select client/backend hosting, operational owner, costs, backup and rollback. |
+| Pilot protocol and reviewer availability | OQ-008 / OQ-011 / OQ-014 / OQ-018 | Eligibility, consent, access, retention, accessibility and qualified reviewer capacity. |
 
-Other deferred items remain deferred: licensing choice (OQ-001), target platforms (OQ-004), and accounts/business model (OQ-016). They should be revisited only when they materially affect the selected POC scope.
+Other deferred items remain deferred: repository license (OQ-001), target platforms beyond the approved V0 evaluation (OQ-004), and broader accounts/business model (OQ-016).
 
-### Approval gates
+### Remaining approval gates
 
-Do not request blanket approval of the entire revision. Use staged approval:
+1. Demo/V0 technology evaluation and explicit stack selection.
+2. Detailed domain, evidence, assessment, content-version and synchronization contracts.
+3. Privacy/legal approval before synchronizing personal learner data.
+4. Content authoring, source licensing, reviewer capacity and target varieties.
+5. Hosting/operations, accessibility and UX decisions.
+6. Bounded implementation authorization from Lucas.
 
-1. **Architecture and scope:** D-01 through D-07.
-2. **Learning model:** evidence, proficiency, confidence, and assessment applicability.
-3. **Content and delivery:** authoring/release pipeline, productive review, hosting, privacy, and offline update behavior.
-4. **Backlog:** approve detailed ticket specifications after the relevant decisions are settled.
-
-A general approval of the direction does not authorize implementation of unresolved assumptions.
+Approved scope decisions do not authorize implementation or close unrelated open questions.
 
 ## 13. Review verdict
 
 | Area | Assessment |
 |---|---|
 | Product direction | Retain |
-| POC technology | Reasonable proposal; not approved |
-| Synchronization | Requires explicit scope decision |
-| Domain and evidence model | Redesign before implementation |
-| Assessment framework | Redesign before implementation |
-| Language independence | Strengthen service boundaries |
-| Curriculum | Retain and add unseen assessment material |
-| Content governance | Strengthen approval and release pipeline |
-| Scheduler | Specify policy before implementation |
-| PWA and deployment | Add hosting and update requirements |
-| Backlog | Retain IDs, split foundations, add dependencies |
-| Verification | Expand evidence integrity and pedagogical checks |
+| Synchronization | Direction approved: local-first with backend sync; detailed contracts remain a prerequisite |
+| Demo/V0 technology | Evaluation approach approved; actual stack selection pending |
+| Runtime AI | Core learning independence approved; optional AI scope/providers deferred |
+| Audio | TTS-first approved; provider and delivery model open |
+| Domain and evidence model | Define contracts before implementation |
+| Assessment framework | Complete applicability and validity review before implementation |
+| Language independence | Strengthen service boundaries and cross-language contracts |
+| Curriculum and content | Retain; preserve distinct content approval gates |
+| PWA and deployment | Include backend, synchronization, update and recovery verification |
+| Backlog | Retain IDs, revise stale scope and dependencies |
+| Verification | Expand evidence integrity, sync convergence and pedagogical checks |
 
-**Overall recommendation:** do not discard the original plan. Its direction and much of its ticket structure are reusable. The main issue was treating unresolved domain and pedagogical questions as implementation-ready. This revision addresses them at design level; owner decisions remain the blocker.
+**Overall recommendation:** retain the direction and ticket structure, but do not treat the current proposal as implementation-ready. The approved decisions settle scope direction; detailed contracts, privacy requirements, stack selection and owner gates remain prerequisites.
 
 ## 14. Next deliverable
 
-`DESIGN-REVIEW-03 — Implementation-Ready Ticket Specifications`
-
-That deliverable should turn the revised backlog into exact, independently verifiable tickets with scope, prerequisites, permitted paths, commands, tests, success criteria, and approval gates. It must keep implementation unapproved until Lucas explicitly authorizes it.
+The next design work is to reconcile the ticket specifications and canonical requirements with LLP-DEC-003–009, then define the detailed domain, evidence, content-version, synchronization and privacy contracts needed before implementation. The existing DESIGN-REVIEW-03 ticket specification document is the current ticket-level proposal; it is not a future deliverable or implementation authorization.
 
 ## 15. Change and verification record
 
-- This document is a proposal, not an approved architecture decision.
+- This document incorporates approved scope decisions D-01–D-07; the remaining architecture and implementation details are proposals or open questions.
 - No application code is included.
 - No local checkout is modified.
 - No CI, GitHub Actions, deployment, or automated test sweep is authorized.
-- Repository changes should be limited to this review record and navigational references unless Lucas separately approves broader canonical-document updates.
+- Decision records and canonical documentation were updated on the review branch only; main was not changed.
