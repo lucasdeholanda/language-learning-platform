@@ -13,6 +13,7 @@ This directory is the canonical register of approved decisions. Unresolved quest
 | [LLP-DEC-007](v0-roadmap-scope.md) | V0 roadmap scope exception | Approved |
 | [LLP-DEC-008](evidence-estimate-transparency.md) | Evidence and estimate transparency | Approved |
 | [LLP-DEC-009](content-approval-gates.md) | Content approval gates | Approved |
+| [LLP-DEC-010](web-first-pwa.md) | Web-first PWA initial target platform | Approved |
 
 ## Status discipline
 
