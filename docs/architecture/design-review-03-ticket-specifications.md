@@ -3,7 +3,7 @@
 **Status:** Revised ticket proposal reconciled with approved scope decisions D-01–D-07. These specifications are not implementation authorization.
 **Branch:** `design/v0-plan-revision-2`
 **Base plan:** [v0 Plan Revision 2](v0-plan-revision-2.md)
-**Canonical constraints:** [Product requirements](../product/requirements.md), [offline-first requirements](offline-first-requirements.md), [LLP-DEC-001](../decisions/learner-model.md), [LLP-DEC-002](../decisions/initial-learner-profile.md), [approved decisions LLP-DEC-003–009](../decisions/open-questions.md), [assessment and evidence](../research/assessment-and-evidence.md), [open questions](../decisions/open-questions.md).
+**Canonical constraints:** [Product requirements](../product/requirements.md), [offline-first requirements](offline-first-requirements.md), [LLP-DEC-001](../decisions/learner-model.md), [LLP-DEC-002](../decisions/initial-learner-profile.md), [approved decisions LLP-DEC-003–013](../decisions/README.md), [assessment and evidence](../research/assessment-and-evidence.md), [open questions](../decisions/open-questions.md).
 **Authority:** ChatGPT authors the design; Lucas approves product, UX and architecture decisions; Claude executes only separately approved, exact handoffs.
 
 ---
@@ -14,7 +14,7 @@ This document converts the proposed V0-001–V0-029 backlog into reviewable work
 
 It does **not**:
 - reopen, alter or replace approved decisions D-01–D-07; those decisions remain binding within their recorded scope;
-- select detailed synchronization contracts, a technology stack beyond the separately gated V0-002A decision, hosting, package layout, persistence, schema, API, statistical model or scheduler;
+- select detailed synchronization contracts, hosting, package manager, ORM, identity provider, deployment topology, persistence schema, API serialization, statistical model or scheduler;
 - close or reclassify any open question;
 - authorize application code, deployment, data collection, CI, GitHub Actions or a pilot;
 - approve UX, visual design, interface language or learner-facing claims;
@@ -63,13 +63,13 @@ A ticket may have more than one type of dependency. A dependency arrow in the pl
 
 ## 3. Approved decisions and remaining gates
 
-Decisions D-01–D-07 have been approved and are recorded in `docs/decisions/`. The gates below distinguish those settled directions from detailed designs and approvals that remain outstanding.
+Approved decisions LLP-DEC-001–013 are recorded in `docs/decisions/`. The gates below distinguish those settled directions from detailed designs and approvals that remain outstanding.
 
 | Gate | Status / required action | Affected tickets |
 |---|---|---|
 | G-01 — Synchronization direction (D-01, OQ-013) | **Direction approved:** local-first with backend synchronization. Define stable learner/device/record identity, offline boundaries, API/sync contracts, conflict behavior, idempotency, retries, recovery and migration before implementation. OQ-013 remains open for details. | V0-001, 003A, 003B, 003D, 004, 008, 009, 025, 029 |
-| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Stack selected:** Lucas approved LLP-DEC-011. PowerSync remains conditional on its mandatory synthetic-data acceptance gate; V0-002B boundaries require separate Lucas approval. | V0-002A, V0-002B and technology-dependent tickets |
-| G-03 — Evidence and estimate contracts (D-06, OQ-006b) | Apply LLP-DEC-001 and LLP-DEC-008. Detailed evidence, correction, independence, aggregation and uncertainty contracts still require review/approval. | V0-003A–D, 004, 008, 009, 012, 013, 019, 022–024 |
+| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Stack and V0-002B boundaries approved:** LLP-DEC-011/012. The bounded PowerSync evaluation is authorized by LLP-DEC-013 but has not been executed; it remains a mandatory pre-implementation gate. | V0-002A, V0-002B, V0-006 and sync-dependent tickets |
+| G-03 — Evidence and estimate contracts (D-06, OQ-006b) | **V0-003A–D approved** as canonical contracts under LLP-DEC-012. S-02 remains a hard dependency: V0-004 and V0-011A must be approved before evidence eligibility/estimate implementation. | V0-003A–D, 004, 008, 009, 012, 013, 019, 022–024 |
 | G-04 — Assessment applicability | The nine-dimension applicability matrix is a proposal, not an approved contract. V0-011A must document pedagogical review and architecture review; ChatGPT performs the architecture review and Lucas explicitly approves the final applicability contract before V0-011 implementation. Pedagogical content decisions remain covered by the standing pre-approval. | V0-011A, V0-011, 012, 016, 017, 019, 022, 023 |
 | G-05 — Authors, reviewers, sources and varieties (OQ-008/009/011/012) | Confirm qualified reviewer availability, permitted source material, licensing and target varieties. | V0-005, 007, 015–019, 022, 027 |
 | G-06 — Content approval gates (D-07) | **Gate structure approved:** schema, linguistic, pedagogical and assessment-validity checks are distinct. Operational owners, evidence and release authority remain to be defined. | V0-005, 007, 015–017, 024 |
@@ -84,7 +84,7 @@ Decisions D-01–D-07 have been approved and are recorded in `docs/decisions/`. 
 
 **Important distinctions:**
 - G-01 approves the direction only; it does not approve a synchronization protocol or permit implementation before the detailed contracts and privacy gate are satisfied.
-- G-02 selection is recorded in LLP-DEC-011 after Lucas's explicit approval. The PowerSync synthetic-data acceptance evaluation remains a mandatory pre-implementation gate; V0-002B separately gates final architecture/package boundaries.
+- G-02 stack selection is recorded in LLP-DEC-011; V0-002B boundaries and V0-003A–D contracts were approved in LLP-DEC-012. The PowerSync synthetic-data acceptance evaluation is authorized by LLP-DEC-013 but remains a mandatory pre-implementation gate. V0-006 design is unlocked; implementation is not.
 - G-03 does not reopen or replace the conceptual learner model in LLP-DEC-001.
 - G-06 approves separate content gate categories, not a named reviewer, release authority or a claim that any current content has passed.
 - G-11 does not authorize a TTS provider, runtime cloud synthesis, ASR, recording or optional runtime AI features.
@@ -152,7 +152,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-002B — Review and approve final architecture and package boundaries
 
-**Outcome:** A coherent architecture-boundary proposal based on the selected V0-002A technology foundation and the approved domain/evidence contracts.
+**Outcome:** An approved architecture-boundary baseline based on the selected V0-002A technology foundation and approved domain/evidence contracts. Approval recorded in LLP-DEC-012.
 
 **Scope**
 - Define responsibilities and dependency direction across the learning domain, application services, UI, local persistence, backend/API and synchronization adapters.
@@ -163,19 +163,19 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Re-selecting the V0-002A stack, implementing packages, creating application workspace files, or introducing CI.
 
-**Dependencies / gates:** Hard: Lucas-approved V0-002A selection and reviewed V0-003A–D domain/evidence/content contracts; G-03. Lucas must explicitly approve the final architecture boundaries.
+**Dependencies / gates:** Hard: Lucas-approved V0-002A selection and V0-003A–D contracts; G-03. **Satisfied:** Lucas approved V0-002B under LLP-DEC-012.
 
 **Permitted paths:** Architecture and decision documentation only; no application workspace or CI workflow.
 
 **Acceptance**
 - Boundaries are coherent with the selected stack and approved domain/evidence contracts.
 - Dependency rules and prohibited dependencies are explicit.
-- No implementation detail is presented as approved before Lucas's approval.
-- Lucas explicitly approves the final architecture and package boundaries before V0-006 or technology-dependent implementation.
+- Implementation details remain constrained by the approved boundaries; open choices are not silently selected.
+- V0-002B approval unlocks V0-006 design only, not workspace or application implementation.
 
 **Verification:** Trace each boundary to its approved requirement/contract and check for contradictions with D-01–D-07.
 
-**Failure / block:** Missing domain/evidence contracts, a boundary that undermines local-first/backend synchronization, or missing Lucas approval.
+**Failure / block:** A boundary that undermines local-first/backend synchronization, violates approved contracts or silently closes an open owner gate.
 
 ### V0-003A — Define core domain entities and identifiers
 
@@ -352,7 +352,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-006 — Establish workspace and package boundaries
 
-**Outcome:** An approved implementation workspace and enforceable dependency direction.
+**Outcome:** A reviewed workspace/package implementation design and, only after separate authorization, an enforceable workspace. The design deliverable is published in [V0-006 workspace and package boundaries design](v0-006-workspace-and-package-boundaries-design.md).
 
 **Scope**
 - Translate the approved architecture into package/module responsibilities.
@@ -363,9 +363,9 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Choosing the stack before G-02, adding CI, or creating packages before the design is approved.
 
-**Dependencies / gates:** Hard: V0-002B, V0-003A and G-02. Soft: V0-010.
+**Dependencies / gates:** Hard: approved V0-002B, approved V0-003A and G-02; satisfied for design by LLP-DEC-012. Hard for implementation: V0-006 design approval, selected package manager/tooling and a separate Lucas implementation authorization. Soft: V0-010.
 
-**Permitted paths:** Only implementation directories explicitly approved by V0-002B; repository-level configuration files listed in the approved ticket. CI/workflow paths are forbidden unless separately authorized under G-13.
+**Permitted paths:** Design documentation now. Workspace/app/configuration paths only after V0-006 design approval and separate implementation authorization. CI/workflow paths remain forbidden unless separately authorized under G-13.
 
 **Acceptance**
 - Package responsibilities and dependency rules are documented.
@@ -376,7 +376,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Verification:** Run the approved formatter, type checker/build and dependency-boundary tests; report exact commands and exit codes. No CI run.
 
-**Failure / block:** Stack or package decisions not approved; circular dependencies; unexplained platform coupling.
+**Failure / block:** Unapproved package/tooling decisions; circular dependencies; unexplained platform coupling; local changes without explicit runner authorization.
 
 ### V0-007 — Prototype and approve content authoring/build pipeline
 
@@ -1189,3 +1189,12 @@ Suggested review sequence:
 - The PowerSync acceptance evaluation is a mandatory pre-implementation gate using synthetic data only, isolated non-production resources, no cloud resources and no CI.
 - OQ-013, OQ-014, OQ-016, hosting, OQ-018 and other owner gates remain open as identified in the decision and architecture records.
 - No application code, workspace, cloud resource, CI, deployment, PR or merge is authorized.
+
+
+## 11. Owner approval and next-task status (22/12/2026)
+
+- LLP-DEC-012 records Lucas's approval of V0-003A–D and V0-002B. LLP-ARCH-012's S-01–S-04 remain hard dependencies; approval does not waive them.
+- V0-006 design is published in [v0-006-workspace-and-package-boundaries-design](v0-006-workspace-and-package-boundaries-design.md). The package-manager recommendation and exact workspace/tooling remain proposals pending Lucas review. No workspace or application files are authorized.
+- LLP-DEC-013 authorizes the bounded PowerSync evaluation. Its plan is [powersync-acceptance-evaluation-plan](powersync-acceptance-evaluation-plan.md). Local installs, services, databases and browser automation require separate Lucas-approved runner tasks.
+- V0-007 remains blocked on V0-005, approved content-governance roles/workflow, source rights and OQ-008/OQ-009/OQ-011. V0-004 and V0-011A remain hard prerequisites for evidence/estimate implementation under S-02.
+- OQ-013, OQ-014, OQ-016 and hosting remain Lucas's gates; UX remains owner-approved.
