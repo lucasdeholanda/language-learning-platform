@@ -1,15 +1,15 @@
 # V0-002B — Architecture and Package Boundaries
 
-Status: **Architecture proposal — based on selected stack and V0-003A–D proposals; Lucas approval required**
+Status: **Approved architecture-boundary baseline — LLP-DEC-012; V0-006 design unlocked, implementation not authorized**
 Ticket: V0-002B
 Date: 22/12/2026
 Related: LLP-DEC-001, LLP-DEC-003, LLP-DEC-008, LLP-DEC-009, LLP-DEC-011; V0-003A–D; LLP-ARCH-012; OQ-013/OQ-014/OQ-016
 
 ## 1. Purpose and boundary
 
-This proposal defines logical responsibilities, dependency direction, adapter boundaries and a candidate package layout for the selected React/TypeScript/Vite PWA, PowerSync Web, Node.js 26/TypeScript/Fastify modular monolith and PostgreSQL 18.x stack.
+This approved architecture defines logical responsibilities, dependency direction, adapter boundaries and a candidate package layout for the selected React/TypeScript/Vite PWA, PowerSync Web, Node.js 26/TypeScript/Fastify modular monolith and PostgreSQL 18.x stack.
 
-It is a design proposal, not implementation authorization. Lucas must approve the final boundaries before V0-006 or technology-dependent implementation. It does not select a package manager, ORM, identity provider, hosting, UI component library, CI, deployment topology or exact persistence schema.
+It is an approved design baseline, not implementation authorization. LLP-DEC-012 approves these boundaries and unlocks V0-006 design only. V0-006 implementation remains separately gated. It does not select a package manager, ORM, identity provider, hosting, UI component library, CI, deployment topology or exact persistence schema.
 
 ## 2. Architecture principles
 
@@ -169,10 +169,9 @@ Do not create packages merely to mirror every noun. Package boundaries should fo
 
 ## 10. Approval and implementation boundary
 
-This proposal is ready for Lucas's architecture-boundary review, subject to approval of V0-003A–D. The independent consistency review LLP-ARCH-012 found no internal blocker in those contracts but identified significant dependencies listed in that review.
+Lucas approved V0-002B and V0-003A–D on 22/12/2026; recorded in LLP-DEC-012. LLP-ARCH-012's four significant findings remain hard dependencies. V0-006 design may proceed, but implementation remains blocked until a separate implementation authorization and all ticket prerequisites are satisfied.
 
-**Lucas must explicitly approve or request changes to these final architecture and package boundaries.** Until then:
-- V0-006 and technology-dependent implementation remain blocked;
+Until then:
 - no repository workspace, package, application code, CI, cloud resource or deployment is authorized;
-- the PowerSync evaluation may only proceed as a separately approved synthetic-data, isolated non-production task;
+- the PowerSync evaluation is separately authorized by LLP-DEC-013, but local installation/service execution still requires a separate approved runner task;
 - OQ-014/OQ-016/OQ-013 and hosting gates remain open.
