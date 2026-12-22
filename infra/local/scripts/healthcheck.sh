@@ -7,7 +7,7 @@ cd "$LOCAL_DIR"
 set -a; . ./.env; set +a
 port="${LOCAL_HTTP_PORT:-8080}"
 docker compose --env-file .env -f compose.yaml ps
-curl --fail --silent --show-error "http://api.localhost:$port/health"
+curl --resolve "api.localhost:$port:127.0.0.1" --fail --silent --show-error "http://api.localhost:$port/health"
 printf '\n'
-curl --fail --silent --show-error "http://sync.localhost:$port/probes/liveness"
+curl --resolve "sync.localhost:$port:127.0.0.1" --fail --silent --show-error "http://sync.localhost:$port/probes/liveness"
 printf '\nLOCAL_HEALTHCHECK_PASS\n'

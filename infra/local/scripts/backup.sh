@@ -10,8 +10,8 @@ backup_dir="$LOCAL_DIR/backups/$timestamp"
 mkdir -m 700 -- "$backup_dir"
 trap 'if [[ -d "$backup_dir" && ! -f "$backup_dir/COMPLETE" ]]; then echo "INCOMPLETE_BACKUP_RETAINED: $backup_dir" >&2; fi' EXIT
 compose=(docker compose --env-file .env -f compose.yaml)
-"\${compose[@]}" exec -T postgres pg_dump --username "$APP_DB_USER" --format=custom --no-owner --dbname "$APP_DB_NAME" > "$backup_dir/llp_app.dump"
-"\${compose[@]}" exec -T postgres pg_dump --username "$PS_STORAGE_USER" --format=custom --no-owner --dbname "$PS_STORAGE_DB" > "$backup_dir/llp_powersync.dump"
+"${compose[@]}" exec -T -e PGPASSWORD="$APP_DB_PASSWORD" postgres pg_dump --username "$APP_DB_USER" --format=custom --no-owner --dbname "$APP_DB_NAME" > "$backup_dir/llp_app.dump"
+"${compose[@]}" exec -T -e PGPASSWORD="$PS_STORAGE_PASSWORD" postgres pg_dump --username "$PS_STORAGE_USER" --format=custom --no-owner --dbname "$PS_STORAGE_DB" > "$backup_dir/llp_powersync.dump"
 printf 'created_utc=%s\napp_database=%s\npowersync_database=%s\n' "$timestamp" "$APP_DB_NAME" "$PS_STORAGE_DB" > "$backup_dir/manifest.txt"
 chmod 600 "$backup_dir/"*
 touch "$backup_dir/COMPLETE"
