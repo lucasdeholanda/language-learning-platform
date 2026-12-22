@@ -48,7 +48,7 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **Content and data sources, and licensing.** Frequency lists, corpora, texts, audio, with licensing.
 
 ### OQ-011
-**Research and linguistic validation.** Literature on Brazilian Portuguese acquisition and en-US/pt-BR contrastive issues has not been reviewed; the unverified references in [references](../research/references.md) need checking; who provides linguist and native-speaker review.
+**Research and linguistic validation.** A targeted narrative review is recorded in [brazilian-portuguese-american-english-review](../research/brazilian-portuguese-american-english-review.md), with additional sources in [references](../research/references.md). This is not a systematic review; some full texts/methods remain unaudited, evidence is asymmetric between directions, and qualified linguist/native-speaker educator review and reviewer availability are still required.
 
 ### OQ-012
 **Language varieties.** Which pt-BR and en-US varieties are the standard targets for text, audio and pronunciation; regional coverage.
