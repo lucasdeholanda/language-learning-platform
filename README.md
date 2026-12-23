@@ -2,7 +2,7 @@
 
 An evidence-based, adaptive and language-agnostic language-learning platform.
 
-**Status:** Documentation foundation only. No application code exists. Scope decisions D-01–D-07 are approved and recorded in [LLP-DEC-003–009](docs/decisions/); detailed architecture, technology selection and implementation contracts remain pending (see [open questions](docs/decisions/open-questions.md)).
+**Status:** Documentation and design foundation; no application code or learner-facing release exists. The V0 product foundation and core architecture contracts have been selected/approved, but implementation remains separately gated. The first en-US experimental content batch exists as unapproved drafts only.
 
 ## Goal
 
@@ -23,10 +23,23 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 2. [Product vision](docs/vision/product-vision.md)
 3. [Learning model](docs/pedagogy/learning-model.md) and [proficiency framework](docs/pedagogy/proficiency-framework.md)
 4. [Architecture overview](docs/architecture/architecture-overview.md)
-5. [v0 plan revision 2](docs/architecture/v0-plan-revision-2.md) — consolidated architecture and backlog review; proposals only, not implementation authorization.
-6. [DESIGN-REVIEW-03 ticket specifications](docs/architecture/design-review-03-ticket-specifications.md) — proposed V0-001–V0-029 scopes, dependencies, approval gates and acceptance criteria; not implementation authorization.
-7. [Brazilian Portuguese and American English research review](docs/research/brazilian-portuguese-american-english-review.md) — targeted findings for both learning directions; draft research, not an approved syllabus.
-8. [Open questions](docs/decisions/open-questions.md) — everything not yet decided.
+5. [V0 plan revision 2](docs/architecture/v0-plan-revision-2.md) — consolidated architecture and backlog; not implementation authorization.
+6. [Design-review-03 ticket specifications](docs/architecture/design-review-03-ticket-specifications.md) — proposed V0-001–V0-029 scopes, dependencies, gates and acceptance criteria; not implementation authorization.
+7. [Brazilian Portuguese and American English research review](docs/research/brazilian-portuguese-american-english-review.md) — targeted findings for both learning directions; not an approved syllabus or proof of effectiveness.
+8. [Open questions](docs/decisions/open-questions.md) — unresolved decisions and external prerequisites.
+9. [A1-01 draft item set](docs/pedagogy/a1-01-basic-personal-introductions-draft-items.md) — 36 experimental-batch draft items; not reviewed or release-eligible.
+
+## Current decision baseline
+
+- Initial learners: adults aged 18+, with both initial language directions and an A1–A2 starting curriculum ([LLP-DEC-002](docs/decisions/initial-learner-profile.md)).
+- Product: web-first installable PWA; local-first with backend synchronization.
+- Selected V0 foundation: React + TypeScript + Vite PWA; PowerSync Web with OPFS-backed SQLite; Node.js 26 + TypeScript + Fastify modular monolith; PostgreSQL 18.x; Vitest and Playwright ([LLP-DEC-011](docs/decisions/technology-foundation.md)).
+- Approved architecture and domain/evidence/content contracts are recorded in [LLP-DEC-012](docs/decisions/README.md) and [LLP-DEC-014](docs/decisions/README.md). The bounded PowerSync acceptance evaluation remains a mandatory pre-implementation gate.
+- Core learning does not require runtime LLM/cloud AI; V0 audio is TTS-first.
+- Content governance distinguishes schema, linguistic, pedagogical, assessment-validity and rights gates. The initial author self-review policy and first experimental target direction (pt-BR learners of en-US) are recorded in [LLP-DEC-016](docs/decisions/LLP-DEC-016-content-governance-for-v0-007.md) and [LLP-DEC-017](docs/decisions/LLP-DEC-017-first-experimental-batch-en-us.md).
+- The 36 A1-01 items are unapproved drafts. They are not cleared for learner use, pilot or normal release. Independent qualified review and rights clearance remain required for normal release.
+
+These decisions establish design constraints; they do not authorize application implementation, deployment, data collection, a pilot, CI/GitHub Actions, a pull request or merge.
 
 ## Documentation map
 
@@ -34,17 +47,14 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 |---|---|
 | Vision | [product-vision](docs/vision/product-vision.md), [product-principles](docs/vision/product-principles.md), [target-learners](docs/vision/target-learners.md) |
 | Research | [research-overview](docs/research/research-overview.md), [learning-methods](docs/research/learning-methods.md), [assessment-and-evidence](docs/research/assessment-and-evidence.md), [Brazilian Portuguese and American English review](docs/research/brazilian-portuguese-american-english-review.md), [references](docs/research/references.md) |
-| Pedagogy | [learning-model](docs/pedagogy/learning-model.md), [proficiency-framework](docs/pedagogy/proficiency-framework.md), [curriculum-design](docs/pedagogy/curriculum-design.md), [language-specific-requirements](docs/pedagogy/language-specific-requirements.md) |
+| Pedagogy | [learning-model](docs/pedagogy/learning-model.md), [proficiency-framework](docs/pedagogy/proficiency-framework.md), [curriculum-design](docs/pedagogy/curriculum-design.md), [language-specific-requirements](docs/pedagogy/language-specific-requirements.md), [A1-01 batch design](docs/pedagogy/a1-01-basic-personal-introductions-batch-design.md), [A1-01 draft items](docs/pedagogy/a1-01-basic-personal-introductions-draft-items.md) |
 | Architecture | [architecture-overview](docs/architecture/architecture-overview.md), [v0-plan-revision-2](docs/architecture/v0-plan-revision-2.md), [language-agnostic-design](docs/architecture/language-agnostic-design.md), [ai-integration-principles](docs/architecture/ai-integration-principles.md), [offline-first-requirements](docs/architecture/offline-first-requirements.md) |
 | Product | [requirements](docs/product/requirements.md), [user-experience](docs/product/user-experience.md), [roadmap](docs/product/roadmap.md) |
-| Decisions | [Decision records LLP-DEC-001–009](docs/decisions/README.md), [open-questions](docs/decisions/open-questions.md) |
+| Decisions | [Decision register](docs/decisions/README.md), [open questions](docs/decisions/open-questions.md) |
 
 ## Conventions
 
 - Each fact has one canonical home; other documents link to it instead of repeating it.
-- Documents are labelled **Requirement** (needed, technology-neutral), **Proposal** (suggested, not approved) or **Open** (undecided).
-- Approved scope decisions are recorded in `docs/decisions/`; the demo/V0 technology stack is not selected until Lucas approves the evaluation recommendation.
-
-## License
-
-Not yet chosen (deferred). See [OQ-001](docs/decisions/open-questions.md#oq-001).
+- Documents are labelled **Requirement**, **Proposal**, **Open** or **Approved** as applicable.
+- A selected technology or approved design is not implementation authorization; implementation requires its own bounded approval and satisfied prerequisites.
+- No license has been selected. Do not add a LICENSE file until Lucas confirms the intended license.
