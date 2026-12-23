@@ -646,9 +646,9 @@ The scope decisions D-01–D-07 are approved and recorded in LLP-DEC-003–009. 
 | Demo/V0 stack selection | OQ-002 / D-02 | Evaluate candidate client, local storage, backend/API, identity integration, synchronization, testing and deployment foundations; Lucas approves the selected stack. |
 | Detailed synchronization design | OQ-013 / D-01 | Identity semantics, device/server responsibilities, sync protocol, conflict handling, retries, idempotency, recovery, migration and offline capability boundaries. |
 | Privacy and legal requirements | OQ-014 | Data minimization, consent, retention, sharing, deletion, access, portability and legal input before personal-data synchronization. |
-| Content authoring and reviewers | OQ-008 | Confirm authors, qualified reviewers, workflow and ownership. |
-| Content sources and licensing | OQ-009 | Select permitted sources and verify licensing. |
-| Target language varieties | OQ-012 | Confirm text, audio and pronunciation standards. |
+| Content authoring and reviewers | OQ-008 / LLP-DEC-016 / V0-007 | Policy is decided and V0-007 is specified; recruit/verify a qualified reviewer, document gate coverage and operationalize the workflow before implementation or release. |
+| Content sources and licensing | OQ-009 / LLP-DEC-016 / V0-007 | Prefer original content; verify rights and provenance for every external source/asset before use or distribution. |
+| Target language varieties | OQ-012 / LLP-DEC-016 | Initial target varieties decided: broadly understood contemporary en-US and pt-BR; comprehensive regional coverage is not promised. |
 | Repository governance and CI | OQ-019 | Branch/review process and separate approval for CI. |
 | CEFR mapping | OQ-005 | Mapping method and validation; do not imply certification in V0. |
 | Learner-model implementation | OQ-006b | Evidence representation, update, storage and uncertainty details consistent with LLP-DEC-001. |
@@ -658,7 +658,7 @@ The scope decisions D-01–D-07 are approved and recorded in LLP-DEC-003–009. 
 | Effectiveness evaluation | OQ-017 | Study design and external measures. |
 | Accessibility and interface language | OQ-018 | Applicable standards and UI language requirements. |
 | Hosting and operations | OQ-002 / OQ-004 | Select client/backend hosting, operational owner, costs, backup and rollback. |
-| Pilot protocol and reviewer availability | OQ-008 / OQ-011 / OQ-014 / OQ-018 | Eligibility, consent, access, retention, accessibility and qualified reviewer capacity. |
+| Pilot protocol and reviewer availability | OQ-008 / OQ-011 / OQ-014 / OQ-018 | Recruit qualified reviewers, complete bounded research/content validation, and resolve learner-data privacy, consent, retention, accessibility and pilot safeguards. |
 
 Other deferred items remain deferred: repository license (OQ-001), target platforms outside the selected demo/V0 platform scope (OQ-004), and broader accounts/business model (OQ-016).
 
