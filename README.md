@@ -29,6 +29,8 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 8. [Open questions](docs/decisions/open-questions.md) — unresolved decisions and external prerequisites.
 9. [A1-01 draft item set — Revision 2](docs/pedagogy/a1-01-basic-personal-introductions-draft-items-v2.md) — 36 author-audited but still unapproved draft items.
 10. [A1-01 author-side quality audit](docs/pedagogy/a1-01-author-side-quality-audit.md) — per-item findings and outstanding independent-review gates.
+11. [A1-01 reviewer brief](docs/pedagogy/a1-01-reviewer-brief.md) — requested reviewer qualifications, scope, checks and effort estimate.
+12. [A1-01 review packet template](docs/pedagogy/a1-01-review-packet-template.md) — version-specific review records, 36-item coverage matrix and US-usage checklist.
 11. [A1-01 original draft — Revision 1](docs/pedagogy/a1-01-basic-personal-introductions-draft-items.md) — retained unchanged for provenance.
 
 ## Current decision baseline
