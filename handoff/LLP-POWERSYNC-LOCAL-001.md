@@ -20,7 +20,7 @@ Lucas approved Phase B (PowerSync OPFS persistence/browser evaluation). Lucas se
 - `@powersync/web@2.7.2`
 - `vite@7.2.2`
 
-This is a public npm registry operation and a non-global installation. Do not install any other package, even as a transitive workaround. Do not use `npx` to download or execute packages.
+This is a public npm registry operation and a non-global installation. npm will also resolve and install the transitive dependencies declared by those two pinned packages; that automatic dependency tree is part of the approved install. Do not add any other direct dependency or manually install an extra package. Do not use `npx` to download or execute packages.
 
 Not approved:
 - Global installs or changes to system PATH.
@@ -569,7 +569,7 @@ Stop the current test immediately and do not continue to another strategy/browse
 - A worker, lock, or database error leaves the app/browser in an uncertain state.
 - The app contacts any non-loopback network endpoint.
 - The server binds to anything other than 127.0.0.1:4179.
-- npm installs, or attempts to install, any package other than the two approved exact pins.
+- npm attempts to install an additional direct dependency, or any package/version not required by the dependency trees of the two approved exact pins.
 - Any step requires installing/upgrading Node, npm, a browser, browser driver, global package, paid software, or system component.
 - Any step requires changing firewall, browser policy, OS settings, quotas, or unrelated browser configuration.
 - The scratch directory unexpectedly exists before creation.
