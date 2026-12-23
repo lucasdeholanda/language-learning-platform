@@ -34,10 +34,13 @@ This is one narrow communicative objective, not a complete A1 curriculum. It doe
 
 ## 3. Linguistic boundary and review note
 
-Lucas reports fluent English and informal acquisition/exposure through “Internet, movies, series, songs, books...” He did not identify which English variety he encounters most. Therefore:
-- This design uses a conservative draft of common introductory language and labels the target as en-US because that target direction is already approved.
-- The design does **not** claim that Lucas has demonstrated en-US variety expertise.
-- Every target-language item remains draft content. A qualified en-US reviewer must check naturalness, meaning, register, usage, accepted variants and answer validity before normal release.
+Lucas reports fluent English and informal acquisition/exposure through “Internet, movies, series, songs, books...” He later clarified: “my English variety is all over the place, but vastly american, since I got it from the internet and mostly american series, films and songs”. Record this as **mixed exposure, predominantly American**, acquired informally from internet content, series, films and songs.
+
+This self-report makes en-US a reasonable and coherent target for this first batch, consistent with LLP-DEC-017. It does **not** establish a verified en-US competence level, certificate, CEFR rating, teaching qualification, or pedagogical/assessment qualification. It does not prove command of US usage across regions, registers or contexts. Therefore:
+- Use en-US as the target variety, while keeping all target-language content in draft status.
+- Lucas may use his reported predominantly American exposure to inform internal self-review, but must flag uncertainty rather than treating familiarity as proof.
+- A qualified en-US reviewer must check every target-language item for naturalness, meaning, register, usage, accepted variants and answer validity before normal release.
+- The reviewer should pay particular attention to the US-usage checklist in Section 9, including contractions, conventional first-meeting language, question phrasing, residence/origin distinctions, language expressions, closings and context-sensitive alternatives.
 - If the project considers the self-reviewed-only closed-pilot route, it remains subject to LLP-DEC-016 and V0-026; this document does not authorize that pilot.
 - Avoid idioms and regional expressions. Where alternatives exist, record accepted answers rather than marking legitimate variants wrong.
 
@@ -174,6 +177,25 @@ The same person may cover multiple gates only where each relevant qualification 
 
 For any closed experimental pilot using self-reviewed-only content, the separate V0-026 safeguards and explicit learner disclosure apply. This design document does not authorize a pilot, collection/synchronization of personal learner data, or public distribution.
 
+## 9. US-usage review checklist
+
+The following are explicit review prompts, not claims that the listed forms are uniquely American or automatically correct in every context. The qualified reviewer should confirm whether each expression is natural and suitable for the intended en-US context, identify meaningful alternatives, and prevent the answer key from treating a legitimate variant as wrong.
+
+| Review focus | Affected blueprint items / inventory | Reviewer check |
+|---|---|---|
+| Greetings and first-meeting opening | A1-01-001, 005, 015, 031, 035; “Hi” / “Hello” | Confirm naturalness and context; do not imply one greeting is universally preferred. |
+| Contractions and name exchange | A1-01-001, 005, 008, 016, 023, 024, 030–031, 035; “I'm”, “What's your name?” | Confirm contraction/full-form treatment, punctuation and natural dialogue sequencing. |
+| Polite first-meeting response | A1-01-001, 017, 030; “Nice to meet you” / “Nice to meet you, too” | Confirm conventional use, response form and appropriate context/register. |
+| Origin question and answer | A1-01-002, 005, 009, 018, 025, 032, 035–036; “Where are you from?” / “I'm from Brazil.” | Confirm naturalness, answer scope (country/city), and that scoring does not impose one wording unnecessarily. |
+| Residence question and answer | A1-01-003, 010–011, 019, 026–027, 033, 035–036; “Where do you live?” / “I live in…” | Confirm naturalness and distinction from origin; check prepositions and supplied place names. |
+| Asking about languages | A1-01-004, 012, 020, 028–029, 034, 036; “What languages do you speak?” | Confirm naturalness and suitable beginner-level answers; accept truthful alternatives rather than prescribing a learner identity. |
+| Quantity phrase | A1-01-004, 012, 021, 029, 034, 036; “a little English” | Confirm meaning, grammar and whether the phrase is appropriate for the intended context. |
+| Return question | A1-01-005–006 and any integrated dialogue using “How about you?” | Confirm pragmatic fit and beginner suitability; retain as optional if it adds unnecessary complexity. |
+| Closings | A1-01-006, 014, 022, 035; “Goodbye”, “Bye”, “See you” | Check register, context and whether alternatives are genuinely interchangeable in each prompt. |
+| Whole-dialogue pragmatics | A1-01-001–006, 013–014, 030–036 | Check turn-taking, sequencing, politeness, coherence and whether dialogue sounds plausible rather than mechanically assembled. |
+
+Do not label an expression “American-only” merely because it is included in an en-US curriculum. The task is to validate suitability for the chosen target variety and audience, not to manufacture differences from other English varieties.
+
 ## 10. Batch completion criteria
 
 The batch design is ready for content authoring when:
@@ -189,8 +211,9 @@ A 36-item count is a planning target only. Reduce or split the batch if review c
 ## 11. Current status
 
 - Objective and 36-item blueprint: **designed, draft**.
-- Target variety: **en-US selected by project decision; Lucas's personal variety exposure unconfirmed**.
-- Lucas's English acquisition background: **self-reported informal exposure through internet and media; no specific variety inferred**.
+- Target variety: **en-US selected by project decision; Lucas reports mixed exposure, predominantly American**.
+- Lucas's English acquisition background: **self-reported informal exposure through internet content, series, films and songs; this is not a verified en-US competence level**.
+- US-usage review: **explicit item-level checklist added; qualified en-US review remains outstanding**.
 - Linguistic, pedagogical and assessment review: **outstanding**.
 - Rights clearance: **outstanding per item/source/asset**.
 - Content authoring/release/pilot authorization: **not granted by this design**.
