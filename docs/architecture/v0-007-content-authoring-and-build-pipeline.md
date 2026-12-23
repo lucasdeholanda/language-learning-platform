@@ -191,3 +191,16 @@ Under the owner-approved V0007-SELFREVIEW-APPROVED amendment to LLP-DEC-016:
 - A reviewer qualified for one target language is not presumed qualified for the other. Language competence alone does not establish pedagogy or assessment-validity competence.
 
 No content format, tool, implementation, publishing automation or normal release is authorized by this policy update. The bounded closed-pilot route remains subject to V0-026 and other applicable safeguards.
+
+
+## 17. Initial author competence and first batch
+
+LLP-V0-007-QUALIFICATION-001 records Lucas's current self-report and the bounded first-batch proposal in [v0-007-initial-author-competence-and-batch](v0-007-initial-author-competence-and-batch.md).
+
+The record is deliberately limited: Lucas describes himself as a fluent English speaker and reports informal teaching experience, but no formal teacher training. No certificate or standardized score was mentioned. No evidence establishes formal pedagogical, curriculum-design, or language-assessment qualifications. His specific exposure to and competence in en-US usage remains insufficiently documented; fluency alone and the approved en-US target direction do not establish it.
+
+Lucas may author and internally self-review his own material, with author conflict disclosed. This does not satisfy independent linguistic, pedagogical, or assessment-validity gates. Self-reviewed-only content remains experimental and closed-pilot-only under LLP-DEC-016 and V0-026.
+
+The proposed first objective is a short, predictable basic-personal-introductions exchange for pt-BR-speaking adult learners, with en-US as the sole target. The proposed batch planning target is 36 items, within the 30–50 range, distributed across model exchanges, comprehension, phrase retrieval, controlled construction, and integrated mini-dialogues. The exact composition may be reduced to preserve quality and reviewer capacity. This is a design proposal, not content approval or pilot authorization.
+
+Before relying on Lucas's self-review for en-US naturalness and usage, obtain a factual account of his English acquisition/use and variety exposure. Pedagogical and assessment-validity competence remain unestablished. Independent review, rights clearance, research audit, and operational safeguards remain prerequisites for normal release.
