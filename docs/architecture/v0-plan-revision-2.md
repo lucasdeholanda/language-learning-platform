@@ -703,3 +703,15 @@ The next design work is to reconcile the ticket specifications and canonical req
 - No local checkout is modified.
 - No CI, GitHub Actions, deployment, or automated test sweep is authorized.
 - Decision records and canonical documentation were updated on the review branch only; main was not changed.
+
+## 16. Content self-review and experimental pilot policy
+
+LLP-DEC-016 now includes the owner-approved V0007-SELFREVIEW-APPROVED amendment:
+
+- Lucas may perform and record internal self-review of his own authored content, with role overlap disclosed. This is not independent qualified approval and does not satisfy required linguistic, pedagogical or assessment-validity gates.
+- Self-reviewed-only content is experimental. It may be considered only for a bounded, closed pilot with explicit learner disclosure and applicable privacy, consent, accessibility and operational safeguards. It is not eligible for normal release, public launch or general distribution; experimental status is not a gate pass or waiver.
+- Normal release requires every applicable qualified gate to pass on the exact content version, with the reviewer other than the author, in addition to rights clearance and all other release checks.
+- The first experimental batch must be limited to the language direction and target-language content Lucas can credibly review. The direction has not yet been chosen; language competence and gate-specific qualifications must be assessed separately.
+- The external-review requirement remains in force before any normal release. English-language qualification does not imply pt-BR qualification, nor does language competence alone establish pedagogical or assessment-validity competence.
+
+**Outstanding owner input:** select the first experimental batch's language direction after deciding which target language Lucas can credibly review. This policy does not establish his qualifications or authorize normal release, public distribution, or personal-data synchronization. The closed-pilot route remains subject to V0-026 and other applicable safeguards.
