@@ -125,7 +125,7 @@ The build must fail closed if any required approval is absent, pending, rejected
 
 ## 8. Initial content and review strategy
 
-The initial content batch should remain deliberately small (planning estimate: 30–50 items, adjusted to reviewer capacity). Start with a coherent, narrow A1–A2 learning objective and include both language directions only where the review capacity supports them.
+The initial content batch should remain deliberately small (planning estimate: 30–50 items, adjusted to reviewer capacity). Start with a coherent, narrow A1–A2 learning objective and use only the approved en-US target direction for the first experimental batch: Brazilian Portuguese speakers learning American English (LLP-DEC-017). Do not include pt-BR-target content in that batch.
 
 Lucas authors. The project seeks one qualified English-language educator/teacher through his personal network, either volunteering or paid per batch. The person may review linguistic and pedagogical dimensions only for the language(s) and responsibilities supported by demonstrated competence. An English-qualified teacher is not automatically qualified to validate pt-BR. For bidirectional content, recruit a suitably qualified pt-BR reviewer as well, or keep the first reviewed batch within the language gates the available reviewer can genuinely cover. Additional qualified assessment expertise must be recruited when needed.
 
@@ -187,7 +187,7 @@ Under the owner-approved V0007-SELFREVIEW-APPROVED amendment to LLP-DEC-016:
 - Self-review does not count as independent qualified approval and cannot satisfy required linguistic, pedagogical or assessment-validity gates.
 - Versions with only self-review carry the **experimental** status. They may be considered only for a bounded, closed pilot with explicit learner disclosure and applicable pilot safeguards. They are not eligible for normal release, public launch or general distribution. Experimental status is not a passing gate or a waiver.
 - Any normal release requires passing, version-specific qualified review by someone other than the author for every applicable linguistic, pedagogical and assessment-validity gate, plus rights clearance and all other release checks.
-- The first experimental batch must cover only the language direction and target-language material Lucas can credibly review. Competence is assessed separately by language and gate. The actual direction remains undecided.
+- The first experimental batch must cover only the language direction and target-language material Lucas can credibly review. Competence is assessed separately by language and gate. The first experimental batch direction is decided by LLP-DEC-017: en-US target for Brazilian Portuguese speakers. Lucas's en-US linguistic competence and any gate-specific competence still need to be documented; this decision does not satisfy independent qualified-review gates.
 - A reviewer qualified for one target language is not presumed qualified for the other. Language competence alone does not establish pedagogy or assessment-validity competence.
 
 No content format, tool, implementation, publishing automation or normal release is authorized by this policy update. The bounded closed-pilot route remains subject to V0-026 and other applicable safeguards.
