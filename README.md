@@ -27,7 +27,9 @@ The long-term aim is a language-agnostic engine: new languages should be added a
 6. [Design-review-03 ticket specifications](docs/architecture/design-review-03-ticket-specifications.md) — proposed V0-001–V0-029 scopes, dependencies, gates and acceptance criteria; not implementation authorization.
 7. [Brazilian Portuguese and American English research review](docs/research/brazilian-portuguese-american-english-review.md) — targeted findings for both learning directions; not an approved syllabus or proof of effectiveness.
 8. [Open questions](docs/decisions/open-questions.md) — unresolved decisions and external prerequisites.
-9. [A1-01 draft item set](docs/pedagogy/a1-01-basic-personal-introductions-draft-items.md) — 36 experimental-batch draft items; not reviewed or release-eligible.
+9. [A1-01 draft item set — Revision 2](docs/pedagogy/a1-01-basic-personal-introductions-draft-items-v2.md) — 36 author-audited but still unapproved draft items.
+10. [A1-01 author-side quality audit](docs/pedagogy/a1-01-author-side-quality-audit.md) — per-item findings and outstanding independent-review gates.
+11. [A1-01 original draft — Revision 1](docs/pedagogy/a1-01-basic-personal-introductions-draft-items.md) — retained unchanged for provenance.
 
 ## Current decision baseline
 
@@ -47,7 +49,7 @@ These decisions establish design constraints; they do not authorize application 
 |---|---|
 | Vision | [product-vision](docs/vision/product-vision.md), [product-principles](docs/vision/product-principles.md), [target-learners](docs/vision/target-learners.md) |
 | Research | [research-overview](docs/research/research-overview.md), [learning-methods](docs/research/learning-methods.md), [assessment-and-evidence](docs/research/assessment-and-evidence.md), [Brazilian Portuguese and American English review](docs/research/brazilian-portuguese-american-english-review.md), [references](docs/research/references.md) |
-| Pedagogy | [learning-model](docs/pedagogy/learning-model.md), [proficiency-framework](docs/pedagogy/proficiency-framework.md), [curriculum-design](docs/pedagogy/curriculum-design.md), [language-specific-requirements](docs/pedagogy/language-specific-requirements.md), [A1-01 batch design](docs/pedagogy/a1-01-basic-personal-introductions-batch-design.md), [A1-01 draft items](docs/pedagogy/a1-01-basic-personal-introductions-draft-items.md) |
+| Pedagogy | [learning-model](docs/pedagogy/learning-model.md), [proficiency-framework](docs/pedagogy/proficiency-framework.md), [curriculum-design](docs/pedagogy/curriculum-design.md), [language-specific-requirements](docs/pedagogy/language-specific-requirements.md), [A1-01 batch design](docs/pedagogy/a1-01-basic-personal-introductions-batch-design.md), [A1-01 draft items — Revision 2](docs/pedagogy/a1-01-basic-personal-introductions-draft-items-v2.md) |
 | Architecture | [architecture-overview](docs/architecture/architecture-overview.md), [v0-plan-revision-2](docs/architecture/v0-plan-revision-2.md), [language-agnostic-design](docs/architecture/language-agnostic-design.md), [ai-integration-principles](docs/architecture/ai-integration-principles.md), [offline-first-requirements](docs/architecture/offline-first-requirements.md) |
 | Product | [requirements](docs/product/requirements.md), [user-experience](docs/product/user-experience.md), [roadmap](docs/product/roadmap.md) |
 | Decisions | [Decision register](docs/decisions/README.md), [open questions](docs/decisions/open-questions.md) |
