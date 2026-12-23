@@ -42,96 +42,19 @@ LLP-DEC-013/014 remain authoritative:
 - LLP-POWERSYNC-LOCAL-002 = Phase C local PostgreSQL + PowerSync + disposable API evaluation.
 - Phase B/C are independent approvals; neither approval authorizes the full Phase C acceptance suite.
 
-## Next task — LLP-POWERSYNC-LOCAL-002 retry (Phase C preflight)
+## LOCAL-002 execution result
 
-**REQUIRES A NEW EXPLICIT LUCAS APPROVAL. Do not execute before approval.**
+**PASS.** The corrected local stack is running. PostgreSQL, API placeholder and PowerSync reported healthy; Caddy is running and bound only to `127.0.0.1:8201`. The healthcheck emitted `LOCAL_HEALTHCHECK_PASS`.
 
-This retry covers only image pulls, Compose startup and health verification. It does not authorize the full Phase C acceptance suite.
+Final resources reported: four containers, three named volumes and one project network. The unrelated `open-webui` project was untouched. The current machine-specific port override is `LOCAL_HTTP_PORT=8201` in ignored `infra/local/.env`; Compose continues to default to 8080.
 
-### Environment and baseline
+No runner reports were written for LOCAL-003, LOCAL-002A or LOCAL-002. The result above is based on Lucas's relayed execution report. Do not infer missing command-level evidence or reconstruct it.
 
-Windows 10; Docker Desktop + WSL2 Ubuntu. Use the existing canonical checkout/distribution. Branch `design/v0-plan-revision-2`; shell Bash in WSL Ubuntu. No Git mutation or repository file writes.
+No cleanup is authorized. Preserve the current containers, volumes, network and .env. Do not change the port, restart/recreate services, or run additional acceptance tests without the corresponding approval.
 
-Expected branch HEAD must be the exact commit SHA Lucas approves for this retry. Compare local HEAD to that SHA before proceeding. Preserve pre-existing changes. Do not stash/reset/clean/checkout/pull.
+## Remaining Phase C work
 
-### Preconditions (read-only)
-
-From existing checkout root:
-```bash
-set -Eeuo pipefail
-git branch --show-current
-git rev-parse HEAD
-git status --short
-docker version
-docker compose version
-test -s infra/local/.env
-test "$(stat -c '%a' infra/local/.env)" = "600"
-```
-
-Do not display, cat, upload, paste, hash, or report secret values. Do not rerun `create-env.sh`; the existing .env is intentional and must be preserved. If it is missing or its mode is not exactly 600, stop and report. Do not overwrite or regenerate it.
-
-Run read-only resource checks:
-```bash
-docker compose --env-file infra/local/.env -f infra/local/compose.yaml ps --all
-docker volume ls --filter label=com.docker.compose.project=language-learning-platform-local
-docker network ls --filter label=com.docker.compose.project=language-learning-platform-local
-```
-Expected: no containers, volumes or network for this Compose project. If any are listed, stop and report names; do not inspect contents or remove/reuse them. Do not touch unrelated projects, especially `open-webui`.
-
-### Step 1 — Compose validation (no services started)
-
-From repository root:
-```bash
-docker compose --env-file infra/local/.env -f infra/local/compose.yaml config --quiet
-```
-Expected exit code 0.
-
-### Step 2 — pull images (network side effect)
-
-```bash
-docker compose --env-file infra/local/.env -f infra/local/compose.yaml pull postgres api powersync proxy
-```
-Expected all four explicit tags pulled, including `journeyapps/powersync-service:1.32.2-next`. Record image IDs/digests in runner report only; don't change repository tags or add digest pins.
-
-### Step 3 — start services (creates local resources)
-
-```bash
-docker compose --env-file infra/local/.env -f infra/local/compose.yaml up -d --no-build
-```
-Expected four services, one bridge network, three named volumes (`postgres_data`, `caddy_data`, `caddy_config`), two DBs and synthetic fixture. Only Caddy publishes `127.0.0.1:<LOCAL_HTTP_PORT>->80/tcp`.
-
-### Step 4 — health verification
-
-```bash
-docker compose --env-file infra/local/.env -f infra/local/compose.yaml ps
-bash infra/local/scripts/healthcheck.sh
-docker compose --env-file infra/local/.env -f infra/local/compose.yaml logs --no-color --tail 100 postgres powersync api proxy
-```
-Expected PostgreSQL, API placeholder and PowerSync healthy; Caddy running; API and PowerSync liveness HTTP 200; marker `LOCAL_HEALTHCHECK_PASS`.
-
-### Execution controls
-
-- Overall timeout: 600 seconds.
-- Expected exit code: 0 for every command; any non-zero exit stops the task.
-- Automatic retries: none.
-- Continue after failure: no.
-- Preserve all created state for diagnosis; no automatic cleanup.
-
-### Side effects
-
-Download four images; create one bridge network and three volumes; initialize two local DBs and synthetic table/publication; start four local containers; bind proxy only to `127.0.0.1:8201` on the current machine (`8080` remains the Compose default). No Git changes, LAN/public port, firewall/router, cloud, CI, browser automation or real learner data.
-
-### Stop conditions
-
-Stop on precondition mismatch, missing/insecure .env, existing project resources, command failure, unexpected binding, health failure or config error. Preserve all state. No retries, repair, file edits, volume deletion, down -v, prune or Git mutation. Report exact command/output/exit code, branch/HEAD and status.
-
-### Cleanup
-
-Not included. Stopping/removing containers, networks or volumes needs separate approval. Never delete named volumes in this task.
-
-## After preflight
-
-Full Phase C is not ready: API is health-only and JWKS issuer is OPEN. A later task must implement/approve synthetic JWT issuance and disposable write API, then specify retry/idempotency/rejection, principal isolation, two-device convergence, restart and schema-evolution tests from LLP-POWERSYNC-ACCEPT-001.
+The current stack is only a local infrastructure baseline. The API remains a health-only placeholder and the configured JWKS issuer is unresolved. Full Phase C acceptance remains gated on the disposable authenticated API/JWT design and the separately specified acceptance suite. OQ-013 and OQ-014 remain open; hosting provider choice remains Lucas's decision.
 
 ## Phase B — LLP-POWERSYNC-LOCAL-001
 
