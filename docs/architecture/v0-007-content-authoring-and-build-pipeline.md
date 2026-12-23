@@ -204,3 +204,10 @@ Lucas may author and internally self-review his own material, with author confli
 The proposed first objective is a short, predictable basic-personal-introductions exchange for pt-BR-speaking adult learners, with en-US as the sole target. The proposed batch planning target is 36 items, within the 30–50 range, distributed across model exchanges, comprehension, phrase retrieval, controlled construction, and integrated mini-dialogues. The exact composition may be reduced to preserve quality and reviewer capacity. This is a design proposal, not content approval or pilot authorization.
 
 Before relying on Lucas's self-review for en-US naturalness and usage, obtain a factual account of his English acquisition/use and variety exposure. Pedagogical and assessment-validity competence remain unestablished. Independent review, rights clearance, research audit, and operational safeguards remain prerequisites for normal release.
+
+
+## 18. A1-01 first-batch design
+
+The detailed first-batch blueprint is recorded in [A1-01 — Basic Personal Introductions](../pedagogy/a1-01-basic-personal-introductions-batch-design.md). It defines one narrow A1-oriented communicative objective and a 36-item planning blueprint across model exchanges, comprehension, phrase retrieval, controlled construction and integrated mini-dialogues.
+
+Lucas reports informal English exposure through the internet and media (“Internet, movies, series, songs, books...”), but did not identify a variety. No en-US background is inferred. The target remains en-US by LLP-DEC-017; variety-specific linguistic judgments require qualified review. The blueprint is draft design only and does not approve content, waive independent review, clear rights, or authorize a pilot or release.
