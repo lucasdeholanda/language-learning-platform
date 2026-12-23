@@ -715,3 +715,12 @@ LLP-DEC-016 now includes the owner-approved V0007-SELFREVIEW-APPROVED amendment:
 - The external-review requirement remains in force before any normal release. English-language qualification does not imply pt-BR qualification, nor does language competence alone establish pedagogical or assessment-validity competence.
 
 **Outstanding owner input:** select the first experimental batch's language direction after deciding which target language Lucas can credibly review. This policy does not establish his qualifications or authorize normal release, public distribution, or personal-data synchronization. The closed-pilot route remains subject to V0-026 and other applicable safeguards.
+
+
+## 17. V0-007 initial author competence and first batch
+
+LLP-V0-007-QUALIFICATION-001 is documented in [v0-007-initial-author-competence-and-batch](v0-007-initial-author-competence-and-batch.md). Lucas self-reports fluent English and informal teaching experience, with no formal teacher training; no certificates or standardized scores were mentioned. No formal pedagogical or language-assessment qualification is established. His specific en-US variety competence still needs a factual basis; fluency alone is not sufficient evidence.
+
+The proposed first objective is a brief, predictable basic-personal-introductions exchange for pt-BR-speaking adults learning en-US. A 36-item planning target is proposed within the approved 30–50 range, with a mix of contextual models, comprehension, phrase retrieval, controlled production, and integrated mini-dialogues. This is a bounded content proposal, not a CEFR-level certification, validated curriculum claim, content approval, implementation authorization, or pilot authorization.
+
+Self-review remains internal and cannot satisfy independent linguistic, pedagogical, or assessment-validity gates. Self-reviewed-only material remains subject to the closed-pilot boundary and safeguards in LLP-DEC-016/V0-026. Independent review and all other V0-005/V0-007 prerequisites remain mandatory for normal release.
