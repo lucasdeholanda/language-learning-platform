@@ -3,7 +3,6 @@
 **Revision lineage:** Revision 2 supersedes the authoring text of the first draft at `a1-01-basic-personal-introductions-draft-items.md`; it does not approve content or create release eligibility. The first draft is retained unchanged for provenance.
 **Author-side audit:** [V0007 author-side quality audit](a1-01-author-side-quality-audit.md)
 
-# A1-01 — Basic Personal Introductions: Draft Item Set
 
 **Work item:** V0007-DRAFT-ITEMS / V0007-AUDIT-GO  
 **Status:** Unapproved content drafts — not cleared for release or pilot  
