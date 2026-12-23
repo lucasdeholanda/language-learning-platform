@@ -18,6 +18,7 @@ This directory is the canonical register of approved decisions. Unresolved quest
 | [LLP-DEC-012](architecture-contracts-and-boundaries.md) | Domain contracts and architecture boundaries | Approved; hard dependencies retained |
 | [LLP-DEC-013](powersync-acceptance-evaluation-authorization.md) | Bounded PowerSync acceptance evaluation | Authorized; local execution separately gated |
 | [LLP-DEC-014](architecture-contract-approvals.md) | Evidence, applicability, content-governance, package-manager and browser-matrix approvals | Approved; execution gates retained |
+| [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md) | Initial content governance and V0-007 boundaries | Approved; reviewer and rights prerequisites remain |
 
 ## Status discipline
 
