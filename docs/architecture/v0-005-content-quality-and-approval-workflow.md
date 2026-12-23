@@ -1,15 +1,15 @@
 # V0-005 — Content Quality and Approval Workflow
 
 Work item: LLP-ARCH-018 — V0-005 content review workflow proposal
-Status: **Approved governance baseline — not operational until roles, rights and release authority are confirmed**
+Status: **Approved governance baseline — policy decisions recorded; not operational until reviewer recruitment, rights clearance and operational controls are confirmed**
 Ticket: V0-005 · Date: 22/12/2026
-Related: LLP-DEC-009, LLP-DEC-012, LLP-DEC-014; V0-003D; V0-007; OQ-008/OQ-009/OQ-011/OQ-012
+Related: LLP-DEC-009, LLP-DEC-012, LLP-DEC-014, LLP-DEC-016; V0-003D; V0-007; OQ-008/OQ-009/OQ-011/OQ-012/OQ-014
 
 ## 1. Purpose and boundary
 
 Define an auditable content lifecycle that keeps schema validity, linguistic quality, pedagogical suitability, assessment validity and rights clearance as distinct approval gates. This proposal operationalizes the gate structure in LLP-DEC-009 and the immutable review records required by V0-003D.
 
-This document does not name or assume any reviewer, assert that reviewers are available, approve any existing content, select source material or licensing, select an authoring tool/format, or authorize publication. Lucas approved this workflow as a governance baseline on 22/12/2026 under [LLP-DEC-014](../decisions/architecture-contract-approvals.md). It is not operational until qualified reviewers and their availability, rights clearance, and release authority are confirmed. OQ-008, OQ-009, OQ-011 and OQ-012 remain open.
+This document does not name or assume that any reviewer has been recruited or is available, approve any existing content, clear any source/license, select an authoring tool/format, or authorize publication. Lucas approved this workflow as a governance baseline under [LLP-DEC-014](../decisions/architecture-contract-approvals.md), then approved the initial operating policy under [LLP-DEC-016](../decisions/LLP-DEC-016-content-governance-for-v0-007.md). Lucas is the initial author and sole release authority; the project will seek one qualified English-language educator/teacher, volunteer or paid per batch. The reviewer may cover only gates supported by demonstrated qualifications, with separate records per gate. Friends/girlfriend are pilot learners, not presumed reviewers. The workflow is not operational until an actual reviewer and availability are confirmed, each source/asset has rights clearance, and reviewer-record access/retention and dispute handling are documented. OQ-008, OQ-009 and OQ-011 remain partially resolved; OQ-012 is resolved for initial varieties; OQ-014 remains open for learner privacy/legal requirements.
 
 ## 2. Required principles
 
@@ -97,13 +97,13 @@ Do not store unnecessary reviewer personal data; OQ-014 applies to identity and 
 
 ## 9. Availability and governance constraints
 
-Before V0-007 or content production commitments:
-- identify actual candidate reviewers and confirm their qualifications, availability, capacity and compensation/arrangement where relevant;
+Before V0-007 implementation or content release/production commitments:
+- identify and recruit an actual reviewer; confirm qualifications, availability, capacity and compensation/arrangement where relevant;
 - establish who can authorize release and who can resolve disputes;
 - establish permitted content sources and licensing under OQ-009;
 - establish target pt-BR/en-US varieties and coverage under OQ-012;
 - complete research/linguistic validation requirements under OQ-011;
-- define review-record privacy/retention under OQ-014.
+- document reviewer-record access and retention using the minimum-data policy in LLP-DEC-016; learner-data privacy/retention remains separately open under OQ-014.
 
 These are external/owner prerequisites, not assumptions this proposal can close.
 
@@ -113,8 +113,8 @@ These are external/owner prerequisites, not assumptions this proposal can close.
 - V0-003B requires exact assessment/rubric provenance and prohibits unsupported evidence.
 - V0-004 defines evidence quality, correction and invalidation after defects are found.
 - V0-007 may prototype an authoring/build pipeline only after review roles, rights and approval workflow are sufficiently resolved.
-- OQ-008/OQ-009/OQ-011/OQ-012/OQ-014 remain open.
+- OQ-008/OQ-009/OQ-011 remain partially resolved with operational prerequisites open; OQ-012 is resolved for the initial target varieties; OQ-014 remains open for learner-data privacy/legal requirements.
 
 ## 11. Status
 
-Architecture review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approval is required for the workflow baseline; reviewer availability, rights and release authority remain separate owner/external gates. Gate categories are already approved by LLP-DEC-009; this document does not claim the workflow is fully operational. V0-007 remains blocked until qualified reviewer availability, source rights and the required owner gates are resolved. No content is approved or published by this document.
+Architecture review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approved the governance baseline under LLP-DEC-014 and initial policy decisions under LLP-DEC-016. Gate categories are already approved by LLP-DEC-009. The initial release authority is Lucas, but this does not waive any gate. This document does not claim the workflow is operational. V0-007 implementation and content release remain blocked until qualified reviewer availability, source/asset rights, bounded research validation and reviewer-record controls are resolved. No content is approved or published by this document.
