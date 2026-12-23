@@ -1146,34 +1146,34 @@ C. “Where are you from?”
 
 Complete the conversation using the options.
 
-> Maya: Hi!  
+> Maya: Hi! What's your name?  
 > Leo: _____  
-> Maya: What's your name?  
+> Maya: I'm Maya. Nice to meet you.  
 > Leo: _____
 
 **Options**
-1. “I'm Leo.”  
-2. “Hello!”
+1. “Hello! I'm Leo.”  
+2. “Nice to meet you, too.”
 
 **Intended answer / key**
-- First blank: “Hello!”
-- Second blank: “I'm Leo.”
+- First blank: “Hello! I'm Leo.”
+- Second blank: “Nice to meet you, too.”
 
 **Accepted alternatives**
-- “Hi!” or “Hello!” may be accepted in the first blank if the dialogue is adjusted to avoid unnecessary repetition; as written, “Hello!” is the keyed option.
-- “My name is Leo” may be accepted in the second blank if included as an alternate answer.
+- “Hi! I'm Leo” or “My name is Leo” may be accepted in the first blank if the wording is adjusted consistently.
+- “You too” may be natural in some contexts but is not part of the current taught inventory; require reviewer approval before accepting it.
 
 **Feedback**
-- Correct: “The first blank is a greeting. The second gives Leo's name.”
-- Incorrect: “Use a greeting after Maya says ‘Hi’, then answer the name question with Leo's name.”
+- Correct: “Leo answers the name question, then responds politely to Maya's first-meeting phrase.”
+- Incorrect: “First, Leo gives his name. Then he responds to ‘Nice to meet you’ with a polite phrase.”
 
 **Provenance**
 - Original project-written dialogue and options; fictional names.
 - Derived from blueprint A1-01-031.
 
 **Reviewer notes — open**
-- The exchange currently has Maya greeting Leo and then asking his name, with Leo's greeting response placed before the question. Confirm the sequencing sounds natural; consider adding a speaker response such as “Hi!” and retaining a simple greeting.
-- Check whether two turns from Maya in sequence are plausible in this context.
+- Confirm the two-turn greeting/name sequence and reciprocal first-meeting response are natural and appropriately scaffolded for the target level.
+- Check whether the first answer should use a single greeting or simply “I'm Leo” to avoid overloading the turn.
 
 #### A1-01-032 — Complete an origin exchange
 
@@ -1293,9 +1293,11 @@ Complete the dialogue by choosing one option for each blank.
 
 > Maya: _____  
 > Leo: Hi! I'm Leo.  
-> Maya: I'm Maya. Nice to meet you. Where are you from?  
+> Maya: I'm Maya. Nice to meet you.  
+> Leo: Nice to meet you, too.  
+> Maya: Where are you from?  
 > Leo: _____  
-> Maya: Nice to meet you, Leo. Goodbye!  
+> Maya: Goodbye!  
 > Leo: _____
 
 **Options**
@@ -1309,22 +1311,22 @@ C. “Bye!”
 - Third blank: C. “Bye!”
 
 **Accepted alternatives**
-- First blank: “Hi!” may be accepted if the next line is revised to avoid a repetitive “Hi! Hi!” exchange.
+- First blank: “Hi!” may be accepted if the following greeting is adjusted to avoid an unnecessary repetition.
 - Second blank: “I am from Brazil.”
 - Third blank: “Goodbye” may be accepted, subject to reviewer confirmation of register and context.
 - The dialogue should not be scored as requiring exactly the model wording if a semantically and pragmatically valid alternative is provided.
 
 **Feedback**
-- Correct: “The dialogue begins with a greeting, gives Leo's origin, and ends with a closing.”
-- Incorrect: “Use a greeting first, then answer ‘Where are you from?’ with the origin, and finish with a closing.”
+- Correct: “The dialogue begins with a greeting, exchanges names politely, asks about origin, and ends with a closing.”
+- Incorrect: “Follow the conversation in order: greeting, names, origin, and closing.”
 
 **Provenance**
 - Original project-written dialogue and options; fictional Maya and Leo.
 - Derived from blueprint A1-01-035.
 
 **Reviewer notes — open**
-- The sequence includes “Nice to meet you” after Maya has already introduced herself; check whether the placement is natural and whether Leo should respond with “Nice to meet you, too” before the origin question.
-- Review the full exchange for turn-taking and avoid teaching a mechanically assembled dialogue.
+- Confirm the complete dialogue sounds natural in contemporary en-US and is not too long for this integrated beginner task.
+- Check the transition from the reciprocal first-meeting phrase to the origin question.
 - Check whether “Goodbye” is too formal relative to “Bye” in this context.
 
 #### A1-01-036 — Build a dialogue from a fictional profile
