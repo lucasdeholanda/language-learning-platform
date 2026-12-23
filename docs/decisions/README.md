@@ -19,6 +19,7 @@ This directory is the canonical register of approved decisions. Unresolved quest
 | [LLP-DEC-013](powersync-acceptance-evaluation-authorization.md) | Bounded PowerSync acceptance evaluation | Authorized; local execution separately gated |
 | [LLP-DEC-014](architecture-contract-approvals.md) | Evidence, applicability, content-governance, package-manager and browser-matrix approvals | Approved; execution gates retained |
 | [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md) | Initial content governance, self-review limits and V0-007 boundaries | Approved; external review and rights prerequisites remain |
+| [LLP-DEC-017](LLP-DEC-017-first-experimental-batch-en-us.md) | First experimental batch: en-US target | Approved; competence evidence and pilot safeguards remain |
 
 ## Status discipline
 
