@@ -127,7 +127,7 @@ The build must fail closed if any required approval is absent, pending, rejected
 
 The initial content batch should remain deliberately small (planning estimate: 30–50 items, adjusted to reviewer capacity). Start with a coherent, narrow A1–A2 learning objective and include both language directions only where the review capacity supports them.
 
-Lucas authors. The project seeks one qualified English-language educator/teacher through his personal network, either volunteering or paid per batch. The person may review linguistic and pedagogical dimensions only within demonstrated competence. Additional qualified assessment or language expertise must be recruited when needed.
+Lucas authors. The project seeks one qualified English-language educator/teacher through his personal network, either volunteering or paid per batch. The person may review linguistic and pedagogical dimensions only for the language(s) and responsibilities supported by demonstrated competence. An English-qualified teacher is not automatically qualified to validate pt-BR. For bidirectional content, recruit a suitably qualified pt-BR reviewer as well, or keep the first reviewed batch within the language gates the available reviewer can genuinely cover. Additional qualified assessment expertise must be recruited when needed.
 
 The girlfriend and friends can provide usability, clarity and feasibility feedback as pilot learners. They are not treated as qualified language/pedagogy/assessment reviewers by virtue of being learners or friends. Their feedback does not satisfy approval gates or establish efficacy.
 
@@ -141,8 +141,8 @@ Use contemporary, broadly understood en-US and pt-BR. Record meaningful regional
 
 Implementation of the authoring/build pipeline and operational use of V0-005 remain blocked until:
 
-- at least one actual reviewer is identified and qualifications, availability, capacity and arrangement are confirmed;
-- review responsibilities are mapped to demonstrated qualifications, including assessment validity where applicable;
+- the actual reviewer(s) are identified and their language-specific qualifications, availability, capacity and arrangement are confirmed;
+- review responsibilities are mapped to demonstrated qualifications for each target language, including assessment validity where applicable;
 - source/asset rights are verified for the actual initial content set;
 - the bounded research audit and qualified review requirements for the initial scope are completed;
 - reviewer-record access and retention details are documented;
