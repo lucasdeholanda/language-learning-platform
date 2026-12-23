@@ -206,6 +206,10 @@ The proposed first objective is a short, predictable basic-personal-introduction
 Lucas's self-reported mixed but predominantly American exposure is now documented and may inform internal self-review. It does not replace qualified review of en-US naturalness, usage, register, variants or answer validity. Pedagogical and assessment-validity competence remain unestablished. Independent review, rights clearance, research audit, and operational safeguards remain prerequisites for normal release.
 
 
+
+
+The 36 blueprint items have been expanded into a human-reviewable draft set at [A1-01 — Basic Personal Introductions: Draft Item Set](../pedagogy/a1-01-basic-personal-introductions-draft-items.md). It includes prompts, stimuli, intended keys, candidate accepted alternatives, feedback, batch-level provenance/AI-assistance disclosure and item-level reviewer notes. The drafts are explicitly unapproved; independent qualified linguistic, pedagogical and assessment review, per-item rights clearance, technical validation and exact-version records remain outstanding. Drafting does not authorize pilot or release.
+
 ## 18. A1-01 first-batch design
 
 The detailed first-batch blueprint is recorded in [A1-01 — Basic Personal Introductions](../pedagogy/a1-01-basic-personal-introductions-batch-design.md). It defines one narrow A1-oriented communicative objective and a 36-item planning blueprint across model exchanges, comprehension, phrase retrieval, controlled construction and integrated mini-dialogues.
