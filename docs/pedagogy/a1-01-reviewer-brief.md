@@ -155,3 +155,12 @@ Compensation or volunteering is to be agreed directly with Lucas before work beg
 ## 8. Project contact and return
 
 Lucas is the project owner and will coordinate the engagement and provide the packet. Return the completed review record and findings to Lucas through the channel he specifies. The project will acknowledge receipt and decide how to address proposed revisions. A reviewer recommendation is not itself release authorization.
+
+## 9. Suggested outreach message for Lucas
+
+> Hi! I'm preparing the first review of a small set of beginner American English learning materials for Brazilian Portuguese-speaking adults. Would you be interested in reviewing a 36-item draft batch?
+>
+> The review would focus on en-US language naturalness and usage, beginner-level pedagogy, and/or assessment quality, depending on your experience. The estimated total effort is about 5–7 hours for someone qualified to cover all three areas; a narrower review is also useful. The material is an unpublished, unapproved draft and would not be used with learners based on this review alone.
+>
+> I can share a short brief, the exact versioned packet, and discuss whether a volunteer or paid per-batch arrangement makes sense. No commitment is assumed. Would this be something you'd consider?
+
