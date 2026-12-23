@@ -22,8 +22,8 @@ The following statements are based on Lucas's own descriptions:
 | English speaking ability | Lucas describes himself as a fluent English speaker. | Self-reported fluency only. No independent proficiency assessment, CEFR level, certificate, or test score is documented. |
 | Informal teaching | Lucas says, “I get around” as a teacher. | Informal teaching experience is reported, but its duration, setting, audience, methods, and outcomes are unspecified. |
 | Formal teacher training | Lucas reports no formal training. | No formal teaching qualification is established. |
-| English acquisition and exposure | Lucas's verbatim answer about how he acquired and used English was: “Internet, movies, series, songs, books...” | Record as self-reported informal acquisition/exposure through media and the internet. He did not mention formal study, work use, or immersion; this record does not infer whether any such experience occurred. |
-| English variety exposure | Lucas did not name a variety (US, UK, or another). | No specific variety familiarity, including en-US, is established. Do not infer an American-English background from the project's selected target variety. |
+| English acquisition and exposure | Lucas's initial verbatim answer about how he acquired and used English was: “Internet, movies, series, songs, books...” He later clarified that his English variety is “all over the place, but vastly american,” acquired from the internet and mostly American series, films and songs. | Record as self-reported informal acquisition/exposure through internet content and media. The later clarification specifies predominantly American, but mixed, exposure. |
+| English variety exposure | Lucas describes his English variety exposure as mixed but predominantly American (“all over the place, but vastly american”). He attributes this mainly to internet content and mostly American series, films and songs. | This is relevant self-reported exposure and supports retaining en-US as a sensible narrow target for the first batch. It is not an independently verified en-US competence level, proof of mastery of US usage/register/variation, or a qualification to approve content. Variety-sensitive judgments remain subject to qualified review. |
 | Certificates / standardized scores | None were mentioned. | No certificate, test score, or externally assessed level may be claimed. |
 | Pedagogical design / curriculum development | No specific training, credentials, or prior outcomes were supplied. | Competence is not established by the available evidence. |
 | Language assessment / test design | No specific training, credentials, or prior outcomes were supplied. | Competence is not established by the available evidence. |
@@ -96,11 +96,9 @@ For each item/version, retain the V0-003D/V0-007 requirements: stable identity, 
 
 ## 7. Remaining evidence and prerequisites
 
-The acquisition/use question is answered to the extent Lucas supplied information: he reports informal exposure through “Internet, movies, series, songs, books...” He did not name an English variety or mention formal study, work use, or immersion. No further input is needed to define the learning objective or prepare a conservative first-batch design.
+The acquisition/use and variety questions are answered to the extent Lucas supplied information. He reports informal exposure through internet content and media, initially listing “Internet, movies, series, songs, books...” He subsequently clarified: “my English variety is all over the place, but vastly american, since I got it from the internet and mostly american series, films and songs”. Record this as **mixed exposure, predominantly American**, acquired informally from internet content, series, films and songs.
 
-However, before treating Lucas's self-review as evidence of en-US-specific naturalness and usage, ask one focused follow-up:
-**“Of the English you encounter through the internet, movies, series, songs and books, which variety do you believe you hear/read most often—American, British, a mixture, or something else? What makes you think so?”**
-A “mixture” or “not sure” answer is valid. Do not pressure him to select American English. If his answer does not substantiate substantial en-US exposure, keep en-US-specific naturalness, idiom, register and variant judgments pending an independent qualified reviewer. This is a factual self-assessment, not a request to invent a credential or assign a CEFR level.
+This self-report is a useful basis for choosing en-US as the first batch's target and may inform Lucas's internal self-review. It is not an independently verified en-US competence level, certificate, CEFR rating, teaching qualification, or evidence of pedagogical or assessment-validity competence. It does not establish command of all US regional, social, pragmatic or register variation. Keep en-US-specific naturalness, usage, register, variant and answer-validity judgments subject to qualified independent review. No further variety follow-up is needed for the current design.
 
 Still required for any normal release: independent qualified review by someone other than the author for every applicable gate; separate pedagogical and assessment-validity competence; source/asset rights clearance; the bounded research audit; reviewer access/retention controls; and all other V0-005/V0-007 requirements. Learner-data synchronization remains unauthorized pending OQ-014.
 
@@ -109,7 +107,8 @@ Still required for any normal release: independent qualified review by someone o
 - Competence statements recorded without inflation: **complete, provisional on self-report**.
 - First objective and batch composition: **designed in the companion A1-01 batch blueprint; content remains draft pending review**.
 - English acquisition/exposure: **recorded as self-reported informal media/internet exposure**.
-- en-US-specific variety basis: **not established; external review required for variety-specific judgments**.
+- en-US exposure: **self-reported mixed exposure, predominantly American; useful for scope selection but not a verified competence level**.
+- en-US-specific naturalness, usage, register and variant approval: **qualified independent review required**.
 - Pedagogical and assessment-validity qualification: **not established**.
 - Independent reviewer recruitment and operational review workflow: **outstanding**.
 - Content authoring, tool implementation, release, and pilot execution: **not authorized by this record**.
