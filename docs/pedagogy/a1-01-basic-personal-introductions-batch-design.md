@@ -40,7 +40,7 @@ This self-report makes en-US a reasonable and coherent target for this first bat
 - Use en-US as the target variety, while keeping all target-language content in draft status.
 - Lucas may use his reported predominantly American exposure to inform internal self-review, but must flag uncertainty rather than treating familiarity as proof.
 - A qualified en-US reviewer must check every target-language item for naturalness, meaning, register, usage, accepted variants and answer validity before normal release.
-- The reviewer should pay particular attention to the US-usage checklist in Section 9, including contractions, conventional first-meeting language, question phrasing, residence/origin distinctions, language expressions, closings and context-sensitive alternatives.
+- The reviewer should pay particular attention to the US-usage checklist in Section 10, including contractions, conventional first-meeting language, question phrasing, residence/origin distinctions, language expressions, closings and context-sensitive alternatives.
 - If the project considers the self-reviewed-only closed-pilot route, it remains subject to LLP-DEC-016 and V0-026; this document does not authorize that pilot.
 - Avoid idioms and regional expressions. Where alternatives exist, record accepted answers rather than marking legitimate variants wrong.
 
@@ -177,7 +177,7 @@ The same person may cover multiple gates only where each relevant qualification 
 
 For any closed experimental pilot using self-reviewed-only content, the separate V0-026 safeguards and explicit learner disclosure apply. This design document does not authorize a pilot, collection/synchronization of personal learner data, or public distribution.
 
-## 9. US-usage review checklist
+## 10. US-usage review checklist
 
 The following are explicit review prompts, not claims that the listed forms are uniquely American or automatically correct in every context. The qualified reviewer should confirm whether each expression is natural and suitable for the intended en-US context, identify meaningful alternatives, and prevent the answer key from treating a legitimate variant as wrong.
 
@@ -196,7 +196,7 @@ The following are explicit review prompts, not claims that the listed forms are 
 
 Do not label an expression “American-only” merely because it is included in an en-US curriculum. The task is to validate suitability for the chosen target variety and audience, not to manufacture differences from other English varieties.
 
-## 10. Batch completion criteria
+## 11. Batch completion criteria
 
 The batch design is ready for content authoring when:
 - the objective and item blueprint are accepted as a coherent bounded scope;
@@ -208,7 +208,7 @@ The batch design is ready for content authoring when:
 
 A 36-item count is a planning target only. Reduce or split the batch if review capacity or quality requires it. Do not fill the count with redundant or weak items.
 
-## 11. Current status
+## 12. Current status
 
 - Objective and 36-item blueprint: **designed, draft**.
 - Target variety: **en-US selected by project decision; Lucas reports mixed exposure, predominantly American**.
