@@ -118,3 +118,16 @@ These are external/owner prerequisites, not assumptions this proposal can close.
 ## 11. Status
 
 Architecture review is recorded in [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md): PASS WITH CONDITIONS. Lucas approved the governance baseline under LLP-DEC-014 and initial policy decisions under LLP-DEC-016. Gate categories are already approved by LLP-DEC-009. The initial release authority is Lucas, but this does not waive any gate. This document does not claim the workflow is operational. V0-007 implementation and content release remain blocked until qualified reviewer availability, source/asset rights, bounded research validation and reviewer-record controls are resolved. No content is approved or published by this document.
+
+## 12. Self-review and experimental pilot amendment (V0007-SELFREVIEW-APPROVED)
+
+Lucas approved the following policy on 22/12/2026:
+
+- Lucas may author and perform internal self-review. Each record must disclose that Lucas is both author and self-reviewer and identify the checks actually performed.
+- Self-review is not independent qualified review and cannot pass or replace a required linguistic, pedagogical or assessment-validity gate. Do not label it as qualified approval.
+- A content version with only self-review is **experimental**. It may be considered only for a bounded, closed pilot with clear learner disclosure that it has not received independent qualified review. Pilot observations support usability/feasibility findings only, not efficacy claims. The pilot must separately satisfy applicable privacy, consent, accessibility and operational safeguards.
+- Experimental status is not a normal release, not a release-gate pass, and not permission for public launch or general distribution. Normal release remains blocked until every applicable qualified gate has a passing, version-specific record from a qualified reviewer other than the author, and rights and all other release requirements pass.
+- The initial experimental batch must be restricted to the language direction and target-language material Lucas can credibly review. Assess competence separately by target language and by gate. No direction is selected by this policy amendment.
+- The eventual external reviewer must have demonstrated qualifications for each gate and language they cover. An English-qualified reviewer is not automatically qualified for pt-BR; pedagogical and assessment-validity competence must also be evidenced where those gates apply.
+
+This amendment does not establish Lucas's qualifications, recruit an external reviewer, clear sources/assets, or authorize a public/normal release. A closed pilot remains subject to its own safeguards and does not authorize personal-data synchronization.
