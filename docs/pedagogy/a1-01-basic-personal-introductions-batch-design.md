@@ -208,9 +208,14 @@ The batch design is ready for content authoring when:
 
 A 36-item count is a planning target only. Reduce or split the batch if review capacity or quality requires it. Do not fill the count with redundant or weak items.
 
-## 12. Current status
+## 12. Draft item set
 
-- Objective and 36-item blueprint: **designed, draft**.
+The 36 blueprint IDs have now been expanded into human-reviewable draft prompts, stimuli, intended answer keys, candidate accepted alternatives, feedback, provenance and item-level reviewer notes in [A1-01 — Basic Personal Introductions: Draft Item Set](a1-01-basic-personal-introductions-draft-items.md). These are unapproved drafts only. The item set records AI assistance and known draft defects; no independent review or rights clearance is claimed.
+
+## 13. Current status
+
+- Objective and 36-item blueprint: **designed**.
+- 36 learner-facing draft items: **drafted for human review; unapproved and not release-eligible**.
 - Target variety: **en-US selected by project decision; Lucas reports mixed exposure, predominantly American**.
 - Lucas's English acquisition background: **self-reported informal exposure through internet content, series, films and songs; this is not a verified en-US competence level**.
 - US-usage review: **explicit item-level checklist added; qualified en-US review remains outstanding**.
