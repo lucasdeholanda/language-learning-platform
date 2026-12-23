@@ -1,0 +1,180 @@
+# V0-007 — Content Authoring and Build Pipeline Specification
+
+Work item: LLP-V0-007-READINESS-001 — Content authoring and build pipeline readiness
+Status: **Design specification — implementation blocked by explicit prerequisites**
+Date: 22/12/2026
+Decision basis: LLP-DEC-009, LLP-DEC-016
+Related: V0-003D, V0-005, V0-025; OQ-008/OQ-009/OQ-011/OQ-012/OQ-014
+
+## 1. Purpose
+
+Specify the smallest dependable workflow for creating, validating, reviewing, versioning and assembling the initial language-learning content. The initial operating context is a small, owner-led project for adult learners studying Brazilian Portuguese and American English, beginning with A1–A2 material.
+
+The pipeline's first responsibility is not authoring convenience or volume. It is to prevent structurally invalid, linguistically unreviewed, pedagogically unsuitable, invalidly assessed or uncleared material from entering a release.
+
+This document is a specification only. It does not implement a tool, choose a final serialization format or authoring framework, approve any content, clear any source, or authorize publication.
+
+## 2. Initial scope and non-goals
+
+### In scope
+
+- Lucas as initial author and content maintainer.
+- Small batches, initially planned around 30–50 items, subject to reviewer capacity.
+- Original content as the default source strategy.
+- Initial language configurations: en-US and pt-BR, with broadly understood contemporary usage and legitimate variants recorded.
+- Explicit content identity, immutable versions, provenance and review history.
+- Separate validation gates and a deterministic release-manifest build.
+- Manual release authorization by Lucas.
+
+### Out of scope
+
+- A visual authoring CMS, collaborative editorial platform or public contribution workflow.
+- Bulk content generation or bulk import.
+- Automatic publishing, automatic approval or AI-as-reviewer.
+- Copying dictionary, textbook, corpus or media content without verified rights.
+- Audio production beyond content metadata/asset provenance needed by the content contract.
+- Application runtime integration, hosting, deployment, learner accounts or synchronization.
+- Any claim that the initial curriculum is comprehensive, scientifically proven or CEFR-certified.
+
+## 3. Authoring and content model requirements
+
+The authoring representation must be human-reviewable, diff-friendly, deterministic to validate and capable of expressing the approved V0-003D contract. The final format/tool choice is deliberately deferred until the implementation proposal and prerequisites are reviewed.
+
+Every logical content item must have:
+
+- a stable logical content ID;
+- one or more immutable content-version IDs;
+- content type and learning objective;
+- target direction and language variety (en-US, pt-BR, or an explicitly justified cross-language configuration);
+- declared learner level/scope, initially A1–A2 where applicable;
+- content body and structured answer/key/rubric data where relevant;
+- source and author provenance;
+- transformation lineage for adapted or AI-assisted material;
+- dependency references to exact versions (for example prompt, answer key, rubric, text and audio);
+- schema/contract version;
+- review and validation status for the exact version;
+- limitations, accepted variants and notes needed to avoid false generalizations.
+
+A meaning-changing edit creates a new immutable version. A correction must never silently rewrite the content used by historical learner attempts.
+
+## 4. Provenance and source policy
+
+Each item must identify whether it is original, adapted, public-domain, Creative Commons or otherwise licensed, and include the source/permission reference and transformation history.
+
+Default policy:
+
+1. Write original explanations, examples, prompts and exercises.
+2. Use dictionaries and reference works to check accuracy, not as text to copy.
+3. Consider public-domain or Creative Commons materials only after verifying the specific source, exact license/version, attribution requirements, adaptation rights, commercial/non-commercial restrictions, share-alike requirements and compatibility with the intended distribution.
+4. Treat unknown, ambiguous or incompatible rights as a blocking state.
+5. Record AI assistance and source material; AI output receives no automatic trust or approval.
+6. Do not include third-party audio, images, long excerpts, textbook content or corpus examples merely because they are publicly accessible.
+
+No blanket source clearance is implied. Rights are assessed per source and asset.
+
+## 5. Required quality gates
+
+The pipeline must represent the following gates independently:
+
+| Gate | Minimum acceptance evidence |
+|---|---|
+| Schema/technical | Exact version, validator and schema version, diagnostics, pass/fail |
+| Linguistic | Exact artifact/version, target variety, qualified reviewer reference, issues and disposition |
+| Pedagogical | Objective, learner level, rationale, qualified reviewer reference, disposition |
+| Assessment validity | Construct/task/scoring rationale, answer/rubric version, qualified reviewer reference and limitations |
+| Rights/licensing | Source/asset provenance, permission/license evidence, intended use and restrictions, rights disposition |
+
+One gate cannot substitute for another. A single qualified reviewer may cover more than one role only where the qualification and any conflict considerations are recorded; each gate still receives a distinct decision. The initial teacher candidate is not presumed to be qualified for assessment-validity review without evidence.
+
+A required gate with no available qualified reviewer remains pending and blocks release. An exemption is permitted only through an explicit applicability rule with rationale and accountable approval; reviewer unavailability is never an exemption.
+
+## 6. Review workflow and records
+
+The workflow is:
+
+1. Draft a new item/version.
+2. Run structural validation.
+3. Submit the exact immutable version for each applicable review gate.
+4. Record pass, changes requested, reject or justified not-applicable for each gate.
+5. If changed, create a new version and retain prior records.
+6. Assemble a release candidate from exact approved versions.
+7. Validate manifest completeness, dependency compatibility and required gate records.
+8. Obtain Lucas's explicit release authorization.
+9. Preserve the immutable release manifest and its evidence.
+
+Every review record must identify the exact target version, gate and policy version; reviewer identity reference and relevant qualification evidence; decision; rationale/evidence; timestamp; and supersession links. Store only minimum reviewer personal data, consistent with LLP-DEC-016. Access and retention details must be documented before the workflow is operational.
+
+Material disagreement blocks the affected gate. The item returns for revision or an explicitly documented re-review; contradictory judgments must not be averaged into approval.
+
+## 7. Release control
+
+Lucas is the sole initial release authority. The release process is manual and explicit.
+
+A release manifest must include:
+- stable release ID;
+- exact immutable content-version IDs;
+- schema/contract version;
+- language configurations and declared coverage;
+- exact dependencies;
+- references to every required passing review record;
+- source/rights provenance;
+- build tool/version and reproducibility metadata;
+- known limitations and compatibility declarations.
+
+The build must fail closed if any required approval is absent, pending, rejected, superseded, incompatible or has unresolved rights. Structural validation alone never authorizes release. Lucas's release authorization cannot waive a required gate. No automatic publishing or deployment is part of V0-007.
+
+## 8. Initial content and review strategy
+
+The initial content batch should remain deliberately small (planning estimate: 30–50 items, adjusted to reviewer capacity). Start with a coherent, narrow A1–A2 learning objective and include both language directions only where the review capacity supports them.
+
+Lucas authors. The project seeks one qualified English-language educator/teacher through his personal network, either volunteering or paid per batch. The person may review linguistic and pedagogical dimensions only within demonstrated competence. Additional qualified assessment or language expertise must be recruited when needed.
+
+The girlfriend and friends can provide usability, clarity and feasibility feedback as pilot learners. They are not treated as qualified language/pedagogy/assessment reviewers by virtue of being learners or friends. Their feedback does not satisfy approval gates or establish efficacy.
+
+## 9. Research and variety constraints
+
+Use the existing targeted narrative review as the initial research baseline, with a bounded audit of the sources/methods that materially support the first curriculum decisions. Supplement with qualified review of actual content. Record uncertainty and evidence gaps. Do not describe this as a systematic review or claim proven learning effectiveness.
+
+Use contemporary, broadly understood en-US and pt-BR. Record meaningful regional variants and accept them when linguistically appropriate. Avoid teaching a local preference as the only correct form. Initial TTS voice choices, when separately decided, should align with these varieties; this specification does not select a TTS provider or voice.
+
+## 10. Operational prerequisites
+
+Implementation of the authoring/build pipeline and operational use of V0-005 remain blocked until:
+
+- at least one actual reviewer is identified and qualifications, availability, capacity and arrangement are confirmed;
+- review responsibilities are mapped to demonstrated qualifications, including assessment validity where applicable;
+- source/asset rights are verified for the actual initial content set;
+- the bounded research audit and qualified review requirements for the initial scope are completed;
+- reviewer-record access and retention details are documented;
+- release/dispute handling is written down sufficiently for consistent operation.
+
+OQ-014 learner-data privacy/legal requirements must be resolved before personal learner data is synchronized. This content-pipeline specification does not depend on or authorize learner-data synchronization.
+
+## 11. Acceptance criteria for a future implementation proposal
+
+A future implementation proposal is acceptable only if it demonstrates:
+
+1. Stable logical IDs and immutable content versions.
+2. Human-reviewable source files and meaningful diffs.
+3. Schema validation with actionable diagnostics.
+4. Independent, version-specific records for all required gates.
+5. Explicit provenance and source/asset rights status.
+6. Deterministic release manifests with exact dependency versions.
+7. Fail-closed behavior for missing, pending, failed or unclear approvals/rights.
+8. Manual Lucas release authorization; no automatic publication.
+9. Reproducible build output with tool/version metadata.
+10. Historical versions and review records remain intact after edits.
+11. Tests cover invalid schema, missing reviewer, missing rights, failed gate, changed version, missing dependency and valid release.
+12. No learner personal data or production deployment is introduced by the pipeline.
+
+## 12. Deferred design choices
+
+A later implementation proposal must recommend, with tradeoffs, the simplest suitable authoring representation, schema/validation tooling, directory organization, versioning mechanics, manifest format and local build command. It must reuse the repository's approved stack where relevant and avoid introducing unnecessary services or dependencies.
+
+No CMS, database, cloud service, package, CI workflow, authoring framework or publishing automation is selected here.
+
+## 13. Status and next step
+
+**V0-007 is specified at the policy and acceptance-contract level, but implementation is blocked.** LLP-DEC-016 records Lucas's seven decisions. OQ-012 is resolved for the initial target varieties. OQ-008, OQ-009 and OQ-011 have approved policy direction but retain recruitment, rights and validation prerequisites. OQ-014 remains open for learner privacy/legal requirements.
+
+Next step: complete the operational prerequisites, then prepare a bounded implementation proposal for Lucas's review. No local runner task is required for this specification-only stage.
