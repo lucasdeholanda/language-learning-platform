@@ -55,6 +55,7 @@ These decisions establish design constraints; they do not authorize application 
 | Architecture | [architecture-overview](docs/architecture/architecture-overview.md), [v0-plan-revision-2](docs/architecture/v0-plan-revision-2.md), [language-agnostic-design](docs/architecture/language-agnostic-design.md), [ai-integration-principles](docs/architecture/ai-integration-principles.md), [offline-first-requirements](docs/architecture/offline-first-requirements.md) |
 | Product | [requirements](docs/product/requirements.md), [user-experience](docs/product/user-experience.md), [roadmap](docs/product/roadmap.md) |
 | Decisions | [Decision register](docs/decisions/README.md), [open questions](docs/decisions/open-questions.md) |
+| Operations | [V0-026 pilot privacy and safeguards proposal](docs/operations/v0-026-pilot-privacy-and-safeguards-proposal.md), [local Docker operations](docs/operations/local-docker.md) |
 
 ## Conventions
 
