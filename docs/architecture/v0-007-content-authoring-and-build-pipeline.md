@@ -178,3 +178,16 @@ No CMS, database, cloud service, package, CI workflow, authoring framework or pu
 **V0-007 is specified at the policy and acceptance-contract level, but implementation is blocked.** LLP-DEC-016 records Lucas's seven decisions. OQ-012 is resolved for the initial target varieties. OQ-008, OQ-009 and OQ-011 have approved policy direction but retain recruitment, rights and validation prerequisites. OQ-014 remains open for learner privacy/legal requirements.
 
 Next step: complete the operational prerequisites, then prepare a bounded implementation proposal for Lucas's review. No local runner task is required for this specification-only stage.
+
+## 16. Self-review policy and experimental status
+
+Under the owner-approved V0007-SELFREVIEW-APPROVED amendment to LLP-DEC-016:
+
+- Lucas may author and record internal self-review, with author/reviewer role overlap explicitly disclosed.
+- Self-review does not count as independent qualified approval and cannot satisfy required linguistic, pedagogical or assessment-validity gates.
+- Versions with only self-review carry the **experimental** status. They may be considered only for a bounded, closed pilot with explicit learner disclosure and applicable pilot safeguards. They are not eligible for normal release, public launch or general distribution. Experimental status is not a passing gate or a waiver.
+- Any normal release requires passing, version-specific qualified review by someone other than the author for every applicable linguistic, pedagogical and assessment-validity gate, plus rights clearance and all other release checks.
+- The first experimental batch must cover only the language direction and target-language material Lucas can credibly review. Competence is assessed separately by language and gate. The actual direction remains undecided.
+- A reviewer qualified for one target language is not presumed qualified for the other. Language competence alone does not establish pedagogy or assessment-validity competence.
+
+No content format, tool, implementation, publishing automation or normal release is authorized by this policy update. The bounded closed-pilot route remains subject to V0-026 and other applicable safeguards.
