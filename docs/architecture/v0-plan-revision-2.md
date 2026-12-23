@@ -724,3 +724,10 @@ LLP-V0-007-QUALIFICATION-001 is documented in [v0-007-initial-author-competence-
 The proposed first objective is a brief, predictable basic-personal-introductions exchange for pt-BR-speaking adults learning en-US. A 36-item planning target is proposed within the approved 30–50 range, with a mix of contextual models, comprehension, phrase retrieval, controlled production, and integrated mini-dialogues. This is a bounded content proposal, not a CEFR-level certification, validated curriculum claim, content approval, implementation authorization, or pilot authorization.
 
 Self-review remains internal and cannot satisfy independent linguistic, pedagogical, or assessment-validity gates. Self-reviewed-only material remains subject to the closed-pilot boundary and safeguards in LLP-DEC-016/V0-026. Independent review and all other V0-005/V0-007 prerequisites remain mandatory for normal release.
+
+
+## 18. A1-01 first-batch content design
+
+The first experimental content objective and 36-item blueprint are documented in [A1-01 — Basic Personal Introductions](../pedagogy/a1-01-basic-personal-introductions-batch-design.md). It is scoped to adult pt-BR speakers learning en-US and progresses from short model exchanges through comprehension, phrase retrieval, controlled construction and integrated mini-dialogues.
+
+Lucas's reported acquisition background is informal exposure through internet and media; he did not identify a specific English variety. No en-US familiarity is inferred. The content remains draft and requires independent qualified linguistic, pedagogical and assessment review, plus per-source rights clearance, before normal release. This design does not authorize implementation, a closed pilot, learner-data synchronization, or public distribution.
