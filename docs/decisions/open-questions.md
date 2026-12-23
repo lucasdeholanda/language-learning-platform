@@ -2,7 +2,7 @@
 
 Status: Canonical register of undecided items, reclassified after Architectural Review 01. Owner of decisions: architect (ChatGPT) with Lucas as final authority. When a question is decided, record the decision in a new file in this folder and mark the question resolved here; do not delete it.
 
-**Approved decisions are recorded in LLP-DEC-001 through LLP-DEC-014.** Remaining entries below are unresolved questions; proposals are not approved unless a linked decision record says so.
+**Approved decisions are recorded in LLP-DEC-001 through LLP-DEC-016.** Remaining entries below are unresolved questions or partially resolved items; proposals are not approved unless a linked decision record says so.
 
 Classes: **A** Immediate foundational decisions · **B** Detailed architecture decisions · **C** Deferred.
 
@@ -45,22 +45,22 @@ Offline support is a cross-cutting requirement; specific offline capabilities an
 Implementation details remain deferred under [OQ-006b](#oq-006b).
 
 ### OQ-008
-**Content authoring.** Who writes and reviews content, workflow, quality gates, and how provenance, versioning and validation status are maintained.
+**PARTIALLY RESOLVED — Initial content-governance policy approved by [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md).** Lucas is the initial author; the project will seek one qualified English-language educator/teacher, volunteer or paid per batch, to review within demonstrated competence. Lucas is the sole initial release authority; required review gates remain independent. The girlfriend and friends are pilot learners, not presumed qualified reviewers. Still open: identify/recruit the actual reviewer, verify qualifications and availability, cover assessment-validity expertise where needed, and operationalize the workflow. V0-007 is specified, but implementation and release remain blocked.
 
 ### OQ-009
-**Content and data sources, and licensing.** Frequency lists, corpora, texts, audio, with licensing.
+**PARTIALLY RESOLVED — Source strategy approved by [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md).** Prefer original self-authored content; use dictionaries/references for fact-checking, not copied expression. Public-domain and Creative Commons material may be used only after source-specific rights and license conditions are verified. Still open: verify each source/asset used in the initial content set and record provenance, permissions and restrictions. No source is blanket-cleared.
 
 ### OQ-011
-**Research and linguistic validation.** A targeted narrative review is recorded in [brazilian-portuguese-american-english-review](../research/brazilian-portuguese-american-english-review.md), with additional sources in [references](../research/references.md). This is not a systematic review; some full texts/methods remain unaudited, evidence is asymmetric between directions, and qualified linguist/native-speaker educator review and reviewer availability are still required.
+**PARTIALLY RESOLVED — Initial validation approach approved by [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md).** Use the existing targeted narrative review as a baseline, audit sources/methods material to the first curriculum decisions, and supplement with qualified review of actual content. The existing review at [brazilian-portuguese-american-english-review](../research/brazilian-portuguese-american-english-review.md), with [references](../research/references.md), is not systematic; some full texts/methods remain unaudited and evidence is asymmetric between directions. Qualified reviewer recruitment and the bounded audit remain pending. Do not claim proven effectiveness.
 
 ### OQ-012
-**Language varieties.** Which pt-BR and en-US varieties are the standard targets for text, audio and pronunciation; regional coverage.
+**RESOLVED FOR INITIAL SCOPE — [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md).** Target contemporary, broadly understood en-US and pt-BR. Accept legitimate regional variants and record meaningful variation; do not teach a local preference as universal. Initial TTS choices should align with these varieties when separately specified. Comprehensive regional coverage is not promised.
 
 ### OQ-013
 **RESOLVED IN DIRECTION; DETAILS OPEN — Local-first with backend synchronization is approved by [LLP-DEC-003](local-first-synchronization.md).** Remaining: offline capability boundaries, stable identity semantics, device/server responsibilities, API and synchronization protocol, upload/download semantics, retries, idempotency, duplicate detection, conflict handling, convergence, recovery, migration and scheduling consistency. See [offline-first-requirements](../architecture/offline-first-requirements.md). PowerSync is selected conditionally by LLP-DEC-011; its acceptance gate and the application-owned authorization/domain conflict rules remain prerequisites.
 
 ### OQ-014
-**Privacy principles.** Data collected, retention, third-party sharing, applicable laws, consent, access, deletion and portability. Needs legal input and must be resolved before synchronizing personal learner data.
+**Privacy principles — OPEN.** Data collected, retention, third-party sharing, applicable laws, consent, access, deletion and portability require owner decisions and legal input before synchronizing personal learner data. [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md) decides only to minimize reviewer-record personal data and retain the minimum identity/qualification/gate/decision/evidence/timestamp needed for accountability. Reviewer-record access and retention details still need operational documentation; this does not resolve learner privacy.
 
 ### OQ-019
 **Repository governance.** Branching and review process, whether and when CI is introduced, who approves merges.
