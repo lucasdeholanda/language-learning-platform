@@ -15,17 +15,18 @@ The approved direction remains **pt-BR-speaking learners → en-US target**. No 
 
 ## 2. Evidence record
 
-The following statements are based on Lucas's own description:
+The following statements are based on Lucas's own descriptions:
 
 | Area | Evidence recorded | Qualification interpretation |
 |---|---|---|
 | English speaking ability | Lucas describes himself as a fluent English speaker. | Self-reported fluency only. No independent proficiency assessment, CEFR level, certificate, or test score is documented. |
 | Informal teaching | Lucas says, “I get around” as a teacher. | Informal teaching experience is reported, but its duration, setting, audience, methods, and outcomes are unspecified. |
 | Formal teacher training | Lucas reports no formal training. | No formal teaching qualification is established. |
+| English acquisition and exposure | Lucas's verbatim answer about how he acquired and used English was: “Internet, movies, series, songs, books...” | Record as self-reported informal acquisition/exposure through media and the internet. He did not mention formal study, work use, or immersion; this record does not infer whether any such experience occurred. |
+| English variety exposure | Lucas did not name a variety (US, UK, or another). | No specific variety familiarity, including en-US, is established. Do not infer an American-English background from the project's selected target variety. |
 | Certificates / standardized scores | None were mentioned. | No certificate, test score, or externally assessed level may be claimed. |
 | Pedagogical design / curriculum development | No specific training, credentials, or prior outcomes were supplied. | Competence is not established by the available evidence. |
 | Language assessment / test design | No specific training, credentials, or prior outcomes were supplied. | Competence is not established by the available evidence. |
-| en-US variety knowledge | The project selected en-US as the target; Lucas reported fluent English, but has not described where/how he learned or uses English or the variety/varieties he knows best. | Specific en-US variety competence remains insufficiently evidenced. The target-language selection is not itself evidence of competence. |
 
 Software-engineering experience is not evidence of language-teaching, language-assessment, or curriculum-design qualification and is not used as such here.
 
@@ -95,20 +96,20 @@ For each item/version, retain the V0-003D/V0-007 requirements: stable identity, 
 
 ## 7. Remaining evidence and prerequisites
 
-Before treating the en-US linguistic basis as adequately documented even for the bounded self-review role, obtain a short factual account from Lucas of:
-- where and how he acquired and uses English (for example, formal study, work, long-term daily use, or immersion);
-- which English variety or varieties he has substantial exposure to, and why en-US is a variety he can credibly judge;
-- which parts of language use he is comfortable reviewing and which he would refer to an external reviewer.
+The acquisition/use question is answered to the extent Lucas supplied information: he reports informal exposure through “Internet, movies, series, songs, books...” He did not name an English variety or mention formal study, work use, or immersion. No further input is needed to define the learning objective or prepare a conservative first-batch design.
 
-This is a factual self-assessment, not a request to invent a credential or assign a CEFR level. If the account does not substantiate en-US naturalness/usage judgments, narrow his self-review to what he can credibly assess and keep uncertain en-US judgments pending external review.
+However, before treating Lucas's self-review as evidence of en-US-specific naturalness and usage, ask one focused follow-up:
+**“Of the English you encounter through the internet, movies, series, songs and books, which variety do you believe you hear/read most often—American, British, a mixture, or something else? What makes you think so?”**
+A “mixture” or “not sure” answer is valid. Do not pressure him to select American English. If his answer does not substantiate substantial en-US exposure, keep en-US-specific naturalness, idiom, register and variant judgments pending an independent qualified reviewer. This is a factual self-assessment, not a request to invent a credential or assign a CEFR level.
 
 Still required for any normal release: independent qualified review by someone other than the author for every applicable gate; separate pedagogical and assessment-validity competence; source/asset rights clearance; the bounded research audit; reviewer access/retention controls; and all other V0-005/V0-007 requirements. Learner-data synchronization remains unauthorized pending OQ-014.
 
 ## 8. Work-item outcome
 
 - Competence statements recorded without inflation: **complete, provisional on self-report**.
-- First objective and batch composition: **proposed and ready for authoring-scope review**.
-- en-US-specific linguistic basis: **additional factual input required**.
+- First objective and batch composition: **designed in the companion A1-01 batch blueprint; content remains draft pending review**.
+- English acquisition/exposure: **recorded as self-reported informal media/internet exposure**.
+- en-US-specific variety basis: **not established; external review required for variety-specific judgments**.
 - Pedagogical and assessment-validity qualification: **not established**.
 - Independent reviewer recruitment and operational review workflow: **outstanding**.
 - Content authoring, tool implementation, release, and pilot execution: **not authorized by this record**.
