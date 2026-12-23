@@ -666,7 +666,7 @@ C. speak
 Someone says, “Hi! I'm Jordan. Nice to meet you.” Which phrase is a suitable response?
 
 **Options**
-A. “Nice to meet you.”  
+A. “Nice to meet you, too.”  
 B. “Where do you live?”  
 C. “I speak Portuguese.”
 
@@ -1164,7 +1164,7 @@ Complete the conversation using the options.
 2. “Nice to meet you, too.”
 
 **Intended answer / key**
-- First blank: “Hello! I'm Leo.”
+- First blank: “I'm Leo.”
 - Second blank: “Nice to meet you, too.”
 
 **Accepted alternatives**
