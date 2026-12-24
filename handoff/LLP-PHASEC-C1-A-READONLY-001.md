@@ -127,9 +127,10 @@ If the installed Docker template engine rejects the port-format command, report 
 For the PowerSync image, record the local repository digest if present:
 
 ~~~bash
+powersync_image_id="$(docker inspect --format '{{.Image}}' "$powersync_id")"
 docker image inspect \
   --format 'image_id={{.Id}} repo_digests={{json .RepoDigests}}' \
-  journeyapps/powersync-service:1.32.2-next
+  "$powersync_image_id"
 ~~~
 
 If the image reference is absent or the command fails, report it. Do not pull the image.
