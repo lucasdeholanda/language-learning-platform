@@ -63,9 +63,9 @@ Confirm the ignored environment file exists without reading it:
 
 ~~~bash
 if [ -f .env ]; then
-  printf 'LOCAL_ENV_FILE_PRESENT\\n'
+  printf 'LOCAL_ENV_FILE_PRESENT\n'
 else
-  printf 'LOCAL_ENV_FILE_MISSING — STOP\\n'
+  printf 'LOCAL_ENV_FILE_MISSING — STOP\n'
 fi
 ~~~
 
@@ -85,9 +85,9 @@ If either command is unavailable, stop. Do not install or repair Docker.
 List only containers belonging to the existing Compose project:
 
 ~~~bash
-docker ps -a \\
-  --filter 'label=com.docker.compose.project=language-learning-platform-local' \\
-  --format 'table {{.ID}}\\t{{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}'
+docker ps -a \
+  --filter 'label=com.docker.compose.project=language-learning-platform-local' \
+  --format 'table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
 ~~~
 
 Expected services and image tags from the tracked Compose file:
@@ -103,23 +103,21 @@ Do not assume container IDs or image digests. Identify each service from the Com
 
 ~~~bash
 for service in postgres api powersync proxy; do
-  ids="$(docker ps -aq \\
-    --filter 'label=com.docker.compose.project=language-learning-platform-local' \\
+  ids="$(docker ps -aq \
+    --filter 'label=com.docker.compose.project=language-learning-platform-local' \
     --filter "label=com.docker.compose.service=$service")"
-  count="$(printf '%s\\n' "$ids" | sed '/^$/d' | wc -l | tr -d ' ')"
-  printf '\\nSERVICE=%s CONTAINER_COUNT=%s\\n' "$service" "$count"
+  count="$(printf '%s\n' "$ids" | sed '/^$/d' | wc -l | tr -d ' ')"
+  printf '\nSERVICE=%s CONTAINER_COUNT=%s\n' "$service" "$count"
   if [ "$count" = '1' ]; then
-    docker inspect --format \\
-      'name={{.Name}} image={{.Config.Image}} image_id={{.Image}} state={{.State.Status}} health={{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}} restart_count={{.RestartCount}}' \\
+    docker inspect --format \
+      'name={{.Name}} image={{.Config.Image}} image_id={{.Image}} state={{.State.Status}} health={{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}} restart_count={{.RestartCount}}' \
       "$ids"
-    docker inspect --format \\
-      '{{range .NetworkSettings.Networks}}{{printf "network=%s ip=%s\\n" .NetworkID .IPAddress}}{{end}}' \\
+    docker inspect --format \
+      '{{range .NetworkSettings.Networks}}{{printf "network=%s ip=%s\n" .NetworkID .IPAddress}}{{end}}' \
       "$ids"
-    docker inspect --format \\
-      '{{range .NetworkSettings.Ports}}{{printf "container_port=%s bindings=%v\\n" . $}}{{end}}' \\
-      "$ids"
+    docker inspect --format '{{json .NetworkSettings.Ports}}' "$ids"
   else
-    printf 'SERVICE_IDENTITY_NOT_UNIQUE — do not exec into this service\\n'
+    printf 'SERVICE_IDENTITY_NOT_UNIQUE — do not exec into this service\n'
   fi
 done
 ~~~
@@ -129,8 +127,8 @@ If the installed Docker template engine rejects the port-format command, report 
 For the PowerSync image, record the local repository digest if present:
 
 ~~~bash
-docker image inspect \\
-  --format 'image_id={{.Id}} repo_digests={{json .RepoDigests}}' \\
+docker image inspect \
+  --format 'image_id={{.Id}} repo_digests={{json .RepoDigests}}' \
   journeyapps/powersync-service:1.32.2-next
 ~~~
 
@@ -150,14 +148,14 @@ First record only the mount source/destination and read/write mode for the API, 
 
 ~~~bash
 for service in api powersync proxy; do
-  ids="$(docker ps -aq \\
-    --filter 'label=com.docker.compose.project=language-learning-platform-local' \\
+  ids="$(docker ps -aq \
+    --filter 'label=com.docker.compose.project=language-learning-platform-local' \
     --filter "label=com.docker.compose.service=$service")"
-  count="$(printf '%s\\n' "$ids" | sed '/^$/d' | wc -l | tr -d ' ')"
+  count="$(printf '%s\n' "$ids" | sed '/^$/d' | wc -l | tr -d ' ')"
   if [ "$count" = '1' ]; then
-    printf '\\nMOUNTS_FOR=%s\\n' "$service"
-    docker inspect --format \\
-      '{{range .Mounts}}{{printf "source=%s destination=%s writable=%t\\n" .Source .Destination .RW}}{{end}}' \\
+    printf '\nMOUNTS_FOR=%s\n' "$service"
+    docker inspect --format \
+      '{{range .Mounts}}{{printf "source=%s destination=%s writable=%t\n" .Source .Destination .RW}}{{end}}' \
       "$ids"
   fi
 done
@@ -168,14 +166,14 @@ Proceed only for containers that are currently running and uniquely identified.
 Read the effective mounted PowerSync configuration and Sync Stream configuration:
 
 ~~~bash
-powersync_id="$(docker ps -q \\
-  --filter 'label=com.docker.compose.project=language-learning-platform-local' \\
+powersync_id="$(docker ps -q \
+  --filter 'label=com.docker.compose.project=language-learning-platform-local' \
   --filter 'label=com.docker.compose.service=powersync')"
 
 docker exec "$powersync_id" sh -lc '
-  printf "%s\\n" "--- /config/powersync.yaml ---"
+  printf "%s\n" "--- /config/powersync.yaml ---"
   cat /config/powersync.yaml
-  printf "%s\\n" "--- /config/sync-config.yaml ---"
+  printf "%s\n" "--- /config/sync-config.yaml ---"
   cat /config/sync-config.yaml
 '
 ~~~
@@ -183,12 +181,12 @@ docker exec "$powersync_id" sh -lc '
 Read the currently mounted placeholder API source:
 
 ~~~bash
-api_id="$(docker ps -q \\
-  --filter 'label=com.docker.compose.project=language-learning-platform-local' \\
+api_id="$(docker ps -q \
+  --filter 'label=com.docker.compose.project=language-learning-platform-local' \
   --filter 'label=com.docker.compose.service=api')"
 
 docker exec "$api_id" sh -lc '
-  printf "%s\\n" "--- /app/placeholder.mjs ---"
+  printf "%s\n" "--- /app/placeholder.mjs ---"
   cat /app/placeholder.mjs
 '
 ~~~
@@ -196,12 +194,12 @@ docker exec "$api_id" sh -lc '
 Read the currently mounted Caddy routing configuration:
 
 ~~~bash
-proxy_id="$(docker ps -q \\
-  --filter 'label=com.docker.compose.project=language-learning-platform-local' \\
+proxy_id="$(docker ps -q \
+  --filter 'label=com.docker.compose.project=language-learning-platform-local' \
   --filter 'label=com.docker.compose.service=proxy')"
 
 docker exec "$proxy_id" sh -lc '
-  printf "%s\\n" "--- /etc/caddy/Caddyfile ---"
+  printf "%s\n" "--- /etc/caddy/Caddyfile ---"
   cat /etc/caddy/Caddyfile
 '
 ~~~
@@ -225,13 +223,13 @@ Only continue if the PostgreSQL container is running and uniquely identified.
 Read the two non-secret database/role selector names from the container environment. These are identifiers, not passwords:
 
 ~~~bash
-postgres_id="$(docker ps -q \\
-  --filter 'label=com.docker.compose.project=language-learning-platform-local' \\
+postgres_id="$(docker ps -q \
+  --filter 'label=com.docker.compose.project=language-learning-platform-local' \
   --filter 'label=com.docker.compose.service=postgres')"
 
 docker exec "$postgres_id" sh -lc '
-  printf "APP_DB_NAME=%s\\n" "$APP_DB_NAME"
-  printf "PS_SOURCE_USER=%s\\n" "$PS_SOURCE_USER"
+  printf "APP_DB_NAME=%s\n" "$APP_DB_NAME"
+  printf "PS_SOURCE_USER=%s\n" "$PS_SOURCE_USER"
 '
 ~~~
 
@@ -241,12 +239,12 @@ Run the following catalog-only SQL against the existing application database. It
 
 ~~~bash
 docker exec "$postgres_id" sh -lc '
-  psql -X -U "$POSTGRES_USER" -d "$APP_DB_NAME" \\
-    -v ON_ERROR_STOP=1 -P pager=off <<'"'"'SQL'"'"'
+  psql -X -U "$POSTGRES_USER" -d "$APP_DB_NAME" \
+    -v ON_ERROR_STOP=1 -P pager=off <<'"'SQL'"'
 BEGIN READ ONLY;
 
 SELECT current_database() AS database_name,
-       current_setting('"'wal_level'"') AS wal_level;
+       current_setting('wal_level') AS wal_level;
 
 SELECT pubname, puballtables
 FROM pg_publication
@@ -256,35 +254,35 @@ SELECT pubname, schemaname, tablename
 FROM pg_publication_tables
 ORDER BY pubname, schemaname, tablename;
 
-SELECT to_regclass('"'public.llp_test_records'"') IS NOT NULL
+SELECT to_regclass('public.llp_test_records') IS NOT NULL
        AS source_table_exists;
 
 SELECT c.relname AS table_name,
        pg_get_userbyid(c.relowner) AS table_owner,
        c.relreplident AS replica_identity_code,
        CASE c.relreplident
-         WHEN '"'d'"' THEN '"'default'"'
-         WHEN '"'n'"' THEN '"'nothing'"'
-         WHEN '"'f'"' THEN '"'full'"'
-         WHEN '"'i'"' THEN '"'index'"'
+         WHEN 'd' THEN 'default'
+         WHEN 'n' THEN 'nothing'
+         WHEN 'f' THEN 'full'
+         WHEN 'i' THEN 'index'
        END AS replica_identity
 FROM pg_class c
 JOIN pg_namespace n ON n.oid = c.relnamespace
-WHERE n.nspname = '"'public'"'
-  AND c.relname = '"'llp_test_records'"';
+WHERE n.nspname = 'public'
+  AND c.relname = 'llp_test_records';
 
 SELECT grantee, privilege_type
 FROM information_schema.role_table_grants
-WHERE table_schema = '"'public'"'
-  AND table_name = '"'llp_test_records'"'
+WHERE table_schema = 'public'
+  AND table_name = 'llp_test_records'
 ORDER BY grantee, privilege_type;
 
-SELECT has_database_privilege('"'powersync_source'"', current_database(), '"'CONNECT'"')
+SELECT has_database_privilege('powersync_source', current_database(), 'CONNECT')
        AS source_role_can_connect,
-       has_schema_privilege('"'powersync_source'"', '"'public'"', '"'USAGE'"')
+       has_schema_privilege('powersync_source', 'public', 'USAGE')
        AS source_role_has_schema_usage,
-       CASE WHEN to_regclass('"'public.llp_test_records'"') IS NOT NULL
-         THEN has_table_privilege('"'powersync_source'"', '"'public.llp_test_records'"', '"'SELECT'"')
+       CASE WHEN to_regclass('public.llp_test_records') IS NOT NULL
+         THEN has_table_privilege('powersync_source', 'public.llp_test_records', 'SELECT')
          ELSE false
        END AS source_role_can_select_fixture;
 
@@ -297,9 +295,13 @@ Then inspect the source role attributes in the existing postgres database:
 
 ~~~bash
 docker exec "$postgres_id" sh -lc '
-  psql -X -U "$POSTGRES_USER" -d postgres \\
-    -v ON_ERROR_STOP=1 -P pager=off \\
-    -c "BEGIN READ ONLY; SELECT rolname, rolreplication, rolbypassrls FROM pg_roles WHERE rolname = '''powersync_source'''; COMMIT;"
+  psql -X -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1 -P pager=off <<'"'"'SQL'"'"'
+BEGIN READ ONLY;
+SELECT rolname, rolreplication, rolbypassrls
+FROM pg_roles
+WHERE rolname = '"'"'powersync_source'"'"';
+COMMIT;
+SQL
 '
 ~~~
 
