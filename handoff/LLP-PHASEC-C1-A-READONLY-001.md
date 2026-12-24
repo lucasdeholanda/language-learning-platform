@@ -238,9 +238,7 @@ Expected values are APP_DB_NAME=llp_app and PS_SOURCE_USER=powersync_source. If 
 Run the following catalog-only SQL against the existing application database. It is enclosed in an explicit read-only transaction and does not read application rows:
 
 ~~~bash
-docker exec "$postgres_id" sh -lc '
-  psql -X -U "$POSTGRES_USER" -d "$APP_DB_NAME" \
-    -v ON_ERROR_STOP=1 -P pager=off <<'"'SQL'"'
+docker exec -i "$postgres_id" sh -lc 'exec psql -X -U "$POSTGRES_USER" -d "$APP_DB_NAME" -v ON_ERROR_STOP=1 -P pager=off' <<'SQL'
 BEGIN READ ONLY;
 
 SELECT current_database() AS database_name,
@@ -288,21 +286,18 @@ SELECT has_database_privilege('powersync_source', current_database(), 'CONNECT')
 
 COMMIT;
 SQL
-'
 ~~~
 
 Then inspect the source role attributes in the existing postgres database:
 
 ~~~bash
-docker exec "$postgres_id" sh -lc '
-  psql -X -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1 -P pager=off <<'"'"'SQL'"'"'
+docker exec -i "$postgres_id" sh -lc 'exec psql -X -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1 -P pager=off' <<'SQL'
 BEGIN READ ONLY;
 SELECT rolname, rolreplication, rolbypassrls
 FROM pg_roles
-WHERE rolname = '"'"'powersync_source'"'"';
+WHERE rolname = 'powersync_source';
 COMMIT;
 SQL
-'
 ~~~
 
 If psql is unavailable inside the existing PostgreSQL container, the query fails, or any command reports an error, stop and report it. Do not install a client, retry with a different user, or use a write-capable workaround.
