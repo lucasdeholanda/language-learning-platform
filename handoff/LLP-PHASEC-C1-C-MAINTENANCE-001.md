@@ -1,31 +1,31 @@
 # LLP-PHASEC-C1-C-MAINTENANCE-001 — Quiesce PowerSync and Narrow the Existing Publication
 
 **Status:** PROPOSED EXECUTION TASK — NOT APPROVED  
-**Repository:** \`lucasdeholanda/language-learning-platform\`  
-**Target branch:** \`design/v0-plan-revision-2\`  
-**Scope:** Briefly stop and restart the existing PowerSync service, preserving its existing PostgreSQL logical replication slot, and narrow the existing publication in \`llp_app\`. No execution is authorized by publication of this document.
+**Repository:** `lucasdeholanda/language-learning-platform`  
+**Target branch:** `design/v0-plan-revision-2`  
+**Scope:** Briefly stop and restart the existing PowerSync service, preserving its existing PostgreSQL logical replication slot, and narrow the existing publication in `llp_app`. No execution is authorized by publication of this document.
 
 ## Summary for Lucas
 
-The original C1-C task correctly stopped because PowerSync was actively streaming through logical slot \`powersync_1_5321\`.  
+The original C1-C task correctly stopped because PowerSync was actively streaming through logical slot `powersync_1_5321`.  
 This revised maintenance task proposes a short, controlled PowerSync outage, verifies that the existing slot becomes inactive but remains valid, and preserves it throughout the publication correction.  
-It then narrows \`powersync\` to \`public.llp_test_records\`, restarts PowerSync without recreating containers, and verifies that the same slot resumes streaming.  
+It then narrows `powersync` to `public.llp_test_records`, restarts PowerSync without recreating containers, and verifies that the same slot resumes streaming.  
 This task includes a service stop/start and database publication mutation; Claude must run nothing until Lucas explicitly approves this exact task.
 
 ## 1. Evidence and current state
 
 C1-C preflight result reported:
 
-- PostgreSQL container full ID: \`65b19fed98abb72f14813ffeea928d34fc3149fff9a93c1249d216c0f9a6813d\`
-- PostgreSQL image: \`postgres:18.7-bookworm\`
-- Database: \`llp_app\`
-- Publication: \`powersync\`, owner \`llp_bootstrap\`
-- Publication currently has \`puballtables=true\`, all four DML operation flags true, \`pubviaroot=false\`.
-- Current publication membership: exactly \`public.llp_test_records\`.
-- Table owner: \`llp_app\`; ordinary table; not a partition; replica identity FULL.
-- \`powersync_source\` has SELECT only on the fixture table.
-- Logical replication slot: \`powersync_1_5321\`, plugin \`pgoutput\`, database \`llp_app\`, active.
-- Active sender: user \`powersync_source\`, application \`powersync/1.32.2\`, client address \`172.18.0.4\`, state \`streaming\`.
+- PostgreSQL container full ID: `65b19fed98abb72f14813ffeea928d34fc3149fff9a93c1249d216c0f9a6813d`
+- PostgreSQL image: `postgres:18.7-bookworm`
+- Database: `llp_app`
+- Publication: `powersync`, owner `llp_bootstrap`
+- Publication currently has `puballtables=true`, all four DML operation flags true, `pubviaroot=false`.
+- Current publication membership: exactly `public.llp_test_records`.
+- Table owner: `llp_app`; ordinary table; not a partition; replica identity FULL.
+- `powersync_source` has SELECT only on the fixture table.
+- Logical replication slot: `powersync_1_5321`, plugin `pgoutput`, database `llp_app`, active.
+- Active sender: user `powersync_source`, application `powersync/1.32.2`, client address `172.18.0.4`, state `streaming`.
 
 The C1-C attempt performed no mutation. The live publication remains broad.
 
@@ -44,14 +44,14 @@ PowerSync's self-hosted service consumes the source database's logical replicati
 The intended sequence is:
 
 1. Read-only preflight and exact runtime identity checks.
-2. Stop only the existing Compose \`powersync\` service using \`docker compose stop powersync\`.
+2. Stop only the existing Compose `powersync` service using `docker compose stop powersync`.
 3. Verify its container is stopped and the existing PostgreSQL slot is inactive, still present, and not invalidated.
 4. While the slot is inactive, replace the publication in one PostgreSQL transaction.
 5. Verify the exact publication metadata and membership.
-6. Start only the existing Compose \`powersync\` service using \`docker compose start powersync\`.
+6. Start only the existing Compose `powersync` service using `docker compose start powersync`.
 7. Verify the same slot becomes active again, with the expected PowerSync application and streaming connection, and verify the publication remains restricted.
 
-Do not run \`docker compose down\`, \`up\`, \`restart\`, \`rm\`, \`create\`, or \`up --force-recreate\`. Do not remove or recreate the PostgreSQL slot.
+Do not run `docker compose down`, `up`, `restart`, `rm`, `create`, or `up --force-recreate`. Do not remove or recreate the PostgreSQL slot.
 
 ## 3. Approval boundary and impact
 
@@ -60,7 +60,7 @@ This is a proposed execution handoff. Claude must not run it unless Lucas explic
 If approved, Lucas is authorizing only:
 - read-only Docker metadata inspection and catalog queries listed here;
 - stopping and starting the existing PowerSync Compose service, without recreating it;
-- dropping and recreating the \`powersync\` publication in \`llp_app\`, exactly as specified;
+- dropping and recreating the `powersync` publication in `llp_app`, exactly as specified;
 - read-only verification afterward.
 
 The planned user-visible impact is temporary PowerSync unavailability while the service is stopped. Existing clients may temporarily be unable to sync. The API and proxy remain running; PostgreSQL remains running. Do not stop any other service.
@@ -70,8 +70,8 @@ This task does not authorize:
 - API or proxy lifecycle actions;
 - Docker image pulls/builds, installs, downloads, or tool installation;
 - any local repository edit, Git mutation, commit, push, PR, CI, merge, or deployment;
-- API, JWKS, token, or SDK requests, including \`connect()\`;
-- reading application rows, payloads, secrets, passwords, connection strings, or \`.env\` contents;
+- API, JWKS, token, or SDK requests, including `connect()`;
+- reading application rows, payloads, secrets, passwords, connection strings, or `.env` contents;
 - dropping, invalidating, advancing, recreating, or otherwise manipulating any replication slot;
 - changing roles, grants, tables, schemas, databases, WAL settings, Compose files, or PowerSync config;
 - automatic retries, fallback commands, or any unlisted mutation.
@@ -136,12 +136,12 @@ SQL
 
 Required preflight state:
 
-1. Database is \`llp_app\`; role is \`llp_bootstrap\`; PostgreSQL is 18.7; \`wal_level=logical\`.
-2. Exactly one publication exists: \`powersync\`, owner \`llp_bootstrap\`, \`puballtables=true\`, INSERT/UPDATE/DELETE/TRUNCATE true, \`pubviaroot=false\`.
-3. Membership is exactly \`public.llp_test_records\`.
-4. Exactly one logical slot exists for \`llp_app\`: \`powersync_1_5321\`, plugin \`pgoutput\`, database \`llp_app\`, active true, not invalidated.
-5. Exactly one sender exists and matches user \`powersync_source\`, application \`powersync/1.32.2\`, client \`172.18.0.4\`, state \`streaming\`.
-6. \`max_slot_wal_keep_size\` and slot WAL status are recorded. If \`wal_status\` is not \`reserved\`, \`safe_wal_size\` is zero/negative/NULL while the limit is finite, or \`invalidation_reason\` is non-NULL, stop and report. If \`max_slot_wal_keep_size=-1\` (unbounded), stop and request a separate Lucas decision on WAL-retention risk; do not proceed under this task.
+1. Database is `llp_app`; role is `llp_bootstrap`; PostgreSQL is 18.7; `wal_level=logical`.
+2. Exactly one publication exists: `powersync`, owner `llp_bootstrap`, `puballtables=true`, INSERT/UPDATE/DELETE/TRUNCATE true, `pubviaroot=false`.
+3. Membership is exactly `public.llp_test_records`.
+4. Exactly one logical slot exists for `llp_app`: `powersync_1_5321`, plugin `pgoutput`, database `llp_app`, active true, not invalidated.
+5. Exactly one sender exists and matches user `powersync_source`, application `powersync/1.32.2`, client `172.18.0.4`, state `streaming`.
+6. `max_slot_wal_keep_size` and slot WAL status are recorded. If `wal_status` is not `reserved`, `safe_wal_size` is zero/negative/NULL while the limit is finite, or `invalidation_reason` is non-NULL, stop and report. If `max_slot_wal_keep_size=-1` (unbounded), stop and request a separate Lucas decision on WAL-retention risk; do not proceed under this task.
 7. No unexpected slot, sender, publication, or membership exists.
 
 If any preflight condition fails, stop before stopping PowerSync.
@@ -154,7 +154,7 @@ Only after the preflight passes:
 docker compose -f infra/local/compose.yaml stop powersync
 ~~~
 
-This is the only permitted container lifecycle command in the task. Do not use \`docker stop\` with a different container, and do not stop the API, proxy, or PostgreSQL.
+This is the only permitted container lifecycle command in the task. Do not use `docker stop` with a different container, and do not stop the API, proxy, or PostgreSQL.
 
 Then verify Docker metadata:
 
@@ -189,11 +189,11 @@ SQL
 ~~~
 
 Proceed only if:
-- exactly one row exists for slot \`powersync_1_5321\`;
-- it is still a logical \`pgoutput\` slot in \`llp_app\`;
-- \`active=false\`, \`active_pid IS NULL\`;
-- \`invalidation_reason IS NULL\`;
-- \`wal_status='reserved'\`;
+- exactly one row exists for slot `powersync_1_5321`;
+- it is still a logical `pgoutput` slot in `llp_app`;
+- `active=false`, `active_pid IS NULL`;
+- `invalidation_reason IS NULL`;
+- `wal_status='reserved'`;
 - the query returns zero PowerSync replication sender rows.
 
 If the slot is absent, active, invalidated, or has a different state, do not attempt to repair or recreate it. Leave PowerSync stopped and report. If any PowerSync sender remains, do not mutate the publication.
@@ -265,18 +265,18 @@ COMMIT;
 SQL
 ~~~
 
-Do not add \`IF EXISTS\`, retries, alternate SQL, grants, or any other mutation. If the transaction fails, report exact output and exit code. Do not attempt a second correction. The publication may be absent or partially changed only if PostgreSQL reports an unexpected transaction outcome; do not guess. Keep PowerSync stopped and request a new plan.
+Do not add `IF EXISTS`, retries, alternate SQL, grants, or any other mutation. If the transaction fails, report exact output and exit code. Do not attempt a second correction. The publication may be absent or partially changed only if PostgreSQL reports an unexpected transaction outcome; do not guess. Keep PowerSync stopped and request a new plan.
 
 ## 7. Verify publication and retained slot before restart
 
 Run read-only catalog checks in a fresh transaction. Confirm:
-- publication \`powersync\` exists exactly once;
-- owner is \`llp_bootstrap\`;
-- \`puballtables=false\`;
+- publication `powersync` exists exactly once;
+- owner is `llp_bootstrap`;
+- `puballtables=false`;
 - INSERT, UPDATE, DELETE, TRUNCATE true;
-- \`pubviaroot=false\`;
-- membership is exactly \`public.llp_test_records\`;
-- slot \`powersync_1_5321\` still exists, remains valid, and is inactive;
+- `pubviaroot=false`;
+- membership is exactly `public.llp_test_records`;
+- slot `powersync_1_5321` still exists, remains valid, and is inactive;
 - no PowerSync replication sender exists while the service is stopped.
 
 If any check fails, do not start PowerSync automatically and do not make further database changes. Report and wait for Lucas/GPT direction.
@@ -324,16 +324,16 @@ SQL
 
 Success requires:
 - same PowerSync container ID is running and healthy;
-- same slot \`powersync_1_5321\` exists, is active, and is not invalidated;
-- exactly one streaming sender matches \`powersync_source\`, \`powersync/1.32.2\`, and expected source address \`172.18.0.4\`;
-- publication remains \`puballtables=false\` with exactly \`public.llp_test_records\`;
+- same slot `powersync_1_5321` exists, is active, and is not invalidated;
+- exactly one streaming sender matches `powersync_source`, `powersync/1.32.2`, and expected source address `172.18.0.4`;
+- publication remains `puballtables=false` with exactly `public.llp_test_records`;
 - no unexpected publication or slot appeared.
 
 If restart or verification fails, do not restart a second time, drop/recreate the slot, alter config, or change the publication. Report the exact state and wait for a new plan.
 
 ## 9. Tracked bootstrap-script follow-up
 
-The tracked file \`infra/local/postgres/init/10-local-init.sh\` still declares \`CREATE PUBLICATION powersync FOR ALL TABLES;\`. This maintenance task does not modify it. A separate remote-only repository correction must be proposed and approved so fresh database initialization does not recreate the broad publication.
+The tracked file `infra/local/postgres/init/10-local-init.sh` still declares `CREATE PUBLICATION powersync FOR ALL TABLES;`. This maintenance task does not modify it. A separate remote-only repository correction must be proposed and approved so fresh database initialization does not recreate the broad publication.
 
 ## 10. Required result format
 
@@ -370,7 +370,7 @@ Stop immediately if:
 - either Compose service/container cannot be identified unambiguously;
 - PowerSync is not running before maintenance;
 - any database, publication, membership, slot, sender, role, or WAL-retention preflight differs from the expected state;
-- \`max_slot_wal_keep_size=-1\`, slot WAL status is not \`reserved\`, slot is invalidated, or safe WAL headroom is insufficient;
+- `max_slot_wal_keep_size=-1`, slot WAL status is not `reserved`, slot is invalidated, or safe WAL headroom is insufficient;
 - stopping PowerSync does not produce a clean stopped state and an inactive, retained, valid slot;
 - any replication sender remains after stopping PowerSync;
 - the publication transaction or any verification query fails;
