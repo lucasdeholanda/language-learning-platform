@@ -72,7 +72,7 @@ The application's API remains responsible for accepted writes, identity binding,
 | **Operational burden** | High when self-hosted: patching, TLS, firewall, secrets, backups, WAL/slot monitoring, PowerSync compaction and service health. Lower with PowerSync Cloud, but Cloud Free pause and Pro cost remain. | Low infrastructure operations. We own API correctness, D1 backup/export/restore, quota monitoring, Worker deployment and Cloudflare account controls. |
 | **Lock-in** | PostgreSQL is portable; PowerSync SDK, Sync Streams, bucket storage and token integration are service-specific. | HTTP contract is portable; D1 SQL/bindings and TanStack collection adapters are replaceable. SQLite-to-Postgres data migration is the main data portability cost. |
 
-## 3. MacBook M1 + Tailscale as a third candidate
+## MacBook M1 + Tailscale as a third candidate
 
 The earlier 8bdd944 assessment remains valid: an M1 MacBook with 8 GB unified memory can plausibly host a tiny private beta, but it is not an always-on server. The ARM64 image families for PostgreSQL, PowerSync Service, Caddy and Node were assessed as supported; verify the exact pinned image manifest/digest before using it. Memory is tight because macOS and Docker Desktop's Linux VM share the same 8 GB. A small-load memory test and backup/restore drill are required before relying on it.
 
@@ -207,15 +207,15 @@ Conditions before implementation:
 This comparison does not itself amend any decision.
 
 | Existing record | If Cloudflare own-sync is chosen | If PowerSync is kept | If Mac hosts the beta |
-|---|---|---|
-| **LLP-DEC-003 — local-first synchronization** | Keep. Local-first plus backend sync remains. | Keep. |
-| **LLP-DEC-010 — web-first PWA** | Keep. React/TypeScript/Vite PWA remains. | Keep. |
+|---|---|---|---|
+| **LLP-DEC-003 — local-first synchronization** | Keep. Local-first plus backend sync remains. | Keep. | Keep. Local-first plus backend sync remains. |
+| **LLP-DEC-010 — web-first PWA** | Keep. React/TypeScript/Vite PWA remains. | Keep. | Keep. React/TypeScript/Vite PWA remains. |
 | **LLP-DEC-011 — technology foundation** | Must be formally revised: replace PowerSync/OPFS SDK sync with TanStack DB + OPFS SQLite/outbox; replace Node/Fastify + PostgreSQL backend with Worker API + D1. React/TypeScript/Vite remains. | Keep the selection, but record the authentication gateway and hosting choice as unresolved conditions. | Mac + PowerSync retains the selected stack but needs gateway/hosting conditions. Mac + own-sync formally replaces PowerSync with application-owned sync while retaining Node/Fastify + PostgreSQL; Mac is temporary hosting. |
-| **LLP-DEC-012 — architecture contracts/boundaries** | Keep domain/application independence and adapter boundaries; update infrastructure adapters and add explicit sync protocol contracts. | Keep; add gateway and PowerSync deployment/auth contracts. |
+| **LLP-DEC-012 — architecture contracts/boundaries** | Keep domain/application independence and adapter boundaries; update infrastructure adapters and add explicit sync protocol contracts. | Keep; add gateway and PowerSync deployment/auth contracts. | Keep domain/application independence; update sync adapter/contracts for own-sync or add gateway contracts for PowerSync. |
 | **LLP-DEC-013 — PowerSync acceptance authorization** | Do not treat it as authorization for Cloudflare work. If Cloudflare is selected, formally close/supersede the PowerSync-specific evaluation gate and define a separate acceptance plan for Worker/D1/TanStack. | Remains applicable. Its authorization is bounded to local synthetic evaluation; local install/execution still requires a separate exact runner task. | Mac + PowerSync remains subject to the PowerSync gate and issuer gateway proof. Mac + own-sync requires Lucas to supersede/close the PowerSync-specific gate and approve a new own-sync acceptance plan. |
 | **V0-029 — hosting assessment** | Reopen/supersede the PowerSync/Node/Postgres shortlist for the beta backend; assess Cloudflare account/region/quotas and data-export controls. | Keep as the hosting baseline, but update with current PowerSync Cloud pause/cost and issuer-gateway findings. | Add MacBook M1 + Tailscale as temporary low-availability hosting, with a later VPS cutover path. |
-| **OQ-013 — sync/auth/conflict contracts** | Resolve with the pull/push protocol, JWT rules, cursor, idempotency, conflict, recovery and migration decisions. | Resolve with PowerSync Sync Streams, gateway/token exchange, write endpoint, replication and WAL operations. |
-| **OQ-014 — privacy/legal gate** | Remains a hard gate before any personal learner data is stored or synchronized. | Same. |
+| **OQ-013 — sync/auth/conflict contracts** | Resolve with the pull/push protocol, JWT rules, cursor, idempotency, conflict, recovery and migration decisions. | Resolve with PowerSync Sync Streams, gateway/token exchange, write endpoint, replication and WAL operations. | Own-sync: resolve the same pull/push contract against Node/PostgreSQL. PowerSync: resolve gateway, token exchange, write endpoint, replication and WAL operations. |
+| **OQ-014 — privacy/legal gate** | Remains a hard gate before any personal learner data is stored or synchronized. | Same. | Same; Mac/Tailscale does not waive the privacy/legal gate. |
 
 ## 9. Exactly which decisions Lucas must make
 
