@@ -23,7 +23,7 @@ This proposal is subordinate to:
 
 - LLP-DEC-001 — conceptual learner model.
 - LLP-DEC-003 — local-first with backend synchronization.
-- LLP-DEC-011 — original technology foundation, amended for the private beta by LLP-DEC-018.
+- LLP-DEC-011 — original technology foundation, amended for the private beta by LLP-DEC-018; its PowerSync selection/gate is historical for this beta.
 - LLP-DEC-018 — Mac-hosted application-owned sync API + PostgreSQL selection for the private beta.
 - LLP-DEC-012 — approved V0-003A–D domain/evidence/content contracts and V0-002B architecture boundaries.
 - LLP-DEC-014 — approved evidence-quality/applicability and related architecture follow-ups.
