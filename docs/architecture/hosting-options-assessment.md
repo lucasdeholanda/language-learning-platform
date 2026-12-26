@@ -107,13 +107,19 @@ A sensible initial target is a small but explicitly budgeted paid footprint rath
 
 ## 6. Remaining hosting decisions after LLP-DEC-018
 
-1. **Region/data residency:** Brazil-only preference versus acceptable international processing after legal review.
-2. **Operational owner:** who is responsible for OS/database upgrades, backups, restore drills, security incidents and billing alerts.
-3. **Monthly cost ceiling:** include compute, database, storage, backups, bandwidth, domain, email and taxes/FX.
-4. **Availability expectation:** acceptable maintenance windows and whether a single VM is acceptable for a closed pilot.
-5. **Provider shortlist:** Fly.io, Vultr, or another provider after the above constraints are set.
+The architecture and beta host are selected; the following operational choices remain pending. Recommendations are proposals, not approvals:
 
-No provider should be selected before the privacy/processor assessment. No deployment should occur before explicit owner approval and the V0-026, V0-029 and relevant synchronization gates pass.
+1. **Network access:** Tailscale-only is recommended for the closed beta; Lucas has not confirmed it. It requires every tester to install Tailscale and be invited. Tailscale is not application authentication.
+2. **Availability:** Explicitly accept Mac sleep/power/network/maintenance downtime; clients must work offline and retry. Lucas has not confirmed this. If unacceptable, choose a paid always-on host or evaluate Cloudflare later.
+3. **Backups:** Daily encrypted off-Mac backups and periodic restore drills are recommended. Destination, key ownership and retention remain undecided and nothing is configured.
+4. **Data boundary:** Synthetic/non-personal data only until OQ-014 is resolved and approved is recommended. Lucas has not confirmed this default; a private beta can still process personal data.
+5. **JWT configuration:** Lucas must provide the exact issuer, audience, trusted JWKS/metadata URL, accepted algorithms and token profile. The API must fail closed; these values are not guessed.
+6. **Account mapping:** Decide principal-to-learner cardinality, invitations, revocation and recovery. A simple one-principal/one-learner beta mapping is recommended unless requirements say otherwise.
+7. **Protocol acceptance:** Review and approve OQ-013 details, especially conflict UX, browser persistence matrix, cursor/outbox recovery and schema compatibility. The protocol design is separate from implementation authorization.
+8. **Migration trigger and budget:** Keep Mac for the bounded beta; migrate to a Brazil-region VPS if availability or operations require it. Set a monthly ceiling and Cloudflare evaluation criteria.
+9. **Data lifecycle:** Approve export, retention, deletion, tombstone compaction and backup-retention behavior before any personal data.
+
+No accounts, services, deployment, spend, local changes or database changes are authorized by this assessment.
 
 ## 7. Sources
 
