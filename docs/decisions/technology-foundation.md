@@ -23,27 +23,15 @@ Lucas approved the following technology foundation for the demo/V0 and intended 
 
 The initial platform decision is also recorded in [LLP-DEC-010](web-first-pwa.md). Native app distribution remains deferred until a concrete requirement justifies it.
 
-## Historical PowerSync acceptance gate — superseded for the private beta
+## Superseded PowerSync gate
 
-PowerSync is the selected intended synchronization technology, but it is **not authorized for implementation until a bounded technical acceptance evaluation passes**. The evaluation must:
-
-- use synthetic data only;
-- run locally or in an otherwise isolated non-production environment;
-- create no cloud resources, paid services, production accounts or external learner-data flows;
-- trigger no CI or GitHub Actions;
-- verify persistent OPFS-backed storage in the supported desktop and mobile browser matrix, including reload/restart durability and explicit handling of unsupported storage or quota failure;
-- verify offline writes, reconnect/retry, idempotency, rejected-write recovery, account/data isolation, multi-device convergence, schema evolution and evidence-history preservation;
-- record exact browser/OS versions, SDK version, commands, test results, limitations and pass/fail evidence.
-
-An in-memory fallback must never be represented as satisfying the offline durability requirement. A browser or device that cannot meet the accepted persistence requirements must be explicitly unsupported or have a separately approved safe behavior; it must not silently degrade while claiming durable offline operation.
-
-If the gate fails, do not implement against PowerSync. Return to Lucas with the failure evidence and a comparison of remediation versus the application-owned synchronization fallback. A failed gate does not automatically authorize a replacement provider.
+The original PowerSync acceptance criteria below this decision are historical and do not gate the selected private-beta architecture. LLP-DEC-018 explicitly closes the PowerSync-specific evaluation authorization for this beta. Do not run remaining PowerSync evaluation tasks for this beta. The application-owned sync protocol has its own design and acceptance requirements; neither is implementation authorization.
 
 ## Architecture constraints
 
 - The learning domain and application use cases remain independent of React, browser APIs, Fastify, PowerSync and PostgreSQL.
 - The backend remains authoritative for identity binding, authorization, domain validation, idempotency, and domain conflict policy.
-- PowerSync transport/replication behavior does not replace application authorization or domain validation.
+- The application-owned synchronization protocol does not replace backend authorization, domain validation or domain-specific conflict policy.
 - Evidence observations are append-only. Corrections and invalidations are represented by auditable superseding records; no generic last-write-wins policy may erase or reinterpret evidence.
 - No personal learner data may be synchronized until OQ-014 is resolved and its privacy/legal gate is approved.
 - The selected stack does not select an identity vendor, hosting provider, region, package manager, ORM, UI component library, analytics provider or CI system.
