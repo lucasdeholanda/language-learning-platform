@@ -1,9 +1,9 @@
 # Hosting Options Assessment — V0-029
 
-Status: **Research and recommendation only — no provider, account, region, deployment or spend approved.**
+Status: **Historical hosting research; original PowerSync shortlist superseded for the private beta by LLP-DEC-018.** The beta host selection is approved as MacBook M1 + application-owned Node/Fastify sync API + PostgreSQL; operational defaults remain pending.
 Date checked: 22/12/2026
 Related: V0-025, V0-026, V0-029; OQ-014, OQ-016, OQ-018; LLP-DEC-010–014
-Selected application stack: React + TypeScript + Vite PWA; Node.js 26 + Fastify; PostgreSQL 18.x; PowerSync Web/client and self-hosted PowerSync Service, subject to the mandatory acceptance gate.
+Selected private-beta stack: React + TypeScript + Vite PWA; application-owned Node.js 26 + Fastify sync API; PostgreSQL 18.x. PowerSync is not part of the selected beta stack. Cloudflare Workers/D1 remains a later option.
 
 ## 1. Executive finding
 
@@ -66,7 +66,11 @@ Render is straightforward and provides managed services, but its current regions
 
 Both offer useful free PostgreSQL for prototypes. Neon Free has scale-to-zero after five minutes, 100 CU-hours/project/month, 1 GB storage and 5 GB public transfer; the short restore history is not equivalent to a production backup/recovery policy. Supabase Free pauses after low activity for a week and has no automatic backups. These are candidates for synthetic-data development only unless a paid plan and region/processor review meet the actual requirements.
 
-## 4. Recommended shortlist (not a provider decision)
+## 4. Historical hosting shortlist — superseded for the private beta
+
+The Fly.io/Vultr options below were assessed for the former PowerSync-based topology. They are not the selected beta host. LLP-DEC-018 selects the MacBook M1 as a temporary host for the own-sync API and PostgreSQL. Revisit a paid Brazil-region VPS if Mac downtime, memory, access friction or operational burden becomes unacceptable.
+
+
 
 Keep two architectures for a final owner decision:
 
@@ -101,7 +105,7 @@ The frontend can plausibly remain free at small scale. The complete backend shou
 
 A sensible initial target is a small but explicitly budgeted paid footprint rather than a fragile collection of free tiers.
 
-## 6. Decisions Lucas must make before V0-029
+## 6. Remaining hosting decisions after LLP-DEC-018
 
 1. **Region/data residency:** Brazil-only preference versus acceptable international processing after legal review.
 2. **Operational owner:** who is responsible for OS/database upgrades, backups, restore drills, security incidents and billing alerts.
