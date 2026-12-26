@@ -14,12 +14,13 @@ This directory is the canonical register of approved decisions. Unresolved quest
 | [LLP-DEC-008](evidence-estimate-transparency.md) | Evidence and estimate transparency | Approved |
 | [LLP-DEC-009](content-approval-gates.md) | Content approval gates | Approved |
 | [LLP-DEC-010](web-first-pwa.md) | Web-first PWA initial target platform | Approved |
-| [LLP-DEC-011](technology-foundation.md) | Demo/V0 technology foundation | Approved selection; PowerSync acceptance gate remains |
+| [LLP-DEC-011](technology-foundation.md) | Demo/V0 technology foundation | Original selection; PowerSync superseded for private beta by DEC-018 |
 | [LLP-DEC-012](architecture-contracts-and-boundaries.md) | Domain contracts and architecture boundaries | Approved; hard dependencies retained |
-| [LLP-DEC-013](powersync-acceptance-evaluation-authorization.md) | Bounded PowerSync acceptance evaluation | Authorized; local execution separately gated |
+| [LLP-DEC-013](powersync-acceptance-evaluation-authorization.md) | Bounded PowerSync acceptance evaluation | Closed for selected private beta; historical authorization retained |
 | [LLP-DEC-014](architecture-contract-approvals.md) | Evidence, applicability, content-governance, package-manager and browser-matrix approvals | Approved; execution gates retained |
 | [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md) | Initial content governance, self-review limits and V0-007 boundaries | Approved; external review and rights prerequisites remain |
 | [LLP-DEC-017](LLP-DEC-017-first-experimental-batch-en-us.md) | First experimental batch: en-US target | Approved; competence evidence and pilot safeguards remain |
+| [LLP-DEC-018](LLP-DEC-018-mac-hosted-application-owned-sync-private-beta.md) | Mac-hosted application-owned sync for private beta | Approved architecture; protocol and operational defaults remain open |
 
 ## Status discipline
 
