@@ -1,7 +1,7 @@
 # LLP-DEC-018 — Mac-hosted Application-Owned Sync for the Private Beta
 
 **Decision ID:** LLP-DEC-018  
-**Status:** Approved architecture selection for the private beta; detailed protocol, operational defaults and implementation gates remain open  
+**Status:** Approved architecture selection and four operational defaults; implementation plan and remaining identity/protocol/browser gates remain open  
 **Date:** 26/12/2026  
 **Approver:** Lucas  
 **Resolves:** Beta sync/hosting selection under OQ-013 and V0-029  
@@ -14,7 +14,7 @@
 The private beta will run on the MacBook M1 using an application-owned Node.js/TypeScript sync API (Fastify) and PostgreSQL 18.x.  
 PowerSync is removed from the beta architecture; the API itself will validate JWT signatures, exact issuer and audience, expiry and required claims.  
 Cloudflare Workers/D1 remains a later hosting/data-layer option, not the selected beta setup.  
-This approves the architecture choice and design work only—not implementation, local changes, access policy, backups, personal data or deployment.
+This approves the architecture choice and the four owner defaults in §6.1–6.4. It does not authorize implementation, local changes, account creation, Tailscale configuration, backup configuration, real personal data or deployment.
 
 ## 2. Approved decision
 
@@ -62,21 +62,21 @@ This protocol is a design proposal, not an implementation authorization. The exa
 
 Each item below is still pending. The recommendation is a proposal, not an inferred approval.
 
-### 6.1 Private network access — PENDING
-**Recommendation:** Tailscale-only access for the initial closed beta; do not expose the Mac API directly to the public internet or configure router port-forwarding.  
-**Summary:** Every tester would need Tailscale installed and explicitly invited. This reduces public attack surface but adds setup friction and makes access dependent on the private network. Tailscale does not replace JWT validation or application authorization.
+### 6.1 Private network access — APPROVED BY LUCAS (26/12/2026)
+**Decision:** Tailscale-only access for the closed beta. Do not expose the Mac API directly to the public internet or configure router port-forwarding.  
+**Summary:** Every tester must be invited to the tailnet and have Tailscale installed. This reduces public attack surface but adds setup friction and makes access dependent on the private network. Tailscale does not replace JWT validation or application authorization. No Tailscale setup or invitation is authorized by this record.
 
-### 6.2 Mac downtime — PENDING
-**Recommendation:** Explicitly accept downtime while the Mac sleeps, loses power/network or is maintained, provided the beta remains small and users can continue offline.  
-**Summary:** The Mac is not an always-on production host. PWA clients must retain durable local data and retry queued sync when the host returns. If dependable browser access at all times is required, move to a paid always-on host or later evaluate Cloudflare after its technical tests.
+### 6.2 Mac downtime — APPROVED BY LUCAS (26/12/2026)
+**Decision:** Accept Mac downtime for the small closed beta, including sleep, power/network loss and maintenance.  
+**Summary:** The Mac is not an always-on production host. PWA clients must retain durable local data and retry queued sync when the host returns. If dependable browser access at all times becomes necessary, move to a paid always-on host or later evaluate Cloudflare after its technical tests. This accepts the availability trade-off; it does not authorize any host configuration.
 
-### 6.3 Off-device backups — PENDING
-**Recommendation:** Daily encrypted off-Mac backups, with a periodic restore drill and retention policy.  
-**Summary:** A backup stored only on the Mac does not protect against Mac loss or disk failure. The destination, encryption/key ownership, retention and restore operator must be chosen. Daily off-device backup is proposed, not yet approved or configured.
+### 6.3 Off-device backups — APPROVED BY LUCAS (26/12/2026)
+**Decision:** Daily encrypted backups stored off the Mac, plus periodic restore drills.  
+**Summary:** A backup stored only on the Mac does not protect against Mac loss or disk failure. Destination, encryption/key ownership, retention and restore operator still need a concrete design before configuration. This approves the backup policy, not a storage provider, credentials, backup job or restore execution.
 
-### 6.4 Beta data boundary — PENDING
-**Recommendation:** Synthetic/fabricated data only; no real learner data, including Lucas's, his girlfriend's or friends' personal learning records, until OQ-014 is resolved and explicitly approved.  
-**Summary:** A private beta is still processing personal data if real learner records are entered. Mac hosting and Tailscale do not remove privacy/legal obligations. This default remains unconfirmed by Lucas.
+### 6.4 Beta data boundary — APPROVED BY LUCAS (26/12/2026)
+**Decision:** Synthetic/non-personal data only until OQ-014 is approved. No real learner data may be entered or synchronized before that gate is explicitly cleared.  
+**Summary:** A private beta is still processing personal data if real learner records are entered. Mac hosting and Tailscale do not remove privacy/legal obligations. This is an approved restriction, not a waiver of OQ-014.
 
 ### 6.5 JWT trust configuration and identity provider — PENDING
 **Recommendation:** Choose one established identity provider only after checking its access-token contract; require exact issuer and audience validation against a pinned/trusted JWKS source.  
