@@ -103,8 +103,8 @@ Each item below is still pending. The recommendation is a proposal, not an infer
 **Summary:** Cloudflare Workers/D1 is a later option, not an automatic fallback. A VPS preserves the Node/Fastify + PostgreSQL shape with less migration work. Lucas must set the monthly ceiling and decide what event justifies paying for hosting.
 
 ### 6.11 Local Docker stack transition — PROPOSAL ONLY
-**Recommendation:** After the own-sync API and its acceptance tests are ready, stop using the PowerSync container for the beta and retain PostgreSQL, the API and the local reverse proxy as needed.  
-**Summary:** The PowerSync container becomes unused under this decision, but no container should be removed or stopped now. First inventory compose dependencies, environment variables, volumes and any PowerSync-specific PostgreSQL publication/slot state. Do not delete publications, replication slots, volumes or change WAL settings without a separately approved task.
+**Recommendation:** After the own-sync API and its acceptance tests are ready, retire the PowerSync service from the beta Compose topology; retain PostgreSQL and repurpose the existing API placeholder for Fastify. Keep Caddy only if it remains useful as a local reverse proxy.  
+**Summary:** The PowerSync container becomes unused under this decision, but no container should be removed or stopped now. Own-sync does not require PowerSync's logical-replication subscriber, PowerSync publication/slot or bucket-storage database. Inventory the actual Compose dependencies, environment variables, mounts and PostgreSQL replication state first. The existing broad `powersync` publication and any slot are evaluation scaffolding: do not delete or alter them, and do not change `max_slot_wal_keep_size`, without a separately approved cleanup task. Pin ARM64-compatible images and measure the complete stack against the Mac's 8 GB shared memory budget before accepting it.
 
 ## 7. Implementation and operational boundaries
 
