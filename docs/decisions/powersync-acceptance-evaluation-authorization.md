@@ -2,12 +2,19 @@
 Work item: LLP-ARCH-013 — Record bounded PowerSync evaluation authorization
 
 Decision ID: LLP-DEC-013
-Status: Authorized — bounded evaluation only
+Status: Closed for the selected private beta — PowerSync evaluation no longer required (26/12/2026). Historical authorization retained; no own-sync work is authorized by this record.
+
+## Closure by LLP-DEC-018
+
+Lucas selected Mac + application-owned sync API + PostgreSQL. The PowerSync-specific evaluation authorization is therefore unused and closed for this beta. Do not execute remaining PowerSync-specific evaluation tasks for this beta. Nothing in this closure authorizes own-sync implementation, local commands, installs, containers, database changes or deployment.
+
+## Historical decision
+
 Date: 22/12/2026
 Approver: Lucas
 Related: LLP-DEC-011, LLP-DEC-012, V0-002A, V0-006; PowerSync acceptance evaluation plan
 
-## Decision
+undefined
 
 Lucas authorizes the bounded PowerSync technical acceptance evaluation required by LLP-DEC-011, as a separate pre-implementation activity.
 
