@@ -1,9 +1,9 @@
 # PowerSync + PostgreSQL vs application-owned sync on Cloudflare
 
-**Plain-language summary for Lucas:** PowerSync is the lower-sync-engineering option, but its free hosted service deactivates after inactivity and its native JWT configuration documents audience validation, not the issuer check required by C1-B. Self-hosting removes PowerSync Cloud's pause but adds a continuously running service, two PostgreSQL roles (source and bucket storage), hosting cost/operations, and an unproven issuer-validation gateway.  
-**The alternative:** Cloudflare Workers + D1 avoids a persistent server and has no published inactivity pause, while a small API can strictly validate the original JWT. I recommend evaluating TanStack DB with browser OPFS/SQLite persistence and its durable offline outbox; this still means we own the sync protocol and conflict rules.  
-**My recommendation is conditional, not a decision:** prefer Cloudflare for this small synthetic-data beta if its Brazil write latency and browser durability pass tests; otherwise prefer self-hosted PowerSync on a paid Brazil-region host with a proven authentication gateway, not PowerSync Cloud Free.  
-**Nothing in this document changes an approved decision. Lucas must explicitly choose the architecture and its tradeoffs before implementation.**
+**Plain-language summary for Lucas:** The MacBook M1 remains a viable no-VPS-cost host for a tiny private beta if everyone accepts downtime and testers use Tailscale. Keeping the existing Mac + PowerSync stack does **not** fix C1-B: PowerSync still lacks native issuer validation unless every client-facing path is protected by a proven API gateway.  
+**A second Mac route is possible:** run an application-owned Node/Fastify sync API on the Mac with PostgreSQL. That API validates the original JWT's issuer and audience; the same pull/push protocol can later move to Cloudflare Workers/D1 or a VPS. This is custom sync work, not PowerSync.  
+**Recommendation across the three:** prefer Mac + own-sync API for the smallest zero-hosting-cost beta if downtime is acceptable and the protocol is designed to be portable; choose Cloudflare if Brazil write latency passes and host-independent availability matters; choose Mac + PowerSync only after the issuer gateway is proven.  
+**Nothing is decided:** this is research/recommendation only. Lucas must approve the architecture, access model, downtime, data boundary and later hosting path.
 
 **Date checked:** 26/12/2026  
 **Branch:** `design/v0-plan-revision-2`  
@@ -12,7 +12,7 @@
 
 ## 1. Executive recommendation
 
-For a tiny private beta with a hard preference for $0 hosting and no inactivity suspension, the Cloudflare architecture is the better candidate:
+For a tiny private beta, the best choice depends on whether Lucas accepts host downtime. Mac + own-sync is the lowest-cost temporary host; Cloudflare is better when host-independent availability matters, subject to Brazil latency tests:
 
 **React/TypeScript PWA → TanStack DB → browser OPFS-backed SQLite persistence + durable offline mutation outbox → TypeScript Worker API → D1.**
 
@@ -71,6 +71,40 @@ The application's API remains responsible for accepted writes, identity binding,
 | **Migration to PostgreSQL** | Already PostgreSQL. Standard PostgreSQL backup/restore and schema migrations; provider-specific extensions and replication settings still need review. | D1 is SQLite. Export and transform schema/data to PostgreSQL. Keep portable SQL, stable IDs, explicit timestamps/versions, and avoid SQLite-only behavior. The API boundary makes this manageable, not automatic. |
 | **Operational burden** | High when self-hosted: patching, TLS, firewall, secrets, backups, WAL/slot monitoring, PowerSync compaction and service health. Lower with PowerSync Cloud, but Cloud Free pause and Pro cost remain. | Low infrastructure operations. We own API correctness, D1 backup/export/restore, quota monitoring, Worker deployment and Cloudflare account controls. |
 | **Lock-in** | PostgreSQL is portable; PowerSync SDK, Sync Streams, bucket storage and token integration are service-specific. | HTTP contract is portable; D1 SQL/bindings and TanStack collection adapters are replaceable. SQLite-to-Postgres data migration is the main data portability cost. |
+
+## 3. MacBook M1 + Tailscale as a third candidate
+
+The earlier 8bdd944 assessment remains valid: an M1 MacBook with 8 GB unified memory can plausibly host a tiny private beta, but it is not an always-on server. The ARM64 image families for PostgreSQL, PowerSync Service, Caddy and Node were assessed as supported; verify the exact pinned image manifest/digest before using it. Memory is tight because macOS and Docker Desktop's Linux VM share the same 8 GB. A small-load memory test and backup/restore drill are required before relying on it.
+
+Use Tailscale private access (e.g. Serve) rather than opening router ports or exposing PostgreSQL/PowerSync directly. Every tester must be able to install Tailscale and be invited to the tailnet. Tailscale controls reachability; it does not replace application JWT validation or per-user authorization. The service will be unavailable when the Mac sleeps, loses power/network, restarts or is maintained. Clients must keep durable local data and retry sync when the Mac returns.
+
+### Mac candidate A: keep the existing PowerSync + PostgreSQL stack
+
+This is operationally plausible and preserves PowerSync's local SQLite, upload queue, replication and checkpoints. **It does not solve the issuer blocker.** The PowerSync issuer-validation limitation is independent of CPU architecture and hosting location. C1-B remains blocked unless a trusted API gateway validates the original token's signature, exact issuer, audience, expiry and required claims, then issues a short-lived internal token—and every client-facing route is forced through that gateway with no bypass. This gateway design is not yet proven. The Mac is not a reason to weaken strict authentication.
+
+### Mac candidate B: replace PowerSync with an application-owned API on the Mac
+
+This is a viable alternative: run the existing Node/Fastify API and PostgreSQL on the Mac, with no PowerSync Service or bucket-storage database. The API validates the original JWT (signature/JWKS, algorithm allow-list, exact issuer, exact audience, expiry, subject and authorization) on every protected request. The PWA uses a durable local store and outbox, such as TanStack DB with OPFS/SQLite persistence plus offline-transactions. The API implements the same pull/push protocol, cursors, idempotency, change feed, tombstones and domain-specific conflicts described for Cloudflare.
+
+This avoids the PowerSync issuer blocker because PowerSync is no longer in the request path. It does **not** avoid custom sync engineering: the application owns the protocol and must test replay, partial failures, convergence, account isolation, schema evolution and recovery. It is likely lighter than the full PowerSync stack because it removes the PowerSync service and bucket store, but 8 GB memory suitability is unmeasured.
+
+Keep the protocol and domain rules independent of Fastify and database-specific SQL: stable HTTP endpoints, versioned cursors, stable mutation IDs, base versions, append-only change events and explicit conflict responses. This makes the API portable to a paid VPS with Node/Fastify + PostgreSQL. Moving it to Cloudflare later requires adapting Fastify handlers to Workers and the PostgreSQL repository/schema to D1/SQLite; the protocol and domain rules can remain the same. It is not a zero-effort host migration.
+
+### Three-way comparison for the Mac candidate
+
+| Criterion | Mac + existing PowerSync/PostgreSQL | Mac + own-sync API/PostgreSQL |
+|---|---|---|
+| Cost / pause | No VPS bill; no provider inactivity pause, but Mac sleep/power/network causes downtime. | Same host cost and downtime; fewer services may reduce resource pressure. |
+| Issuer / audience | Still hits C1-B unless a mandatory gateway validates issuer and audience and blocks bypass. | Fastify validates issuer and audience directly; no PowerSync issuer limitation. |
+| Offline correctness | PowerSync supplies local SQLite, queued writes and replication; existing browser/device acceptance gate still applies. | Durable local store/outbox plus custom pull/push; client stays usable during Mac downtime but sync waits. |
+| Conflict handling | Backend still owns domain validation and conflict policy. | Entire sync conflict protocol is application-owned; no blind last-write-wins for learning evidence. |
+| Implementation effort | Less sync code, but gateway proof and PowerSync acceptance remain. | More engineering/testing for sync; conventional Node/PostgreSQL deployment is straightforward. |
+| Brazil latency | Potentially good local path, limited by home upload/network and Tailscale routing. | Same local-network advantage; test from each tester's actual network. |
+| Security / testability | Private Tailscale access is not auth; gateway bypass and cross-user isolation need negative tests. | One API security boundary; test JWT failures, cross-user access, replay, idempotency and recovery. |
+| Migration | Move Compose services and PostgreSQL to a Linux VPS; preserve PowerSync adapter. | Move Node/Fastify + PostgreSQL to VPS by backup/restore; or adapt the same HTTP protocol to Workers/D1. |
+| Operational burden | Mac, Docker, PostgreSQL, PowerSync, bucket storage, gateway, backups and Tailscale. | Mac, Docker, PostgreSQL, API, backups and Tailscale; less infrastructure, more application responsibility. |
+
+**Mac recommendation:** if Lucas accepts downtime and private Tailscale-only access, Mac + own-sync API is the strongest temporary beta option: no VPS cost, strict JWT checks live in the application API, and the protocol can later move to a VPS or be adapted to Cloudflare. Choose Mac + PowerSync only if the issuer gateway is proven end-to-end. If the beta must be available while the Mac sleeps, use Cloudflare after the latency/CPU/durability tests or pay for a reliable host.
 
 ## 4. Cost and pause details
 
@@ -150,7 +184,7 @@ Whichever architecture is chosen, these are mandatory:
 
 ### Recommendation
 
-**Choose Cloudflare Workers + D1 + TanStack DB (OPFS SQLite persistence) + durable offline outbox for the private beta, conditionally.**
+**Prefer Mac + application-owned Node/Fastify sync API + PostgreSQL for the first tiny beta if Lucas explicitly accepts downtime and Tailscale-only access.** This avoids monthly hosting cost and the PowerSync issuer blocker while preserving a portable HTTP sync protocol. If host downtime is unacceptable, prefer Cloudflare Workers + D1 + TanStack DB only after Brazil latency, Worker CPU and browser durability tests pass. Mac + existing PowerSync is third choice until its issuer-validating gateway is proven.
 
 Reasons:
 - It best satisfies the hard no-inactivity-pause and zero-hosting-cost constraints currently under consideration.
@@ -166,20 +200,20 @@ Conditions before implementation:
 - Write the protocol and failure matrix before coding; use append-only change events, idempotency, version checks and explicit conflicts.
 - Keep synthetic/non-personal data only until OQ-014 is resolved and approved.
 
-**Fallback:** if Cloudflare latency or implementation/test burden fails, use self-hosted PowerSync Open Edition + PostgreSQL on a paid Brazil-region VPS, with an independently validated JWT gateway and explicit owner acceptance of operations/cost. Do not select PowerSync Cloud Free for a beta that must not deactivate after inactivity. Do not weaken the issuer requirement to preserve the original choice.
+**If Mac downtime becomes unacceptable:** move the own-sync API and PostgreSQL to a paid Brazil-region VPS (same protocol and conventional runtime), or adapt the API to Workers and data to D1 after measuring latency. If Lucas prefers PowerSync, self-host it with PostgreSQL on a paid Brazil-region host only after a mandatory issuer-validating gateway is proven. Do not select PowerSync Cloud Free for a beta that must not deactivate after inactivity; do not weaken issuer validation.
 
 ## 8. Approved decisions affected
 
 This comparison does not itself amend any decision.
 
-| Existing record | Effect if Lucas chooses Cloudflare | Effect if Lucas keeps PowerSync |
+| Existing record | If Cloudflare own-sync is chosen | If PowerSync is kept | If Mac hosts the beta |
 |---|---|---|
 | **LLP-DEC-003 — local-first synchronization** | Keep. Local-first plus backend sync remains. | Keep. |
 | **LLP-DEC-010 — web-first PWA** | Keep. React/TypeScript/Vite PWA remains. | Keep. |
-| **LLP-DEC-011 — technology foundation** | Must be formally revised: replace PowerSync/OPFS SDK sync with TanStack DB + OPFS SQLite/outbox; replace Node/Fastify + PostgreSQL backend with Worker API + D1. React/TypeScript/Vite remains. | Keep the selection, but record the authentication gateway and hosting choice as unresolved conditions. |
+| **LLP-DEC-011 — technology foundation** | Must be formally revised: replace PowerSync/OPFS SDK sync with TanStack DB + OPFS SQLite/outbox; replace Node/Fastify + PostgreSQL backend with Worker API + D1. React/TypeScript/Vite remains. | Keep the selection, but record the authentication gateway and hosting choice as unresolved conditions. | Mac + PowerSync retains the selected stack but needs gateway/hosting conditions. Mac + own-sync formally replaces PowerSync with application-owned sync while retaining Node/Fastify + PostgreSQL; Mac is temporary hosting. |
 | **LLP-DEC-012 — architecture contracts/boundaries** | Keep domain/application independence and adapter boundaries; update infrastructure adapters and add explicit sync protocol contracts. | Keep; add gateway and PowerSync deployment/auth contracts. |
-| **LLP-DEC-013 — PowerSync acceptance authorization** | Do not treat it as authorization for Cloudflare work. If Cloudflare is selected, formally close/supersede the PowerSync-specific evaluation gate and define a separate acceptance plan for Worker/D1/TanStack. | Remains applicable. Its authorization is bounded to local synthetic evaluation; local install/execution still requires a separate exact runner task. |
-| **V0-029 — hosting assessment** | Reopen/supersede the PowerSync/Node/Postgres shortlist for the beta backend; assess Cloudflare account/region/quotas and data-export controls. | Keep as the hosting baseline, but update with current PowerSync Cloud pause/cost and issuer-gateway findings. |
+| **LLP-DEC-013 — PowerSync acceptance authorization** | Do not treat it as authorization for Cloudflare work. If Cloudflare is selected, formally close/supersede the PowerSync-specific evaluation gate and define a separate acceptance plan for Worker/D1/TanStack. | Remains applicable. Its authorization is bounded to local synthetic evaluation; local install/execution still requires a separate exact runner task. | Mac + PowerSync remains subject to the PowerSync gate and issuer gateway proof. Mac + own-sync requires Lucas to supersede/close the PowerSync-specific gate and approve a new own-sync acceptance plan. |
+| **V0-029 — hosting assessment** | Reopen/supersede the PowerSync/Node/Postgres shortlist for the beta backend; assess Cloudflare account/region/quotas and data-export controls. | Keep as the hosting baseline, but update with current PowerSync Cloud pause/cost and issuer-gateway findings. | Add MacBook M1 + Tailscale as temporary low-availability hosting, with a later VPS cutover path. |
 | **OQ-013 — sync/auth/conflict contracts** | Resolve with the pull/push protocol, JWT rules, cursor, idempotency, conflict, recovery and migration decisions. | Resolve with PowerSync Sync Streams, gateway/token exchange, write endpoint, replication and WAL operations. |
 | **OQ-014 — privacy/legal gate** | Remains a hard gate before any personal learner data is stored or synchronized. | Same. |
 
@@ -187,11 +221,11 @@ This comparison does not itself amend any decision.
 
 No implementation is authorized until Lucas explicitly decides:
 
-1. **Architecture:** keep PowerSync + PostgreSQL, or replace it for the beta with Workers + D1 + TanStack DB? My recommendation is Cloudflare, subject to the tests in §7.
+1. **Sync architecture and initial host:** keep PowerSync + PostgreSQL, or replace it with application-owned sync? If replacing it, choose Mac + Node/Fastify + PostgreSQL or Cloudflare Workers + D1. My recommendation is Mac own-sync if downtime is acceptable; Cloudflare if it is not and latency passes.
 2. **Local durability tradeoff:** if choosing Cloudflare, accept TanStack's browser OPFS/SQLite persistence plus separate durable outbox as the replacement for PowerSync's local SQLite/sync engine? The browser matrix must pass; no silent fallback.
-3. **Brazil latency and free-tier limits:** accept D1's lack of a South America primary region and its free quotas, provided a measured Recife proof-of-concept meets an agreed response-time threshold? If not, accept a paid Brazil-region PostgreSQL host.
+3. **Downtime and access:** accept the Mac being offline during sleep, power/network failure and maintenance, and require every tester to use Tailscale? Or require browser-only access independent of the Mac? If the latter, choose Cloudflare after latency tests or a paid Brazil-region host.
 4. **Authentication contract:** confirm the exact expected JWT issuer, audience and JWKS endpoint (do not publish secrets). If choosing PowerSync, explicitly accept a gateway-based issuer-validation design only after it proves that no client can bypass the gateway; otherwise PowerSync remains blocked by C1-B.
-5. **Hosting/operations and budget:** if choosing PowerSync, choose among PowerSync Cloud Pro plus hosted PostgreSQL, self-hosted PowerSync/PostgreSQL on a paid host, or a deliberately limited local-hosted experiment. Confirm whether the R$5–15/month target can be exceeded; the currently verified managed/hosted options do not provide a reliable always-on PowerSync + PostgreSQL stack within that budget. If choosing Cloudflare, accept its free quotas and account/provider risk.
+5. **Budget and migration:** confirm whether R$5–15/month remains a strict ceiling and when a paid Brazil VPS is acceptable. For Mac own-sync, approve a portable HTTP protocol and PostgreSQL backup/restore path; for Cloudflare, accept D1-to-PostgreSQL migration work; for PowerSync, accept host operations and gateway proof.
 6. **Beta data boundary:** reconfirm synthetic/non-personal data only until OQ-014 is separately resolved and approved.
 
 These are the complete owner decisions needed to select the architecture and authorize its next design/acceptance work. A selection does not authorize account creation, installation, local execution, deployment, spending, DNS/firewall changes, real learner data or CI.
