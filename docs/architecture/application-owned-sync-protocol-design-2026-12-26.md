@@ -42,6 +42,24 @@ After token validation, resolve `sub` to an internal principal and then to the p
 
 Reject unknown, disabled, unlinked or unauthorized principals. Do not create an account or learner implicitly as a side effect of a sync request. Membership changes and account recovery require separate authenticated application flows and audit records.
 
+## 2.3 Mapping to V0-008 logical record families
+
+The learner-data push/pull feed is limited to the V0-008 learner-owned source families:
+
+| V0-008 logical family | Own-sync treatment |
+|---|---|
+| Attempt | Client-created stable source record; upload idempotently; preserve referenced content/assessment versions and device origin. |
+| Response observation | Separate immutable source observation; upload independently with stable record and mutation IDs. |
+| Evidence interpretation/scoring | Versioned, provenance-bearing record linked to its observation/attempt; append a new interpretation when corrected. |
+| Correction/invalidation/supersession | Append-only linked record; never update the original observation to erase history. |
+| Review-state mutation | Upload review events/mutations with policy/version context; derive current scheduling state from canonical events and approved rules. |
+| Learner/account binding | Server-owned mapping from authenticated principal to learner; never created implicitly by a sync upload. |
+| Immutable content versions/releases | Separate server-to-client distribution flow; clients do not upload or mutate canonical releases. |
+| Estimates, aggregates and schedule projections | Derived state; not treated as source evidence or accepted as an arbitrary client overwrite. |
+| Sync metadata | Mutation receipts, feed events, cursors and tombstones; infrastructure metadata, not learner proficiency data. |
+
+The sync API therefore does not collapse an attempt, response observation, score, correction and derived estimate into one mutable “progress” row. Content release distribution is deliberately separate from learner-source upload/download. This follows V0-008 §§3–5 and the V0-003A–D contracts.
+
 ## 3. Authentication: strict JWT validation in Fastify API
 
 The API is the sole public application security boundary. Use a maintained JOSE implementation and a configured trust profile. For every protected endpoint:
@@ -125,6 +143,17 @@ The client applies each page and persists the resulting cursor in one local data
 ### 5.1 Deletes and tombstones
 
 A delete is a change-feed tombstone, not an invisible hard delete. Retain tombstones until a documented retention/compaction policy can prove that supported clients have passed the deletion checkpoint or have been forced through a full resnapshot. For the private beta, prefer retaining tombstones and avoiding compaction rather than optimizing storage prematurely.
+
+## 5.2 Shared content and derived-state distribution
+
+V0-008 separates learner-owned bidirectional source records from governed immutable content and derived state. The pull/push endpoints in this design are for authorized learner records and their synchronization metadata; they are not a generic bidirectional table replication mechanism.
+
+- **Content releases:** publish immutable content objects, assessment/rubric versions and release manifests through a distinct server-to-client download path (for example, a versioned manifest plus immutable asset URLs). Clients verify version, compatibility and release status before activation. Client sync requests never create or modify canonical content.
+- **Historical references:** attempts and observations retain the exact content, assessment and rubric version identifiers used at the time. A newer release must not rewrite historical references.
+- **Derived estimates and projections:** compute from eligible source evidence under named policy versions, or distribute them as explicitly versioned caches. They are not accepted as independent source facts from a client.
+- **Operational metadata:** cursors, receipts, tombstones and retry state stay separate from learner-domain evidence and are excluded from proficiency calculations.
+
+The precise content delivery/cache policy, release authorization and whether derived projections are recomputed on-device or server-side remain separate design decisions. This sync protocol does not silently resolve them.
 
 ## 6. Conflict and convergence rules
 
