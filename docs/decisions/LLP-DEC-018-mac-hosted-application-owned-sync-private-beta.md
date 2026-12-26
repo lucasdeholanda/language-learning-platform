@@ -58,6 +58,8 @@ Its design covers:
 
 This protocol is a design proposal, not an implementation authorization. The exact issuer, audience, JWKS endpoint and token profile are not yet known and must be supplied by Lucas before the API can be configured.
 
+The proposed gated implementation sequence, including prototype review, identity, server sync, client durability, backup/restore and Mac deployment gates, is recorded in [Mac Beta Sync API — Architect-Approved Implementation Plan](../architecture/mac-beta-sync-api-implementation-plan-2026-12-26.md). It is a plan proposal awaiting Lucas's approval; it does not authorize implementation.
+
 ## 6. Remaining Lucas decisions
 
 Each item below is still pending. The recommendation is a proposal, not an inferred approval.
