@@ -1,7 +1,7 @@
 # Demo/V0 Technology Foundation
 
 Decision ID: LLP-DEC-011
-Status: Approved selection; conditional implementation gate remains
+Status: Original selection; PowerSync portion superseded for the private beta by LLP-DEC-018
 Date: 22/12/2026
 Resolves: OQ-002
 Related: LLP-DEC-004, LLP-DEC-010, V0-002A
@@ -15,7 +15,7 @@ Lucas approved the following technology foundation for the demo/V0 and intended 
 | Initial platform | Responsive, installable web-first PWA; browser use on desktop and phones, installed or not |
 | Client UI | React + TypeScript |
 | Client build tooling | Vite |
-| Local database and synchronization | PowerSync Web with persistent OPFS-backed SQLite |
+| Local database and synchronization | Application-owned versioned HTTP sync protocol; durable client persistence/outbox adapter remains to be selected and tested |
 | Backend runtime | Node.js 26 LTS + TypeScript |
 | Backend HTTP framework | Fastify, organized as a modular monolith |
 | Server database | PostgreSQL 18.x |
@@ -23,7 +23,7 @@ Lucas approved the following technology foundation for the demo/V0 and intended 
 
 The initial platform decision is also recorded in [LLP-DEC-010](web-first-pwa.md). Native app distribution remains deferred until a concrete requirement justifies it.
 
-## Mandatory PowerSync acceptance gate
+## Historical PowerSync acceptance gate — superseded for the private beta
 
 PowerSync is the selected intended synchronization technology, but it is **not authorized for implementation until a bounded technical acceptance evaluation passes**. The evaluation must:
 
@@ -62,7 +62,7 @@ The evaluation in [demo-v0-technology-evaluation](../architecture/demo-v0-techno
 - OQ-016 remains open for accounts/business model; no identity vendor or account policy is selected.
 - Hosting and operational ownership remain Lucas's gate.
 - V0-002B architecture/package boundaries and V0-003A–D contracts were approved under LLP-DEC-012. V0-006 design is unlocked; workspace implementation remains separately gated.
-- The PowerSync acceptance evaluation is authorized under LLP-DEC-013, but local installation/service execution requires a separate approved runner task. It is a mandatory pre-implementation gate and is not itself implementation authorization.
+- The PowerSync-specific gate and authorization in LLP-DEC-013 are closed as unnecessary for the selected private-beta path. Do not run remaining PowerSync evaluation tasks for this beta. The own-sync design and acceptance gates are separate; this record does not authorize implementation.
 
 ## Approval
 
