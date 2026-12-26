@@ -19,7 +19,7 @@ Non-negotiable constraints:
 - Download progress is checkpointed only after the client has durably applied the complete page.
 - Evidence is append-only. Corrections and invalidations are new, linked records; synchronization never silently rewrites evidence.
 - No generic last-write-wins policy for learning evidence, progress, content or learner-model state.
-- No personal learner data is allowed until OQ-014 is resolved and separately approved. The beta remains synthetic/non-personal meanwhile.
+- No personal learner data is allowed until OQ-014 is resolved and separately approved. Synthetic/non-personal data only is the recommended beta default, but Lucas has not yet confirmed that default.
 - This is a protocol design, not authorization to implement, install, configure, deploy or change a database.
 
 ## 2. Identity and authorization model
@@ -215,6 +215,6 @@ A migration rehearsal with synthetic data is required before any move involving 
 
 ## 11. Remaining owner decisions
 
-This design deliberately leaves the following owner choices open: exact identity provider and JWT trust values; principal/learner/account cardinality and invitations; Tailscale-only access; acceptable Mac downtime; daily encrypted off-device backup destination/ownership; synthetic-only beta boundary and OQ-014 privacy gate; supported browser/device matrix and local OPFS durability; conflict UX for mutable records; retention/export/deletion policy; and the point at which a paid Brazil-region host replaces the Mac.
+This design deliberately leaves the following owner choices open: exact identity provider and JWT trust values; principal/learner/account cardinality and invitations; Tailscale-only access; acceptable Mac downtime; daily encrypted off-device backup destination/ownership; synthetic-only beta boundary and OQ-014 privacy gate; supported browser/device matrix and local durable-store/outbox behavior; conflict UX for mutable records; retention/export/deletion policy; and the point at which a paid Brazil-region host replaces the Mac.
 
 See LLP-DEC-018 for the concise decision register and recommendations. No implementation or local Docker change is authorized by this design.
