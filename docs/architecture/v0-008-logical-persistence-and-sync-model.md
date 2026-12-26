@@ -23,7 +23,8 @@ This proposal is subordinate to:
 
 - LLP-DEC-001 — conceptual learner model.
 - LLP-DEC-003 — local-first with backend synchronization.
-- LLP-DEC-011 — approved technology foundation and mandatory PowerSync acceptance gate.
+- LLP-DEC-011 — original technology foundation, amended for the private beta by LLP-DEC-018.
+- LLP-DEC-018 — Mac-hosted application-owned sync API + PostgreSQL selection for the private beta.
 - LLP-DEC-012 — approved V0-003A–D domain/evidence/content contracts and V0-002B architecture boundaries.
 - LLP-DEC-014 — approved evidence-quality/applicability and related architecture follow-ups.
 - V0-004 — evidence quality, independence and correction contract.
@@ -182,7 +183,7 @@ The logical families above may later be represented by:
 
 The preferred direction for source evidence is **append-oriented records plus explicit derived projections**, because it best preserves the approved history and correction semantics. This is a logical design preference, not approval of event sourcing as a full architecture. A conventional relational model with immutable source rows and linked correction rows can satisfy the same requirements and may be simpler.
 
-Do not decide physical tables, primary-key encoding, JSON versus typed columns, ORM mapping, indexes, PostgreSQL row-level security, PowerSync streams or publication membership until the detailed contracts and PowerSync gate are complete.
+Do not decide physical tables, primary-key encoding, JSON versus typed columns, ORM mapping, indexes or PostgreSQL row-level security until the detailed own-sync contracts and acceptance gates are complete. PowerSync streams/publication membership are not part of the selected private-beta design.
 
 ## 10. Unresolved decisions, alternatives and decision owners
 
@@ -191,7 +192,7 @@ Do not decide physical tables, primary-key encoding, JSON versus typed columns, 
 | ID / topic | Alternatives and tradeoffs | Current recommendation | Decision authority |
 |---|---|---|---|
 | OQ-013A — anonymous/local learner before account | (A) require sign-in before any learner record; simplest identity/sync but weak offline onboarding. (B) create a local anonymous learner and later link it to an account; best local-first continuity but merge, duplicate-account and recovery complexity. (C) allow local-only use indefinitely with export/import; fails the approved multi-device V0 direction unless treated only as a limited pre-account state. | B as a candidate, with an explicit linking/merge protocol and no cross-device sync before authenticated binding. | **Lucas required** for account/onboarding promise; detailed identity mechanics can be proposed by ChatGPT after that choice. |
-| OQ-013B — source record transport | (A) direct record replication through PowerSync; lower custom transport work but depends on accepted PowerSync authorization/issuer and conflict capabilities. (B) application-owned authenticated upload/download API; more control over issuer, validation and conflicts but more implementation/operations. (C) hybrid: PowerSync only for narrowly authorized read/download or eligible records, API for writes/corrections; more complexity and two paths to secure. | Keep PowerSync conditional; do not use it for any flow that cannot enforce authenticated learner ownership and strict issuer validation. Evaluate B and C if vendor cannot provide native issuer enforcement. | **Lucas required** to accept provider/security tradeoff. Vendor response is evidence, not approval. |
+| OQ-013B — source record transport | (A) PowerSync replication; lower custom transport effort but not selected for this beta. (B) application-owned authenticated upload/download API; direct control over issuer validation, authorization and domain conflicts at higher implementation effort. (C) hybrid; more moving parts and two paths to secure. | **Selected for the private beta by LLP-DEC-018:** B, hosted on Mac with Node/Fastify + PostgreSQL. Cloudflare Workers/D1 remains a later alternative. | Architecture choice approved by Lucas; detailed protocol acceptance and implementation remain gated. |
 | OQ-013C — server acceptance and local pending writes | (A) durable per-record acknowledgement; precise recovery and idempotency but more metadata. (B) batch acknowledgement; efficient but partial-batch and replay rules required. (C) cursor-based change feed; scalable but requires snapshot/cursor recovery semantics. | Per-record stable identity and durable acknowledgement as the minimum logical guarantee; batch/cursor optimization can be layered later. | ChatGPT may specify technical contract; Lucas approval required if recovery/data-loss promise or operational cost changes. |
 | OQ-013D — concurrent source-record correction | (A) reject and quarantine conflict for explicit reconciliation; safest history, more support burden. (B) append competing correction records and require deterministic adjudication; preserves history but more complex. (C) automated merge only for provably commutative fields; narrower automation, formal invariants required. | A for non-commutative correction conflicts; C only for fields proven commutative. Never LWW for evidence. | ChatGPT can propose technical policy; **Lucas required** for user-facing recovery/manual-review burden. |
 | OQ-013E — review scheduling cross-device | (A) synchronize review events and derive schedule on each device; reproducible but clock/policy version complexity. (B) synchronize versioned schedule state; simpler reads but concurrent updates need conflict policy. (C) server-authoritative scheduler; simpler global ordering but can weaken offline autonomy unless local provisional state is reconciled. | A is the best fit to offline operation, with explicit device-time provenance and deterministic policy versioning; final algorithm remains OQ-007. | **Lucas required** for product behavior when devices disagree; ChatGPT can specify a technical proposal. |
@@ -209,7 +210,7 @@ Do not decide physical tables, primary-key encoding, JSON versus typed columns, 
 The following cannot be closed by technical design alone:
 
 1. Whether V0 permits anonymous local study before account creation and how account linking should work.
-2. Which synchronization/security tradeoff is acceptable if PowerSync cannot meet strict issuer enforcement; no vendor request has been sent and its approval remains pending.
+2. The private-beta sync/security architecture is selected as application-owned API by LLP-DEC-018. Exact JWT trust configuration and account mapping remain pending; the PowerSync vendor request is no longer needed and nothing was sent.
 3. The learner privacy policy: data categories, raw response/media retention, consent, sharing, deletion, retention and portability; obtain appropriate legal input.
 4. Account lifecycle, one-versus-multiple learners per account and any business-model implications.
 5. The promised recovery level for device loss, unacknowledged writes and backups.
@@ -229,7 +230,7 @@ The following remain unresolved or blocked:
 - Hosting provider, region, operations owner and cost.
 - Export/import format, encryption and recovery procedure.
 - Physical PostgreSQL schema, indexes, constraints, RLS and migrations.
-- PowerSync stream definitions, table allowlist and publication membership.
+- Own-sync endpoint contracts, per-record receipts, ordered feed/cursors, schema compatibility and acceptance tests. PowerSync stream definitions/publication membership are not required for the selected beta.
 - API endpoints, request/response envelopes, cursors and acknowledgement protocol.
 - Statistical estimate persistence/recomputation policy and scheduler policy.
 - UX, consent, account linking, conflict resolution and recovery presentation.
@@ -242,7 +243,7 @@ Hard implementation gates remain those in V0-008: V0-001, V0-002A, V0-003A/B/D, 
 2. ChatGPT converts the selected owner directions into detailed OQ-013 identity, authorization, record-transfer, idempotency, conflict and recovery contracts.
 3. Obtain Lucas's exact JWT issuer, audience and trusted JWKS configuration; configure no issuer values by guesswork and do not weaken issuer validation.
 4. Complete own-sync acceptance testing against the API's actual authorization boundary, including wrong issuer/audience, signature, expiry, cross-learner access, idempotency, durable acknowledgements and cursor recovery.
-5. Only after those prerequisites, design the physical PostgreSQL schema and exact sync allowlist as separate reviewed artifacts.
+5. Only after the protocol and privacy prerequisites, design the physical PostgreSQL schema, constraints and endpoint-level record allowlist as separate reviewed artifacts.
 6. Treat export/import, backup/restore and cross-device recovery as explicit acceptance work, not assumed consequences of replication.
 
 ## 13. Verification and change boundary
