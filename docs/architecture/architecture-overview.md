@@ -33,6 +33,6 @@ Derived from [learning-model](../pedagogy/learning-model.md) and [requirements](
 
 ## Not decided
 
-The platform and technology foundation are selected in LLP-DEC-010/011. The PowerSync acceptance gate remains unexecuted; detailed synchronization protocol, identity/account model, hosting, speech technology and analytics remain open or gated. npm workspaces are selected; V0-004/V0-011A are approved; V0-005 governance is not yet operational. V0-002B boundaries are approved; workspace implementation is not. The local-first/backend-synchronization direction itself is approved by [LLP-DEC-003](../decisions/local-first-synchronization.md); see [open-questions](../decisions/open-questions.md) for unresolved details.
+The platform and technology foundation are selected in LLP-DEC-010/011. The PowerSync acceptance gate is superseded for the beta by LLP-DEC-018; own-sync protocol acceptance, identity/account model, operational defaults, speech technology and analytics remain open or gated. npm workspaces are selected; V0-004/V0-011A are approved; V0-005 governance is not yet operational. V0-002B boundaries are approved; workspace implementation is not. The local-first/backend-synchronization direction itself is approved by [LLP-DEC-003](../decisions/local-first-synchronization.md); see [open-questions](../decisions/open-questions.md) for unresolved details.
 
 Do not infer a choice from any wording in these documents.
