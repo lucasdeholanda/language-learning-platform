@@ -1,11 +1,13 @@
 # V0-008 — Logical Persistence and Synchronization Model
 
-**Status:** Design proposal; not approved for implementation  
+**Status:** Design proposal; not approved for implementation. Synchronization technology assumptions amended by LLP-DEC-018 for the private beta.  
 **Work item:** V0-008 — Implement source evidence persistence and portability  
 **Design artifact:** Logical persistence and synchronization model  
 **Branch:** `design/v0-plan-revision-2`  
 **Date:** 25/12/2026  
 **Authority:** Architecture proposal by ChatGPT; Lucas retains owner approval for product, privacy, identity, operational and UX decisions. Claude executes only separately approved exact handoffs.
+
+**Decision update (26/12/2026):** LLP-DEC-018 selects Mac-hosted application-owned Node/Fastify sync + PostgreSQL for the private beta. The PowerSync-specific selection and evaluation gate in the original version of this model are superseded for that beta. LLP-DEC-003, LLP-DEC-010 and LLP-DEC-012 remain in force. The protocol design is [application-owned-sync-protocol-design](application-owned-sync-protocol-design-2026-12-26.md).
 
 ## 1. Executive summary
 
@@ -43,7 +45,7 @@ Binding constraints:
 6. Content is versioned and released as immutable versions/manifests. Historical attempts retain exact versions.
 7. Backend authorization, learner binding, validation, idempotency and domain conflict policy are application responsibilities. Replication is not authorization.
 8. No personal learner data may be synchronized until OQ-014 is resolved and approved.
-9. The PowerSync acceptance evaluation is a mandatory pre-implementation gate. Its outcome does not waive issuer enforcement or application authorization requirements.
+9. For the private beta, the application-owned API is responsible for strict issuer/audience validation and application authorization as specified by LLP-DEC-018. The old PowerSync acceptance gate no longer applies to this beta.
 10. No database schema or synchronization implementation is authorized by this design.
 
 ## 3. Logical persistence domains
@@ -123,7 +125,7 @@ This is a logical sequence, not a final wire protocol. Authentication, request e
 - **Derived-state refresh:** estimates and projections; rebuildable, policy-versioned and not authoritative over source evidence.
 - **Operational sync metadata:** acknowledgements, cursors and retry state; infrastructure-only, minimized and never used as learner proficiency data.
 
-PowerSync may transport some of these flows only if its accepted capabilities and authorization model meet the approved contracts. This document does not assume that every logical family belongs in one PowerSync stream or even in PowerSync.
+For the selected private beta, application-owned API endpoints transport learner-source uploads and authorized learner-state downloads. Shared immutable content releases remain a separate server-to-client distribution flow. Cloudflare Workers/D1 may be evaluated later; PowerSync is not part of the beta path.
 
 ## 6. Identity and ownership model
 
@@ -214,7 +216,7 @@ The following cannot be closed by technical design alone:
 6. Cross-device review-state behavior where conflicts affect the learner experience.
 7. Hosting provider/region, operational ownership and spending before hosted personal-data use.
 
-ChatGPT can continue to refine technical contracts and recommend options within these boundaries. It must not treat a recommended alternative as an owner decision. The PowerSync vendor request remains a draft pending Lucas's explicit approval of both exact text and destination; nothing has been sent.
+ChatGPT can continue to refine technical contracts and recommend options within these boundaries. It must not treat a recommended alternative as an owner decision. The PowerSync vendor request is no longer needed for the selected beta architecture; nothing was ever sent.
 
 ## 11. Explicit non-decisions and gates
 
@@ -223,7 +225,7 @@ The following remain unresolved or blocked:
 - OQ-013 detailed sync, identity, authorization, conflict, idempotency, retry, convergence, recovery and migration contracts.
 - OQ-014 learner privacy/legal policy.
 - OQ-016 account lifecycle and business model.
-- PowerSync strict issuer validation and the mandatory acceptance evaluation.
+- Application-owned API strict issuer/audience validation, protocol acceptance and browser durability tests. PowerSync strict issuer validation and its evaluation are no longer beta gates.
 - Hosting provider, region, operations owner and cost.
 - Export/import format, encryption and recovery procedure.
 - Physical PostgreSQL schema, indexes, constraints, RLS and migrations.
@@ -238,8 +240,8 @@ Hard implementation gates remain those in V0-008: V0-001, V0-002A, V0-003A/B/D, 
 
 1. Lucas reviews the owner decisions in Section 10, beginning with anonymous/local learner behavior, account model and privacy posture.
 2. ChatGPT converts the selected owner directions into detailed OQ-013 identity, authorization, record-transfer, idempotency, conflict and recovery contracts.
-3. Resolve the PowerSync issuer capability question through the still-unapproved vendor request or verified vendor documentation. Do not weaken issuer validation.
-4. Complete the mandatory PowerSync acceptance evaluation against the actual required authorization boundary. A pass on storage/transport does not prove issuer enforcement unless that is explicitly tested.
+3. Obtain Lucas's exact JWT issuer, audience and trusted JWKS configuration; configure no issuer values by guesswork and do not weaken issuer validation.
+4. Complete own-sync acceptance testing against the API's actual authorization boundary, including wrong issuer/audience, signature, expiry, cross-learner access, idempotency, durable acknowledgements and cursor recovery.
 5. Only after those prerequisites, design the physical PostgreSQL schema and exact sync allowlist as separate reviewed artifacts.
 6. Treat export/import, backup/restore and cross-device recovery as explicit acceptance work, not assumed consequences of replication.
 
