@@ -40,8 +40,18 @@ No effect sizes are reproduced anywhere in this repository. Read the originals f
 | R19 | Bryfonski, L., & McKay, T. H. (2019). TBLT implementation and evaluation: A meta-analysis. *Language Teaching Research, 23*(5), 603–632. | U |
 | R20 | Council of Europe. (2001). *Common European Framework of Reference for Languages.* Cambridge University Press; and Council of Europe (2020), *CEFR Companion Volume.* Portal: https://www.coe.int/en/web/common-european-framework-reference-languages | U |
 
+## Game-based language learning
+
+| Key | Reference | Status | Link |
+|---|---|---|---|
+| R21 | East, M. (2023). Task-Based Language Teaching (TBLT) as a Pedagogical Framework. *The Encyclopedia of Applied Linguistics*. First published 28 December 2023. | V (abstract reviewed) | https://doi.org/10.1002/9781405198431.wbeal20467 |
+| R22 | Chowdhury, M., Dixon, L. Q., Kuo, L.-J., Donaldson, J. P., Eslami, Z., Viruru, R., & Luo, W. (2024). Digital game-based language learning for vocabulary development. *Computers and Education Open, 6*, 100160. | V (abstract reviewed; mixed-methods case study) | https://www.sciencedirect.com/science/article/pii/S2666557324000028 |
+| R23 | He, B., Suñer, F., & Scheirs, V. (2026). Digital Game-Based Learning for Enhancing L2 Speaking Ability: Current Research Trends, Issues, and Future Directions. *Digital Studies in Language and Literature, 3*(3), 520–544. | V (abstract and findings reviewed) | https://doi.org/10.1515/dsll-2025-0006 |
+| R24 | Deng, H., & Mahfoodh, O. H. A. (2026). A Systematic Review of Digital Game-Based Vocabulary Learning: Outcomes, Mechanics, and Challenges. *International Journal of Game-Based Learning, 16*(1). | V (abstract and conclusion reviewed) | https://doi.org/10.4018/IJGBL.415335 |
+
 ## Notes
 
 - The Dunlosky et al. (2013) review of learning techniques is discussed in R11 but not cited directly because it has not been checked.
 - Brazilian Portuguese-specific research has not been reviewed. See [OQ-011](../decisions/open-questions.md#oq-011).
+- The game-based sources are an initial sample, not a systematic review. Their abstracts and selected findings were reviewed; the full texts and the quality of their underlying studies still need appraisal.
 - To upgrade a reference to V, confirm authors, title, year, venue and pages against the publisher or an indexing service, then update this table.
