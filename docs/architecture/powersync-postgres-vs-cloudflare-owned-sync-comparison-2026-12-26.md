@@ -3,11 +3,11 @@
 **Plain-language summary for Lucas:** The MacBook M1 remains a viable no-VPS-cost host for a tiny private beta if everyone accepts downtime and testers use Tailscale. Keeping the existing Mac + PowerSync stack does **not** fix C1-B: PowerSync still lacks native issuer validation unless every client-facing path is protected by a proven API gateway.  
 **A second Mac route is possible:** run an application-owned Node/Fastify sync API on the Mac with PostgreSQL. That API validates the original JWT's issuer and audience; the same pull/push protocol can later move to Cloudflare Workers/D1 or a VPS. This is custom sync work, not PowerSync.  
 **Recommendation across the three:** prefer Mac + own-sync API for the smallest zero-hosting-cost beta if downtime is acceptable and the protocol is designed to be portable; choose Cloudflare if Brazil write latency passes and host-independent availability matters; choose Mac + PowerSync only after the issuer gateway is proven.  
-**Nothing is decided:** this is research/recommendation only. Lucas must approve the architecture, access model, downtime, data boundary and later hosting path.
+**Decision update (26/12/2026):** Lucas approved Mac + application-owned sync API + PostgreSQL for the private beta in [LLP-DEC-018](../decisions/LLP-DEC-018-mac-hosted-application-owned-sync-private-beta.md). Cloudflare/D1 remains a later option. Tailscale access, downtime, daily off-device backups and synthetic-only data are still pending owner confirmation.
 
 **Date checked:** 26/12/2026  
 **Branch:** `design/v0-plan-revision-2`  
-**Status:** Research and recommendation only. No accounts, installations, deployments, DNS, credentials, database changes, infrastructure actions, or execution were performed.  
+**Status:** Historical comparison and recommendation; the private-beta architecture choice is now recorded in LLP-DEC-018. No accounts, installations, deployments, DNS, credentials, database changes, infrastructure actions, or execution were performed.  
 **Scope:** Compare PowerSync + PostgreSQL (hosted and self-hosted) with application-owned sync on Cloudflare Workers + D1, using the best-fitting client persistence/sync library found. Private beta only; synthetic/non-personal data remains the assumed boundary.
 
 ## 1. Executive recommendation
