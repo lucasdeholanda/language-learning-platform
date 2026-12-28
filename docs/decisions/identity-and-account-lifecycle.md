@@ -9,7 +9,7 @@
 
 ## Decision
 
-Keep the application-owned identity model: single-use invitations, Argon2id password hashing, first-party EdDSA access tokens, rotating hashed refresh tokens, one principal per learner. Add a `kid`-based signing-key ring with normal rotation and emergency revocation. Browser sessions are cookie-only and same-origin (HttpOnly, Secure, SameSite=Strict); no tokens are exposed to page JavaScript. Account deletion is a lifecycle: immediate disablement and session revocation, then coordinated deletion/anonymization of learner data (including the change feed) with documented backup retention. `/v1/export` stays out of the public API for now; export is an operator-assisted procedure until the endpoint is validated and completed before any wider beta.
+Keep the application-owned identity model: single-use invitations, Argon2id password hashing, first-party EdDSA access tokens, rotating hashed refresh tokens, one principal per learner. Add a `kid`-based signing-key ring with normal rotation and emergency revocation. Browser sessions use a same-origin refresh-cookie flow: the long-lived refresh credential is stored only in an HttpOnly, Secure, SameSite=Strict cookie, with its cookie path restricted to the session endpoints; the short-lived (15-minute) access token is returned to the page, held in page memory, and sent as a Bearer token. Page JavaScript must never read or persist the refresh credential. The service worker must not cache authentication responses. Account deletion is a lifecycle: immediate disablement and session revocation, then coordinated deletion/anonymization of learner data (including the change feed) with documented backup retention. `/v1/export` stays out of the public API for now; export is an operator-assisted procedure until the endpoint is validated and completed before any wider beta.
 
 ## Scope
 
@@ -21,11 +21,11 @@ GPT's identity review kept the architecture and found the main gaps in key rotat
 
 ## Alternatives and trade-offs
 
-Single manually replaced key (invalidates all tokens); external key service (unneeded complexity); immediate hard delete (ignores backups and retention exceptions); fully manual deletion until public beta; exposing the unvalidated export endpoint now; removing export.
+Single manually replaced key (invalidates all tokens); external key service (unneeded complexity); immediate hard delete (ignores backups and retention exceptions); fully manual deletion until public beta; exposing the unvalidated export endpoint now; removing export; storing the refresh credential in page-accessible storage; or using cookie authentication for every API request (which would require broader CSRF protection and a different request/authentication boundary).
 
 ## Consequences
 
-The key ring, deletion lifecycle and operator export procedure must be designed and built before real learner data (OQ-014). Cookie-only auth drops the token-in-body mode in the real server.
+The key ring, deletion lifecycle and operator export procedure must be designed and built before real learner data (OQ-014). The browser flow protects the long-lived refresh credential from page JavaScript but does not make the short-lived access token inaccessible to JavaScript. State-changing API requests use the Bearer access token; refresh uses the HttpOnly cookie and same-origin protections. This is not a claim that all API authentication is cookie-based.
 
 ## Affected V0 items
 
@@ -41,7 +41,7 @@ Deletion coverage of backups; export format; key-rotation cadence. Implementatio
 
 ## Implementation status
 
-The sync API contains a draft implementation (single JWT signing key, cookie session, no deletion lifecycle; the separate HMAC key ring for sync cursors already exists and is a different mechanism from the JWT signing-key ring this record requires). It is untracked, **not accepted**: GPT has not yet reviewed its source and tests. Owner approval of the design is not acceptance of the implementation.
+The sync API contains a draft implementation (single JWT signing key, refresh-cookie session with a short-lived access token returned to the page, no deletion lifecycle; the separate HMAC key ring for sync cursors already exists and is a different mechanism from the JWT signing-key ring this record requires). It is untracked, **not accepted**: GPT has not yet reviewed the updated source and tests. Owner approval of the design is not acceptance of the implementation.
 
 ## Authorization boundaries
 
