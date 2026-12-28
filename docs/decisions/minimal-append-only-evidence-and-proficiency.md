@@ -9,7 +9,7 @@
 
 ## Decision
 
-Evidence is minimal and append-only: explicit eligibility rules, correction references and versioned derivation policies; history is never silently erased. Independence rules are specific to assessment type. The beta reports demonstrated ability by dimension with qualitative states and a separate evidence-strength label (Limited, Moderate, Strong). No numeric proficiency score, no probabilities or percentages, and no learner-facing overall CEFR classification. CEFR references may label content objectives. Untested dimensions stay distinguishable from weak ones; assisted and independent performance are not conflated.
+Evidence is minimal and append-only: explicit eligibility rules, correction references and versioned derivation policies; history is never silently erased. Independence rules are specific to assessment type. The beta reports demonstrated proficiency by dimension using three qualitative states: Limited, Moderate and Strong. Evidence strength remains distinct from proficiency and must not be represented by, or conflated with, those proficiency labels. Untested dimensions remain distinguishable from dimensions where evidence demonstrates Limited proficiency. No numeric proficiency score or learner-facing overall CEFR classification is reported. CEFR references may label content objectives. Untested dimensions stay distinguishable from weak ones; assisted and independent performance are not conflated.
 
 ## Scope
 
@@ -25,7 +25,7 @@ Full evidence-quality framework; numeric scores and confidence; universal indepe
 
 ## Consequences
 
-Less analytical flexibility initially; proficiency must be kept distinct from evidence strength.
+Less analytical flexibility initially; proficiency states must be kept distinct from evidence strength.
 
 ## Affected V0 items
 

@@ -9,7 +9,7 @@
 
 ## Decision
 
-Keep five product phases, with MVP deliverables distinguished from later phase outcomes and phase completion evidence-based. The MVP is one complete, representative A1 learning journey: multiple exercise types, deterministic feedback, pre-generated audio, progress persistence and synchronization. The AI tutor is deferred until the first tester feedback cycle identifies concrete educational problems it can solve. A tester-feedback gate is required between MVP and later phases.
+Keep five product phases, with MVP deliverables distinguished from later phase outcomes and phase completion evidence-based. The MVP is one complete, representative A1 learning journey: multiple exercise types, deterministic feedback, pre-generated audio, progress persistence and synchronization. The AI tutor is deferred until the first tester feedback cycle identifies concrete educational problems it can solve. The AI tutor remains deferred until tester feedback identifies concrete educational problems it could solve; its consideration requires a separate evidence-based decision. Other post-MVP phases follow their own approved scope and exit criteria.
 
 ## Scope
 

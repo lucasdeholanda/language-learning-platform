@@ -9,7 +9,7 @@
 
 ## Decision
 
-The beta includes short written submissions with manual feedback from a reviewer; speaking is deferred. Assessment uses three qualitative rubric dimensions with no numeric grades and no CEFR claims, and no automated scoring. Submissions are immutable; reviews are recorded separately; the lifecycle has two states (submitted, reviewed) with optional later attempts.
+The beta includes short written submissions with manual feedback from a reviewer; speaking is deferred. Assessment uses three qualitative rubric dimensions, with no numeric grades, automated scoring or learner-facing CEFR proficiency claims. Submissions are immutable; reviews are recorded separately; the lifecycle has two states (submitted, reviewed) with optional later attempts.
 
 ## Scope
 

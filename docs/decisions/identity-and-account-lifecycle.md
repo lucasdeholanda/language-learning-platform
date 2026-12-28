@@ -41,7 +41,7 @@ Deletion coverage of backups; export format; key-rotation cadence. Implementatio
 
 ## Implementation status
 
-The sync API contains a draft implementation (single-key signing, cookie session, no deletion or key ring). It is untracked, **not accepted**: GPT has not yet reviewed its source and tests. Owner approval of the design is not acceptance of the implementation.
+The sync API contains a draft implementation (single JWT signing key, cookie session, no deletion lifecycle; the separate HMAC key ring for sync cursors already exists and is a different mechanism from the JWT signing-key ring this record requires). It is untracked, **not accepted**: GPT has not yet reviewed its source and tests. Owner approval of the design is not acceptance of the implementation.
 
 ## Authorization boundaries
 
