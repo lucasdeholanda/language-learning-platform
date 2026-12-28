@@ -2,6 +2,7 @@
 
 **Decision ID:** LLP-DEC-018  
 **Status:** Approved architecture selection and four operational defaults; implementation plan and remaining identity/protocol/browser gates remain open  
+**Superseded in part by:** [LLP-DEC-022](hosting-and-runtime-topology.md) (28/12/2026): the Mac-hosted topology and Tailscale assumption no longer apply to the beta. The application-owned sync API, PostgreSQL 18.x and removal of PowerSync remain. This record is preserved as historical evidence.  
 **Date:** 26/12/2026  
 **Approver:** Lucas  
 **Resolves:** Beta sync/hosting selection under OQ-013 and V0-029  

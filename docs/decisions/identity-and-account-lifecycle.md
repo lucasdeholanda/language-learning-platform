@@ -1,0 +1,48 @@
+# LLP-DEC-019 — Identity and Account Lifecycle
+
+**Decision ID:** LLP-DEC-019
+**Status:** Approved design decision; implementation not yet accepted
+**Date:** 28/12/2026
+**Approver:** Lucas ("Approve all", 28/12/2026), on GPT's feature-review recommendation
+**Source:** LLP-FEATURE-REVIEW (GPT), consolidated by Claude and approved by Lucas
+**Related:** LLP-DEC-018; OQ-014; V0-008
+
+## Decision
+
+Keep the application-owned identity model: single-use invitations, Argon2id password hashing, first-party EdDSA access tokens, rotating hashed refresh tokens, one principal per learner. Add a `kid`-based signing-key ring with normal rotation and emergency revocation. Browser sessions are cookie-only and same-origin (HttpOnly, Secure, SameSite=Strict); no tokens are exposed to page JavaScript. Account deletion is a lifecycle: immediate disablement and session revocation, then coordinated deletion/anonymization of learner data (including the change feed) with documented backup retention. `/v1/export` stays out of the public API for now; export is an operator-assisted procedure until the endpoint is validated and completed before any wider beta.
+
+## Scope
+
+Identity, sessions, key management, deletion and export for the private beta.
+
+## Rationale
+
+GPT's identity review kept the architecture and found the main gaps in key rotation, consistent account-state enforcement, and a complete deletion lifecycle. A dedicated key-management service or external identity provider is unnecessary for 1–3 testers.
+
+## Alternatives and trade-offs
+
+Single manually replaced key (invalidates all tokens); external key service (unneeded complexity); immediate hard delete (ignores backups and retention exceptions); fully manual deletion until public beta; exposing the unvalidated export endpoint now; removing export.
+
+## Consequences
+
+The key ring, deletion lifecycle and operator export procedure must be designed and built before real learner data (OQ-014). Cookie-only auth drops the token-in-body mode in the real server.
+
+## Affected V0 items
+
+V0-008, V0-009, V0-026, V0-027.
+
+## Superseded decisions
+
+None.
+
+## Remaining questions
+
+Deletion coverage of backups; export format; key-rotation cadence. Implementation review is separate (see below).
+
+## Implementation status
+
+The sync API contains a draft implementation (single-key signing, cookie session, no deletion or key ring). It is untracked, **not accepted**: GPT has not yet reviewed its source and tests. Owner approval of the design is not acceptance of the implementation.
+
+## Authorization boundaries
+
+This record does not by itself authorize application implementation, commits, pushes, pull requests, CI, deployment, dependency installation, account creation or the use of real learner data. OQ-014 remains a hard gate before personal learner data.
