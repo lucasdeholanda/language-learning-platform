@@ -2,7 +2,7 @@
 
 An evidence-based, adaptive and language-agnostic language-learning platform.
 
-**Status:** Documentation and design foundation. The application-owned sync server source is under review and remains uncommitted; no learner-facing release or approved external pilot exists. Product and architecture decisions are approved, but implementation, deployment and use of real learner data remain separately gated. The first en-US experimental content batch exists as unapproved drafts only.
+**Status:** Documentation and design foundation. The application-owned sync server source has passed source-level review but remains uncommitted; no learner-facing release or approved external pilot exists. Product and architecture decisions are approved, but implementation, deployment and use of real learner data remain separately gated. The first en-US experimental content batch exists as unapproved drafts only.
 
 ## Goal
 
