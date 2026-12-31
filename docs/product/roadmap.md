@@ -1,43 +1,62 @@
 # Roadmap
 
-Status: **Proposal** (revised after Architectural Review 01; proposed by the architect, not yet approved by Lucas). Approved scope decisions are recorded separately and remain binding; see [V0 roadmap scope decision LLP-DEC-007](../decisions/v0-roadmap-scope.md).
+Status: **Approved five-phase structure; phase exit criteria remain to be specified.** Canonical decision: [LLP-DEC-021 — Five-Phase Roadmap and MVP Definition](../decisions/five-phase-roadmap-and-mvp.md). This document summarizes the approved structure and labels details not settled by that decision as proposals.
 
-**Approved implementation commitments: none.** The phases below are a proposed sequence, not commitments. Scope, order and timing are for the architect and Lucas to decide, and nothing here authorizes application implementation. No dates are given.
+**Implementation authorization:** none is granted by this roadmap. Each implementation batch requires separate bounded approval and satisfied prerequisites.
 
-## Phase 0 — Research and architectural foundations
+## MVP — one complete A1 learning journey
 
-Establish the pedagogical and evidence base and the architectural decisions needed before building: learning model, proficiency framework, assessment principles, language-specific requirements, evidence classification, and the immediate foundational decisions in [open-questions](../decisions/open-questions.md).
+The MVP is one complete, representative A1 learning journey, not a UI-only prototype and not completion of later product phases. Its approved outcome includes multiple exercise types, deterministic feedback, pre-generated audio, progress persistence and synchronization. The journey must demonstrate the intended product architecture; it is not evidence of learning effectiveness.
 
-Exit signal (proposal): foundational decisions recorded as approved in `docs/decisions/`, and a plan for the core engine approved by the architect and Lucas.
+Content remains subject to the applicable independent review and rights gates. A1-01 remains experimental and unapproved for normal release until those gates pass.
 
-## Phase 1 — Core learning engine
+## Five product phases
 
-The language-agnostic engine: learner model, evidence handling, content delivery, spaced retrieval and assessment modes ([learning-model](../pedagogy/learning-model.md), [proficiency-framework](../pedagogy/proficiency-framework.md)). Must not depend on an LLM ([ai-integration-principles](../architecture/ai-integration-principles.md)). Technology is not selected ([OQ-002](../decisions/open-questions.md#oq-002)).
+The five-phase structure is approved by DEC-021. The descriptions below preserve the prior roadmap's broad direction; exact phase exit criteria and sequencing details remain to be specified and must not be inferred as implementation commitments.
 
-## Phase 2 — Validated A1–A2 curriculum
+### Phase 1 — MVP and core learning journey
 
-Structured beginner content for both language directions with provenance, versioning and validation status, including expert review ([curriculum-design](../pedagogy/curriculum-design.md)).
+Deliver the one complete representative A1 journey described above. Demonstrate the core learning flow, deterministic feedback, audio, persistence and synchronization. Exit criteria must include end-to-end verification of the complete journey and required architecture behavior.
 
-## Phase 3 — Adaptive learning
+### Phase 2 — Curriculum breadth and validated content
 
-Learner model driving review scheduling and progression, placement, and separate evidence by assessment mode. Our scheduling implementation is an E4 hypothesis and needs evaluation ([learning-methods](../research/learning-methods.md#e4--product-hypotheses-requiring-validation)).
+Expand curriculum coverage beyond the single MVP journey. Content releases remain subject to schema, linguistic, pedagogical, assessment-validity and rights gates as applicable. A1-01 remains experimental until independent qualified review and rights clearance are complete.
 
-## Phase 4 — AI tutor
+### Phase 3 — Adaptive learning
 
-Conversational practice and feedback under the controls in [ai-integration-principles](../architecture/ai-integration-principles.md). Classified E3 ([learning-methods](../research/learning-methods.md#e3--promising-evidence-with-implementation-limitations)); needs evaluation before release.
+Develop and validate adaptive progression and review scheduling under the approved learning/evidence contracts. The fixed 1/3/7/14/30-day scheduler is the approved initial policy; its failure/reset behavior remains open under DEC-032. Do not claim scientific optimality or demonstrated proficiency gains without appropriate validation.
 
-## Phase 5 — Expansion and effectiveness validation
+### Phase 4 — AI tutor (deferred)
 
-Content beyond A2, additional languages (validating [language-agnostic-design](../architecture/language-agnostic-design.md)), and studies of whether the product improves proficiency ([OQ-017](../decisions/open-questions.md#oq-017)).
+The AI tutor is deferred until the first tester-feedback cycle identifies concrete educational problems it could solve. Considering or implementing it requires a separate evidence-based decision. This feedback gate applies specifically to the AI tutor; it is not a blanket prerequisite for every later phase.
+
+### Phase 5 — Expansion and effectiveness validation
+
+Consider broader content, additional languages and formal evaluation of learning effectiveness. Expansion and efficacy claims require their own evidence, review and owner decisions. The language-agnostic goal is not proof that arbitrary languages are already supported.
 
 ## Cross-cutting requirements
 
-Privacy, accessibility, offline support and synchronization are architectural requirements on every phase, not deferred standalone features ([requirements](requirements.md), [architecture-overview](../architecture/architecture-overview.md)). The local-first/backend-synchronization direction is approved by [LLP-DEC-003](../decisions/local-first-synchronization.md); detailed synchronization, privacy and accessibility designs remain open ([OQ-013](../decisions/open-questions.md#oq-013), [OQ-014](../decisions/open-questions.md#oq-014), [OQ-018](../decisions/open-questions.md#oq-018)).
+Privacy, accessibility, offline support, synchronization, content governance and data integrity remain cross-cutting requirements.
+
+- **Privacy:** OQ-014 is a hard gate before real personal learner data.
+- **Accessibility and interface:** pt-BR interface, WCAG 2.2 AA, English learning content and on-demand Portuguese help are approved by DEC-026.
+- **Offline/PWA:** one explicitly downloaded lesson must work offline; updates wait for learner confirmation; browser support is defined by DEC-025.
+- **Synchronization and identity:** follow DEC-019 and the approved application-owned sync design. Do not revive the superseded PowerSync beta path.
+- **Content:** independent qualified review and rights clearance remain mandatory for normal releases under DEC-016/028/029/031.
+
+## Hosting and operational boundaries
+
+R$0 is a development-only constraint. When external testers are onboarded, the approved topology is one small paid VPS with Fastify serving the PWA and connecting to PostgreSQL on the same origin. Deployment is manual; CI is deferred. See [DEC-022](../decisions/hosting-and-runtime-topology.md) and [DEC-035](../decisions/local-compose-and-ci-policy.md).
+
+The local development Compose topology is PostgreSQL-only, with Fastify running on the host. PowerSync is historical/archived for this beta, not an active dependency.
 
 ## V0 scope exception
 
-V0 is a deliberately scoped combination of selected foundations and capabilities from multiple roadmap phases. It is not completion of those phases, a commitment to deliver every proposed capability, or evidence of learning effectiveness. The canonical scope decision is [LLP-DEC-007 — V0 Roadmap Scope Exception](../decisions/v0-roadmap-scope.md).
+V0 is a deliberately scoped combination of selected foundations and capabilities. It is not completion of all five phases, a commitment to deliver every future capability, or evidence of learning effectiveness. See [LLP-DEC-007](../decisions/v0-roadmap-scope.md).
 
-## Change from the first draft
+## Remaining roadmap work
 
-The first draft's Phase 1 (learning foundations) is now Phase 0; a Phase 1 core learning engine was added; the later phases were renumbered; Phase 2 now says "validated" and Phase 5 includes effectiveness validation.
+- Define measurable exit criteria for each phase.
+- Reconcile ticket-level dependencies and acceptance criteria with DEC-019 through DEC-035.
+- Keep the AI tutor explicitly deferred pending tester feedback and a separate decision.
+- Do not mark design, privacy, content-review or implementation gates complete merely because a roadmap phase is approved.
