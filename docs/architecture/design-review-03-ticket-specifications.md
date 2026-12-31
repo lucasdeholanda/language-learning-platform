@@ -1206,3 +1206,56 @@ Suggested review sequence:
 - [V0-011A](v0-011a-dimension-assessment-applicability-contract.md) is the approved applicability contract under LLP-DEC-014. Writing, speaking, fluency and pronunciation production are not currently supportable; this is not a permanent exclusion. V0-011 implementation and learner-facing capability claims remain gated.
 - [V0-005](v0-005-content-quality-and-approval-workflow.md) is an approved governance baseline, not yet operational. Reviewer qualifications/availability, rights clearance and release authority remain open; V0-007 content release remains blocked.
 - [LLP-ARCH-019](v0-004-v0-011a-v0-005-architecture-review.md) returned PASS WITH CONDITIONS. Its S-01–S-03 findings are retained as hard dependencies.
+
+
+## 13. Current decision reconciliation and ticket-gate overlay (31/12/2026)
+
+**This section is authoritative over conflicting earlier gate/status statements in Sections 1–12.** The original ticket specifications remain a historical baseline; all ticket implementation still requires a separate bounded Lucas approval.
+
+### 13.1 Superseded gates and corrections
+
+| Earlier ticket/gate assumption | Current ruling |
+|---|---|
+| G-02: PowerSync acceptance is a mandatory pre-implementation gate | **Superseded for the beta.** PowerSync is archived/historical. The active server path is application-owned Fastify + PostgreSQL. DEC-035 defines PostgreSQL-only local Compose. |
+| G-12: hosting provider/topology entirely undecided | **Topology approved, provider open.** One small paid VPS when external testers join; Fastify serves PWA and connects to PostgreSQL on the same origin. Manual deployment; no CI. |
+| G-08: accessibility and interface language unresolved | **Resolved by DEC-026:** pt-BR UI, English content, on-demand Portuguese help, WCAG 2.2 AA. Implementation and verification remain gated. |
+| G-13: CI introduction undecided | **CI deferred by DEC-035.** Detailed branch/review/merge governance remains open; no CI or Actions run is authorized. |
+| G-01: detailed sync design wholly open | Local-first remains approved; the application-owned server protocol has passed the supplied source-level review. PWA integration/browser acceptance remains pending. |
+| G-11: TTS provider and delivery wholly open | Pre-generated audio approved; Azure Neural TTS provisional pending the listening test (DEC-030). |
+| OQ-007 scheduler wholly open | Fixed 1/3/7/14/30-day schedule approved; failure/reset behavior remains open (DEC-032). |
+
+### 13.2 Current ticket-level constraints
+
+- **V0-001 / V0-008 / V0-009 / V0-025 / V0-029:** use the application-owned sync protocol and DEC-019 auth model. Refresh credential is HttpOnly cookie-only; the short-lived access token is page-memory Bearer. Never describe the whole API as cookie-authenticated.
+- **V0-002A / V0-002B / V0-006:** use the selected React/TypeScript/Vite PWA, Node 26/Fastify and PostgreSQL 18.x foundation; npm workspaces with `sync-protocol` and `sync-client`. Do not revive PowerSync as the beta sync dependency.
+- **V0-005 / V0-007 / V0-015–V0-018 / V0-024:** normal content releases require independent qualified review and rights clearance. A1-01 is experimental and not approved for normal release.
+- **V0-008 / V0-026 / V0-027 / V0-029:** OQ-014 remains a hard gate before real learner data. Approved pilot design is not pilot-start authorization.
+- **V0-011 / V0-012 / V0-019 / V0-022 / V0-023:** follow DEC-027/034. Written production receives manual feedback; rubric dimension names remain open. Limited/Moderate/Strong are dimension-level proficiency states; do not add numeric grades, automated rubric scores or overall learner-facing CEFR proficiency claims.
+- **V0-013:** implement the approved fixed 1/3/7/14/30-day schedule only within its approved scope; failure/reset behavior remains open.
+- **V0-017 / V0-018:** pre-generated audio is the approved direction; Azure Neural TTS is provisional pending the listening test.
+- **V0-020 / V0-021 / V0-023:** interface and accessibility baseline is pt-BR UI, English learning content, on-demand Portuguese help, WCAG 2.2 AA.
+- **V0-025:** one explicitly downloaded lesson fully usable offline; updates only after learner confirmation; Chrome Windows/Android and Safari iOS supported, Firefox best-effort.
+- **V0-028:** keep these ticket specifications and linked docs synchronized with canonical DEC-019–035; do not let historical proposal text override later decisions.
+- **V0-029:** one small paid VPS when external testers join; manual deployment, no CI. Provider, budget and deployment/rollback runbook remain open.
+
+### 13.3 P1 PWA acceptance requirements
+
+The following must be explicit acceptance criteria in the PWA implementation ticket before that ticket can be accepted:
+
+1. Real-browser two-tab refresh test; both tabs remain usable without unintended refresh-family revocation.
+2. Browser bootstrap passes `navigator.locks` to the storage/sync coordination layer and tests verify actual use.
+3. Without Web Locks, enforce a one-active-app-tab policy. BroadcastChannel may detect/notify but is not the correctness primitive; a second tab must be blocked from writes and sync.
+4. Cross-tab storage correctness test.
+5. Downloaded lesson works after network loss and reload.
+6. Update confirmation and compatibility checks preserve pending/rejected outbox work.
+7. Service worker never caches authentication responses.
+
+Quota, eviction and private-browsing limitations must be documented. `navigator.storage.persist()` is best-effort and must not be represented as a durability guarantee.
+
+### 13.4 Current verification status
+
+The server source-level review passed on the supplied excerpts. Claude reports 336/336 tests passing against throwaway PostgreSQL 18.7; this was not independently reproduced here. The source remains uncommitted and this ticket-specification document does not authorize its commit.
+
+Client engine snapshot tests and reported fixes are documented in the review handoff, but real-browser PWA bootstrap, two-tab refresh and cross-tab storage acceptance remain pending. No PWA implementation is accepted merely because the server review passed.
+
+No ticket inclusion, decision approval or source-review PASS authorizes application implementation, commit, deployment, CI, pilot activity or real learner-data use.
