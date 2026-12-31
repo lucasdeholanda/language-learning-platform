@@ -1,6 +1,6 @@
 # DESIGN-REVIEW-03 — Implementation-Ready Ticket Specifications
 
-**Status:** Revised ticket proposal reconciled with approved decisions LLP-DEC-001–013. These specifications are not implementation authorization.
+**Status:** Historical ticket proposal with current decision overlay in Section 13. Sections 1–12 preserve the earlier baseline; where they conflict with Section 13 or canonical LLP-DEC-019–035, the later approved decision controls. These specifications are not implementation authorization.
 **Branch:** `design/v0-plan-revision-2`
 **Base plan:** [v0 Plan Revision 2](v0-plan-revision-2.md)
 **Canonical constraints:** [Product requirements](../product/requirements.md), [offline-first requirements](offline-first-requirements.md), [LLP-DEC-001](../decisions/learner-model.md), [LLP-DEC-002](../decisions/initial-learner-profile.md), [approved decisions LLP-DEC-003–013](../decisions/README.md), [assessment and evidence](../research/assessment-and-evidence.md), [open questions](../decisions/open-questions.md).
@@ -68,7 +68,7 @@ Approved decisions LLP-DEC-001–013 are recorded in `docs/decisions/`. The gate
 | Gate | Status / required action | Affected tickets |
 |---|---|---|
 | G-01 — Synchronization direction (D-01, OQ-013) | **Direction approved:** local-first with backend synchronization. Define stable learner/device/record identity, offline boundaries, API/sync contracts, conflict behavior, idempotency, retries, recovery and migration before implementation. OQ-013 remains open for details. | V0-001, 003A, 003B, 003D, 004, 008, 009, 025, 029 |
-| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Stack and V0-002B boundaries approved:** LLP-DEC-011/012. The bounded PowerSync evaluation is authorized by LLP-DEC-013 but has not been executed; it remains a mandatory pre-implementation gate. | V0-002A, V0-002B, V0-006 and sync-dependent tickets |
+| G-02 — Demo/V0 technology foundation (D-02, OQ-002) | **Stack and V0-002B boundaries approved:** LLP-DEC-011/012. The PowerSync evaluation authorization is closed for this beta by LLP-DEC-018/022/035. PowerSync is historical, not an active beta dependency. | V0-002A, V0-002B, V0-006 and sync-dependent tickets |
 | G-03 — Evidence and estimate contracts (D-06, OQ-006b) | **V0-003A–D, V0-004 and V0-011A approved** under LLP-DEC-012/014. S-02 remains a hard implementation dependency: the approved contracts must be applied in estimate/evidence-eligibility design and implementation; approval alone does not authorize implementation. | V0-003A–D, 004, 008, 009, 011A, 012, 013, 019, 022–024 |
 | G-04 — Assessment applicability | The V0-011A applicability matrix is approved under LLP-DEC-014 with current capability limits: writing, speaking, fluency and pronunciation production are not currently supportable; pronunciation perception may be partially supportable. These are not permanent exclusions. Approval does not authorize V0-011 implementation or learner-facing capability claims without UX approval. | V0-011A, V0-011, 012, 016, 017, 019, 022, 023 |
 | G-05 — Authors, reviewers, sources and varieties (OQ-008/009/011/012) | Confirm qualified reviewer availability, permitted source material, licensing and target varieties. | V0-005, 007, 015–019, 022, 027 |
@@ -123,7 +123,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 ### V0-002A — Evaluate and select the demo/V0 product technology foundation
 
-**Outcome:** A documented evaluation and Lucas-approved selection of the technology foundation intended for the demo/V0 product, not a disposable POC stack. **Status: selected in LLP-DEC-011; PowerSync acceptance gate remains mandatory and unexecuted.**
+**Outcome:** A documented evaluation and Lucas-approved selection of the technology foundation intended for the demo/V0 product, not a disposable POC stack. **Status: selected in LLP-DEC-011 and superseded for the beta by the application-owned Fastify/PostgreSQL path in DEC-018/022/035.**
 
 **Scope**
 - Evaluate viable alternatives for client/runtime, UI, local persistence, backend/API, identity integration, synchronization, testing, deployment and maintainability.
@@ -134,7 +134,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 
 **Out of scope:** Final package/dependency boundaries, implementing the stack, creating a repository workspace, selecting providers without Lucas's approval, deciding every long-term operational detail prematurely, or introducing CI.
 
-**Dependencies / gates:** G-02; D-01 / LLP-DEC-003 is a hard architectural constraint. Lucas approved the selection in LLP-DEC-011. The PowerSync acceptance evaluation is a mandatory pre-implementation gate.
+**Dependencies / gates:** G-02; D-01 / LLP-DEC-003 is a hard architectural constraint. Lucas approved the selection in LLP-DEC-011. The PowerSync acceptance evaluation is closed for this beta; do not run it as a current implementation gate.
 
 **Permitted paths:** Technology evaluation and decision documents under `docs/decisions/` and approved architecture documentation; no application workspace or CI workflow.
 
@@ -142,7 +142,7 @@ The following tickets preserve the V0-001–V0-029 identifiers from Revision 2. 
 - Alternatives and tradeoffs are documented against the same approved requirements.
 - The recommendation is suitable as the intended demo/V0 product foundation and is not framed as a throwaway prototype.
 - Client, local persistence, backend/API and synchronization are evaluated together.
-- Lucas explicitly approved the selected technology foundation in LLP-DEC-011; the PowerSync acceptance gate must pass before sync implementation.
+- Lucas approved the initial technology foundation in LLP-DEC-011. The PowerSync path was later superseded for the beta; use the application-owned sync path and current gates in DEC-019/022/035.
 - The selected foundation matches LLP-DEC-011; unselected details (package manager, ORM, identity provider, host, region, UI library and CI) remain explicitly open.
 - Long-term decisions not needed for the demo/V0 are explicitly deferred rather than guessed.
 
@@ -1136,7 +1136,7 @@ An implementation ticket is complete only when all applicable items pass:
 The following remain open or deferred and must not be smuggled into ticket implementation:
 
 - OQ-001 licensing choice for the repository.
-- OQ-002 stack selection (resolved by LLP-DEC-011); PowerSync acceptance gate remains mandatory before implementation.
+- OQ-002 stack selection is resolved by LLP-DEC-011 and amended by DEC-018/022/035; PowerSync acceptance is closed for the beta.
 - OQ-004 target platforms beyond the V0 scope and technology/platform selection approved for the demo/V0; no platform beyond the approved scope is implied.
 - OQ-005 CEFR mapping and certification.
 - OQ-006b learner-model implementation details not covered by approved contracts.
@@ -1186,7 +1186,7 @@ Suggested review sequence:
 - V0-003A–D contract proposals are documented in [V0-003A](v0-003a-domain-entities-and-identifiers.md), [V0-003B](v0-003b-assessment-attempt-evidence-contract.md), [V0-003C](v0-003c-proficiency-estimate-and-aggregation-contract.md) and [V0-003D](v0-003d-content-versioning-and-release-contract.md).
 - Their independent consistency review is [LLP-ARCH-012](v0-003-contract-consistency-review.md): PASS WITH CONDITIONS; no internal blocker found. V0-003A–D and V0-002B were subsequently approved under LLP-DEC-012; S-01–S-04 remain hard dependencies.
 - [V0-002B](v0-002b-architecture-and-package-boundaries.md) is the approved architecture/package-boundary baseline. V0-006 design is unlocked; workspace and application implementation are not authorized.
-- The bounded PowerSync evaluation is authorized under LLP-DEC-013 and planned in [powersync-acceptance-evaluation-plan](powersync-acceptance-evaluation-plan.md). It remains a mandatory pre-implementation gate; local installation/service/browser execution requires a separate Lucas-approved task.
+- The bounded PowerSync evaluation in LLP-DEC-013 is historical and closed for this beta by DEC-018/022/035. Do not run remaining PowerSync evaluation tasks for this beta.
 - OQ-013, OQ-014, OQ-016, hosting, OQ-018 and other owner gates remain open as identified in the decision and architecture records.
 - No application code, workspace, cloud resource, CI, deployment, PR or merge is authorized.
 
