@@ -731,3 +731,59 @@ Self-review remains internal and cannot satisfy independent linguistic, pedagogi
 The first experimental content objective and 36-item blueprint are documented in [A1-01 — Basic Personal Introductions](../pedagogy/a1-01-basic-personal-introductions-batch-design.md). It is scoped to adult pt-BR speakers learning en-US and progresses from short model exchanges through comprehension, phrase retrieval, controlled construction and integrated mini-dialogues.
 
 Lucas reports mixed English-variety exposure, predominantly American, acquired informally through internet content, series, films and songs. This supports the en-US target but is not a verified competence level or qualification. The A1-01 design now includes an explicit item-level US-usage checklist for the qualified en-US reviewer. The content remains draft and requires independent qualified linguistic, pedagogical and assessment review, plus per-source rights clearance, before normal release. This design does not authorize implementation, a closed pilot, learner-data synchronization, or public distribution.
+
+
+## 13. Current approved-decision reconciliation (31/12/2026)
+
+**Authority:** This section supersedes conflicting status statements, assumptions, proposed gates and roadmap descriptions in Sections 1–12. Earlier text is retained as the historical design/review baseline, not as the current decision register. The canonical records in `docs/decisions/` control.
+
+### 13.1 Current product and delivery decisions
+
+| Area | Current approved baseline | Canonical decision |
+|---|---|---|
+| Roadmap/MVP | Five product phases. MVP is one complete representative A1 journey with multiple exercise types, deterministic feedback, pre-generated audio, progress persistence and synchronization. | [DEC-021](../decisions/five-phase-roadmap-and-mvp.md) |
+| AI tutor | Deferred until first tester feedback identifies a concrete educational problem; requires a separate evidence-based decision. This gate is specific to the AI tutor. | [DEC-021](../decisions/five-phase-roadmap-and-mvp.md) |
+| Hosting | R$0 is development-only. External testers require one small paid VPS; Fastify serves PWA and connects to PostgreSQL on the same origin. Manual deployment; no CI. | [DEC-022](../decisions/hosting-and-runtime-topology.md) |
+| Privacy/pilot | OQ-014 remains a hard gate before real learner data. Four-week pilot follows the approved safeguards and separate start authorization. | [DEC-023](../decisions/privacy-and-four-week-pilot.md) |
+| Workspace | npm workspaces; packages `sync-protocol` and `sync-client`. | [DEC-024](../decisions/npm-workspaces-and-sync-packages.md) |
+| PWA | One explicitly downloaded lesson offline; update only after learner confirmation; Chrome Windows/Android and Safari iOS supported, Firefox best-effort. | [DEC-025](../decisions/pwa-offline-and-browser-support.md) |
+| Interface/accessibility | pt-BR UI, English learning content, on-demand Portuguese help, WCAG 2.2 AA. | [DEC-026](../decisions/interface-language-and-accessibility.md) |
+| Productive writing | Written production with manual feedback; three qualitative rubric dimensions, whose exact names remain open. | [DEC-027](../decisions/written-production-and-manual-feedback.md) |
+| A1-01 | One self-introduction unit; experimental until independent qualified review and rights clearance. | [DEC-028](../decisions/a1-01-experimental-content-scope.md) |
+| Provenance/rights | Track external assets individually and original content at item level; use CC0, CC BY, original or explicit permission with manual checks. | [DEC-029](../decisions/content-provenance-and-asset-rights.md) |
+| Audio | Pre-generated audio; Azure Neural TTS is provisional pending the specified listening test. | [DEC-030](../decisions/pregen-audio-and-provisional-tts-provider.md) |
+| Content pipeline | Markdown plus YAML frontmatter and hashed release package. Independent qualified review remains mandatory for normal releases. | [DEC-031](../decisions/markdown-yaml-content-pipeline.md) |
+| Scheduler | Fixed 1/3/7/14/30-day schedule; only independent correct recall advances. Failure/reset behavior remains open. | [DEC-032](../decisions/fixed-retrieval-scheduler.md) |
+| Language boundary | Minimal static capability boundary; do not infer broad universal language support. | [DEC-033](../decisions/minimal-language-capability-boundary.md) |
+| Evidence/proficiency | Minimal append-only evidence; Limited/Moderate/Strong are dimension-level proficiency states. No numeric score or overall CEFR proficiency claim. | [DEC-034](../decisions/minimal-append-only-evidence-and-proficiency.md) |
+| Local development/CI | PostgreSQL-only Compose, Fastify on host; CI deferred. | [DEC-035](../decisions/local-compose-and-ci-policy.md) |
+
+### 13.2 Identity and synchronization
+
+[DEC-019](../decisions/identity-and-account-lifecycle.md) is the current identity/account lifecycle decision. The refresh credential is cookie-only (HttpOnly, Secure, SameSite=Strict); the short-lived access token is returned to page memory and sent as Bearer. Do not describe this as all-cookie API authentication or claim that JavaScript never receives a token.
+
+[DEC-022](../decisions/hosting-and-runtime-topology.md) supersedes the Mac/Tailscale beta topology in DEC-018. PowerSync is not the active beta synchronization path; the application-owned Fastify/PostgreSQL protocol is.
+
+The server source has passed the supplied source-level review, including the mutation/entity-type, public-export-route, fail-closed auth, tombstone-feed, refresh, pull/snapshot and logging fixes. Claude reports 336/336 tests passing against throwaway PostgreSQL 18.7; this was not independently reproduced in this review. The server source remains uncommitted and is not authorized for commit by this document. Real-browser PWA integration and cross-tab acceptance remain pending.
+
+### 13.3 Required PWA acceptance gates
+
+The PWA implementation plan must include, as P1 acceptance requirements:
+
+1. Real-browser two-tab refresh test: both tabs remain usable without unintended refresh-family revocation.
+2. Browser bootstrap demonstrably passes `navigator.locks` into the storage/sync coordination layer.
+3. Without Web Locks, enforce one active app tab; BroadcastChannel alone is insufficient. A second tab must be blocked from writes and sync.
+4. Cross-tab storage correctness test.
+5. Downloaded lesson remains usable after network loss and reload.
+6. Update waits for learner confirmation and cannot discard pending outbox work.
+7. Service worker never caches authentication responses.
+
+Storage quota, eviction, private browsing and best-effort `navigator.storage.persist()` behavior must be documented and tested where supported. These are not grounds to silently discard learner work.
+
+### 13.4 Authorization and gate discipline
+
+- Approved design decisions do not authorize application implementation, commits, deployment, CI, pilot activity or personal-data collection.
+- OQ-014 remains a hard gate before real learner data, even though the four-week pilot design is approved.
+- A1-01 remains an unapproved experimental draft until independent qualified review and rights clearance pass.
+- The server source-level PASS does not constitute PWA acceptance or production readiness.
+- Historical PowerSync tickets/configuration are archival cleanup, not an active beta acceptance gate.
