@@ -41,7 +41,7 @@ Deletion coverage of backups; export format; key-rotation cadence. Implementatio
 
 ## Implementation status
 
-The sync API contains a draft implementation (single JWT signing key, refresh-cookie session with a short-lived access token returned to the page, no deletion lifecycle; the separate HMAC key ring for sync cursors already exists and is a different mechanism from the JWT signing-key ring this record requires). It is untracked, **not accepted**: GPT has not yet reviewed the updated source and tests. Owner approval of the design is not acceptance of the implementation.
+The application-owned sync server source has passed GPT's source-level review of the supplied excerpts, including the mutation immutability guard, public export-route removal, fail-closed token-auth configuration, refresh handling, tombstone feed behavior, pull/snapshot recovery and logging safeguards. Claude reports 336/336 tests passing against throwaway PostgreSQL 18.7; GPT did not independently execute the suite. The source remains uncommitted and this record does not authorize its commit. The PWA integration gates remain pending, including real-browser two-tab refresh, Web Locks bootstrap and cross-tab storage acceptance. The JWT signing-key ring and sync-cursor HMAC key ring are distinct mechanisms; both must follow their respective approved rotation rules.
 
 ## Authorization boundaries
 
