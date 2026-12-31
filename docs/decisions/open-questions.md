@@ -1,24 +1,14 @@
 # Open Questions
 
-Status: Canonical register of undecided items, reclassified after Architectural Review 01. Owner of decisions: architect (ChatGPT) with Lucas as final authority. When a question is decided, record the decision in a new file in this folder and mark the question resolved here; do not delete it.
+Status: Canonical register of unresolved items, reconciled with approved decisions LLP-DEC-001 through LLP-DEC-035. Canonical decision records control; historical proposals below must not override later approved decisions. When a question is resolved, retain its history but update its status and link the controlling decision.
 
-**Approved decisions are recorded in LLP-DEC-001 through LLP-DEC-018.** Remaining entries below are unresolved questions or partially resolved items; proposals are not approved unless a linked decision record says so.
+**Approved decisions are recorded in LLP-DEC-001 through LLP-DEC-035.** Remaining entries below are unresolved or partially resolved. A proposal is not approved unless a linked decision record says so.
 
 Classes: **A** Immediate foundational decisions · **B** Detailed architecture decisions · **C** Deferred.
 
-## Proposed decisions from Architectural Review 01
+## Historical Architectural Review 01 proposals
 
-Status: proposed by the architect, not approved by Lucas. Recorded in the documents linked.
-
-| ID | Proposed decision | Where |
-|---|---|---|
-| PD-01 | Use evidence levels E1–E4; CEFR is an external framework, not an evidence level; classify learning principles separately from software implementations | [research-overview](../research/research-overview.md) |
-| PD-02 | Keep the nine dimensions in three groups (linguistic knowledge, language skills, performance and communicative competence) | [proficiency-framework](../pedagogy/proficiency-framework.md) |
-| PD-03 | Recognition, recall and application are assessment modes, not sequential states; perception and production are distinguishable; estimates keep knowledge, performance and confidence distinct | [proficiency-framework](../pedagogy/proficiency-framework.md#requirements-on-the-proficiency-model) |
-| PD-04 | Adopt the roadmap Phases 0–5; privacy, accessibility, offline and sync are cross-cutting | [roadmap](../product/roadmap.md) |
-| PD-05 | Adopt the architectural requirements: difficulty ≠ proficiency; content provenance, versioning and validation; assessment validity; no automatic trust of AI content; data portability; insufficient evidence ≠ poor performance; translation is a tool; pedagogy over gamification; no LLM dependence for core learning | [curriculum-design](../pedagogy/curriculum-design.md#content-requirements), [architecture-overview](../architecture/architecture-overview.md), [ai-integration-principles](../architecture/ai-integration-principles.md) |
-
-Review 01 supplied the classification below and the proposals above. It supplied no per-question recommendations, so none are recorded for individual questions.
+The original PD-01–PD-05 table is retained in repository history, but it is not a current approval register. Later decisions LLP-DEC-019 through LLP-DEC-035 supersede relevant earlier proposals. In particular, the old six-phase roadmap proposal is superseded by DEC-021; the old PowerSync beta direction is superseded by DEC-022 and DEC-035.
 
 ## Approved V0 scope decisions
 
@@ -29,7 +19,7 @@ V0-003A–D and V0-002B were approved under LLP-DEC-012. The PowerSync-specific 
 ## A. Immediate foundational decisions
 
 ### OQ-002
-**RESOLVED — Technology foundation selected, then amended for the private beta by LLP-DEC-018.** React + TypeScript + Vite PWA; application-owned Node.js 26 LTS + TypeScript + Fastify API; PostgreSQL 18.x; Vitest and Playwright remain the beta foundation. PowerSync Web is superseded for this beta. The selected host is Lucas's MacBook M1; Cloudflare Workers/D1 remains a later option. The own-sync protocol is designed in [application-owned-sync-protocol-design](../architecture/application-owned-sync-protocol-design-2026-12-26.md), but implementation remains gated. The PWA remains intended for desktop and phone browsers, installed or not. Identity provider/JWT values, client persistence/browser support, operations and privacy/legal approval remain open.
+**RESOLVED — Technology foundation and beta topology.** React + TypeScript + Vite PWA; application-owned Node.js 26 + TypeScript + Fastify API; PostgreSQL 18.x; Vitest and Playwright. PowerSync is superseded for the beta. The current beta topology is one small paid VPS when external testers join, with Fastify serving the PWA and connecting to PostgreSQL on the same origin; deployment is manual and CI is deferred. See [DEC-022](hosting-and-runtime-topology.md) and [DEC-035](local-compose-and-ci-policy.md). Provider, actual budget and deployment/rollback procedure remain open. Implementation is separately gated.
 
 ### OQ-003
 **RESOLVED — Initial learner profile.** The approved profile is recorded in [LLP-DEC-002](initial-learner-profile.md): adult learners aged 18 and older; both en-US to pt-BR and pt-BR to en-US; an initial A1–A2 curriculum; broad learning goals; and self-directed study with no minimum daily commitment or fixed schedule. Minors are outside the initial scope.
@@ -57,13 +47,13 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **RESOLVED FOR INITIAL SCOPE — [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md).** Target contemporary, broadly understood en-US and pt-BR. Accept legitimate regional variants and record meaningful variation; do not teach a local preference as universal. Initial TTS choices should align with these varieties when separately specified. Comprehensive regional coverage is not promised.
 
 ### OQ-013
-**RESOLVED IN DIRECTION; PROTOCOL DESIGN PUBLISHED, ACCEPTANCE OPEN — Local-first with backend synchronization remains approved by [LLP-DEC-003](local-first-synchronization.md).** Lucas selected Mac-hosted application-owned Node/Fastify sync + PostgreSQL for the private beta in [LLP-DEC-018](LLP-DEC-018-mac-hosted-application-owned-sync-private-beta.md), superseding the conditional PowerSync selection in DEC-011 for this scope. The protocol design covers stable identity, strict JWT validation, idempotent uploads, durable acknowledgements, ordered pull checkpoints, conflicts, recovery and migration. Remaining: Lucas's JWT trust values and account mapping; confirmation of Tailscale access, downtime, off-device backups and synthetic-only data; browser/local durability matrix; conflict UX and protocol acceptance tests. See [protocol design](../architecture/application-owned-sync-protocol-design-2026-12-26.md) and [offline-first-requirements](../architecture/offline-first-requirements.md). OQ-014 remains a hard gate before personal data.
+**RESOLVED IN DIRECTION; implementation/PWA integration gates remain.** Local-first synchronization is approved by [DEC-003](local-first-synchronization.md). The application-owned Fastify/PostgreSQL protocol replaces PowerSync for the beta; the Mac/Tailscale topology in DEC-018 is superseded by [DEC-022](hosting-and-runtime-topology.md). The server implementation has passed the supplied source-level review; reported tests are not independently reproduced here. Remaining PWA acceptance includes real-browser two-tab refresh, Web Locks bootstrap, safe one-tab fallback without Web Locks, cross-tab storage correctness, offline lesson reload and controlled update behavior. OQ-014 remains a hard gate before real personal learner data.
 
 ### OQ-014
 **Privacy principles — OPEN.** Data collected, retention, third-party sharing, applicable laws, consent, access, deletion and portability require owner decisions and legal input before synchronizing personal learner data. [LLP-DEC-016](LLP-DEC-016-content-governance-for-v0-007.md) decides only to minimize reviewer-record personal data and retain the minimum identity/qualification/gate/decision/evidence/timestamp needed for accountability. Reviewer-record access and retention details still need operational documentation; this does not resolve learner privacy.
 
 ### OQ-019
-**Repository governance.** Branching and review process, whether and when CI is introduced, who approves merges.
+**PARTIALLY RESOLVED — Local Compose and CI policy.** PostgreSQL-only local Compose and deferred CI are approved by [DEC-035](local-compose-and-ci-policy.md). Detailed branch/review/merge governance and any future CI authorization remain open.
 
 ## B. Detailed architecture decisions
 
@@ -74,19 +64,19 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **Learner model implementation details.** Representation, update method and storage of evidence and confidence. Follows [OQ-006](#oq-006). The V0-003C contract defines conceptual semantics and derivation requirements, not a database schema or calibrated statistical model.
 
 ### OQ-007
-**Review scheduling approach.** Which algorithm family, and how it is validated against learner data (an E4 hypothesis; see [learning-methods](../research/learning-methods.md#e4--product-hypotheses-requiring-validation)).
+**PARTIALLY RESOLVED — Initial review schedule.** The fixed 1/3/7/14/30-day scheduler is approved by [DEC-032](fixed-retrieval-scheduler.md). Failure/reset behavior remains open, and effectiveness has not been established. Do not claim the schedule is optimal.
 
 ### OQ-010
 **Optional AI usage and providers.** [LLP-DEC-005](runtime-ai-independence.md) approves independence of core learning from runtime LLM/cloud-AI services. Optional AI capabilities, providers, execution location, data flows, privacy controls and cost limits remain open. See [ai-integration-principles](../architecture/ai-integration-principles.md).
 
 ### OQ-015
-**TTS implementation details and future speech scope.** [LLP-DEC-006](tts-first-audio-scope.md) approves TTS-first audio for V0; provider/engine, target voice/variety, pre-generated versus runtime synthesis, quality, offline behavior, caching and fallback remain open. ASR, automated pronunciation scoring and learner recording are not approved.
+**PARTIALLY RESOLVED — Audio delivery direction.** TTS-first and pre-generated audio are approved; Azure Neural TTS is provisional pending the planned listening-quality test under [DEC-030](pregen-audio-and-provisional-tts-provider.md). Voice selection, quality acceptance, caching/fallback and operational details remain open. ASR, automated pronunciation scoring and learner recording are not approved.
 
 ### OQ-017
 **Evaluation of effectiveness.** How the product will be shown to improve proficiency (study design, external measures). See [assessment-and-evidence](../research/assessment-and-evidence.md).
 
 ### OQ-018
-**Accessibility and interface language.** Accessibility standards to meet; UI language(s).
+**RESOLVED — Interface language and accessibility baseline.** pt-BR interface, English learning content, on-demand Portuguese help and WCAG 2.2 AA are approved by [DEC-026](interface-language-and-accessibility.md). Implementation and verification remain separately gated.
 
 ## C. Deferred decisions
 
@@ -94,7 +84,7 @@ Implementation details remain deferred under [OQ-006b](#oq-006b).
 **License.** Which license applies? Not assumed; no LICENSE file exists. Owner: Lucas.
 
 ### OQ-016
-**Accounts and business model.** Authentication, pricing, funding. Out of scope until decided.
+**PARTIALLY RESOLVED — Identity/account lifecycle.** The application-owned identity model, invitation flow, refresh-cookie session, access-token behavior, deletion lifecycle and operator-assisted export boundary are approved by [DEC-019](identity-and-account-lifecycle.md). Business model, pricing and funding remain open.
 
 ## Reclassification from the first draft
 
